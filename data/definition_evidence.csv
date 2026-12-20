@@ -1,0 +1,321 @@
+﻿id,group,rule,reason_ko,smiles,chebi
+T0015,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(COC)OC(=O)C,
+T0015,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC(COC)OC(=O)C,
+T0028,2,explicit_definition_example,RG2 공식 예시의 질산. 연구자가 지정한 단일 질산으로 범위를 고정.,[N+](=O)(O)[O-],CHEBI:48107
+T0032,22,explicit_definition_example,RG22 공식 예시의 원소 알루미늄. 합금·제품형을 제외한 원소 범위.,[Al],CHEBI:28984;CHEBI:33629
+T0035,46,explicit_definition_example,RG46 공식 예시인 iron(III) oxide와 조성 일치.,O=[Fe]O[Fe]=O,CHEBI:50819
+T0038,44,explicit_definition_example,RG30 설명은 무기 과산화수소를 RG44로 명시. 수용액·안정제의 RG를 전용하지 않음.,OO,CHEBI:16240
+T0058,60,explicit_definition_example,선택한 BORIC ACID 및 B(OH)3 구조가 RG60 공식 예시에 해당. 기존 crude natural 명칭은 제품·광석으로 해석하지 않고 선택된 순수 붕산으로 한정.,B(O)(O)O,CHEBI:33118
+T0060,16,pure_aromatic_hydrocarbon,Programmatic structural rule: pure_aromatic_hydrocarbon. Pure C/H structure with aromatic bond,C=CC1=CC=CC=C1,CHEBI:27452
+T0060,76,styrenic_monomer,RG76 explicitly includes styrene and derivatives.,C=CC1=CC=CC=C1,CHEBI:27452
+T0107,58,organic_siloxane,Requires organic substituent; silica alone excluded.,C[Si]1(O[Si](O[Si](O[Si](O1)(C)C)(C)C)(C)C)C,CHEBI:25640
+T0112,13,phosphate_ester,정의에 해당하는 phosphate_ester 부분구조 확인.,CCCCC(CC)COP(=S)(OCC(CC)CCCC)[S-].CCCCC(CC)COP(=S)(OCC(CC)CCCC)[S-].[Zn+2],
+T0133,3,carboxylic_acid,Free acid only; carboxylate salts not silently protonated.,C=CC(=O)O,CHEBI:18308
+T0133,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",C=CC(=O)O,CHEBI:18308
+T0133,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",C=CC(=O)O,CHEBI:18308
+T0142,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(=C)C(=O)OCCO,CHEBI:34288
+T0142,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OCCO,CHEBI:34288
+T0142,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OCCO,CHEBI:34288
+T0142,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OCCO,CHEBI:34288
+T0178,74,explicit_definition_example,RG74 공식 예시 sodium metabisulfite. 단순 sulfite SMARTS가 포착하지 못한 pyrosulfite를 정의로 보완.,[O-]S(=O)S(=O)(=O)[O-].[Na+].[Na+],CHEBI:114786
+T0182,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CO[Si](CCCNCCN)(OC)OC,
+T0182,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](CCCNCCN)(OC)OC,
+T0186,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCC(COC(=O)C=C)(COC(=O)C=C)COC(=O)C=C,CHEBI:35028
+T0186,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CCC(COC(=O)C=C)(COC(=O)C=C)COC(=O)C=C,CHEBI:35028
+T0186,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CCC(COC(=O)C=C)(COC(=O)C=C)COC(=O)C=C,CHEBI:35028
+T0200,29,pure_saturated_hydrocarbon,Programmatic structural rule: pure_saturated_hydrocarbon. Pure C/H with only single bonds,CCCC(C)CC,CHEBI:143848
+T0203,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(=CCCC(C)(C=C)O)C,CHEBI:17580
+T0205,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CCO[Si](CCCN)(OCC)OCC,
+T0205,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CCO[Si](CCCN)(OCC)OCC,
+T0212,29,pure_saturated_hydrocarbon,Programmatic structural rule: pure_saturated_hydrocarbon. Pure C/H with only single bonds,CCCCC(C)C,
+T0219,58,organic_siloxane,Requires organic substituent; silica alone excluded.,C[Si]1(O[Si](O[Si](O[Si](O[Si](O1)(C)C)(C)C)(C)C)(C)C)C,CHEBI:191092
+T0225,22,explicit_definition_example,RG22 공식 예시의 원소 티타늄.,[Ti],CHEBI:33341
+T0231,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,C1=CC=C(C=C1)COC(=O)C2=CC=CC=C2,CHEBI:41237
+T0232,6,amide_aromatic_representation,"N adjacent to amide carbonyl, including aromaticized cyclic amide representation.",CCN1CCCC1=O,CHEBI:173690
+T0232,6,amide_imide,Carbamate carbonyl excluded by terminal C/H requirement.,CCN1CCCC1=O,CHEBI:173690
+T0239,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](C)(OC)OC,
+T0250,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC1(C2CCC1(C(C2)OC(=O)C=C)C)C,
+T0250,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC1(C2CCC1(C(C2)OC(=O)C=C)C)C,
+T0250,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC1(C2CCC1(C(C2)OC(=O)C=C)C)C,
+T0256,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(C)(CCO)OC,
+T0256,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC(C)(CCO)OC,
+T0257,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(C)C(C(C)(C)COC(=O)C(C)C)OC(=O)C(C)C,
+T0259,4,alcohol,Excludes phenols and carboxylic acid OH.,CCCCCCCCCCCCCCCCCCO,CHEBI:32154
+T0270,4,alcohol,Excludes phenols and carboxylic acid OH.,C1=CC=C(C=C1)CCO,CHEBI:49000
+T0272,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,C=CC(C)(CCC=C(C)C)OC(C)=O,CHEBI:6469
+T0275,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(CCC=C(C)C)CCO,CHEBI:50462
+T0279,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,C=CC(=O)OCC(C)OCC(C)OCC(C)OC(=O)C=C,
+T0279,14,ether,Definition-derived structural rule ether,C=CC(=O)OCC(C)OCC(C)OCC(C)OC(=O)C=C,
+T0279,71,acrylate,Definition-derived structural rule acrylate,C=CC(=O)OCC(C)OCC(C)OCC(C)OC(=O)C=C,
+T0279,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",C=CC(=O)OCC(C)OCC(C)OCC(C)OC(=O)C=C,
+T0284,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(CCO)O,CHEBI:52683
+T0286,5,aldehyde,Definition-derived structural rule aldehyde,CCCCCCC(C=O)=Cc1ccccc1,CHEBI:55365
+T0289,3,carboxylic_acid,Free acid only; carboxylate salts not silently protonated.,CC(CC(=O)O)CC(C)(C)C,CHEBI:179890
+T0302,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC1COCC2=CC3=C(C=C12)C(C(C3(C)C)C)(C)C,CHEBI:83784
+T0306,4,alcohol,Excludes phenols and carboxylic acid OH.,CCCCOCCOCCOCCO,
+T0306,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CCCCOCCOCCOCCO,
+T0314,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,CCCCCC1C(=O)CCC1CC(=O)OC,CHEBI:89741
+T0314,19,ketone,Definition-derived structural rule ketone,CCCCCC1C(=O)CCC1CC(=O)OC,CHEBI:89741
+T0322,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCOC(=O)C=C,CHEBI:82327
+T0322,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CCOC(=O)C=C,CHEBI:82327
+T0322,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CCOC(=O)C=C,CHEBI:82327
+T0327,32,sulfonate,Definition-derived structural rule sulfonate,CCCCCCCCCc1cc2ccccc2c(S(=O)(=O)[O-])c1CCCCCCCCC.CCCCCCCCCc1cc2ccccc2c(S(=O)(=O)[O-])c1CCCCCCCCC.[Ba+2],
+T0328,4,alcohol,Definition-derived structural rule alcohol,CC1=CCC(C(C)(C)O)CC1,
+T0330,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](C=C)(OC)OC,
+T0331,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(CCCC(C)(C)O)C=C,CHEBI:87528
+T0332,18,isocyanate_isothiocyanate,Definition-derived structural rule isocyanate_isothiocyanate,O=C=Nc1ccccc1Cc1ccccc1N=C=O,
+T0338,58,organic_siloxane,Requires organic substituent; silica alone excluded.,C[Si]1(O[Si](O[Si](O[Si](O[Si](O[Si](O1)(C)C)(C)C)(C)C)(C)C)(C)C)C,CHEBI:191103
+T0344,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(C)(C(=O)OC)O,CHEBI:166494
+T0344,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(C)(C(=O)OC)O,CHEBI:166494
+T0353,29,pure_saturated_hydrocarbon,Programmatic structural rule: pure_saturated_hydrocarbon. Pure C/H with only single bonds,CCC(C)CC,CHEBI:88373
+T0358,4,alcohol,Excludes phenols and carboxylic acid OH.,CCCCC(CO)O,
+T0359,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCCCCCCCCCC(=O)OC(C)C,CHEBI:90027
+T0361,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,CC(CC1=CC=C(C=C1)C(C)(C)C)C=O,
+T0375,26,nitrile,정의에 해당하는 nitrile 부분구조 확인.,C=CC#N,CHEBI:28217
+T0375,76,acrylonitrile_monomer,RG76 explicitly includes acrylonitrile.,C=CC#N,CHEBI:28217
+T0378,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,C1CCCCCC(=O)OCCOC(=O)CCCCC1,CHEBI:168721
+T0381,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OCCC[Si](OC)(OC)OC,
+T0381,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CC(=C)C(=O)OCCC[Si](OC)(OC)OC,
+T0381,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OCCC[Si](OC)(OC)OC,
+T0381,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OCCC[Si](OC)(OC)OC,
+T0386,58,organic_siloxane,Requires organic substituent; silica alone excluded.,C[Si](C)(C)O[Si](C)(C)C,CHEBI:78002
+T0387,29,pure_saturated_hydrocarbon,Programmatic structural rule: pure_saturated_hydrocarbon. Pure C/H with only single bonds,CCC(C)C(C)C,CHEBI:151115
+T0388,62,carbonate_anion,Carbonate or bicarbonate anion; carbonate esters excluded.,C(=O)([O-])[O-].[Mn+2],
+T0395,42,organotin_example_extension,RG42 explicitly includes organotin examples despite its narrower transition-metal wording.,CCCC[Sn](=O)CCCC,
+T0398,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=O)OC1CCC(CC1)C(C)(C)C,CHEBI:189268
+T0402,16,pure_aromatic_hydrocarbon,Programmatic structural rule: pure_aromatic_hydrocarbon. Pure C/H structure with aromatic bond,CC1=C(C(=CC=C1)C)C,CHEBI:34037
+T0404,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,CCCCCCCC1CCC(=O)O1,CHEBI:10580
+T0416,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=O)OC1CC2CCC1(C2(C)C)C,
+T0417,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(CCCC(C)(C)O)CC=O,CHEBI:53459
+T0417,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,CC(CCCC(C)(C)O)CC=O,CHEBI:53459
+T0420,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(COC1=CC=CC=C1)O,
+T0420,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC(COC1=CC=CC=C1)O,
+T0425,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,COC(=O)C=C,CHEBI:82482
+T0425,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",COC(=O)C=C,CHEBI:82482
+T0425,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",COC(=O)C=C,CHEBI:82482
+T0426,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,CC(C)C1=CC=C(C=C1)CC(C)C=O,CHEBI:188336
+T0456,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,COC1=CC=C(C=C1)C=O,CHEBI:28235
+T0456,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,COC1=CC=C(C=C1)C=O,CHEBI:28235
+T0458,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCC(COC(=O)C(=C)C)(COC(=O)C(=C)C)COC(=O)C(=C)C,CHEBI:35029
+T0458,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CCC(COC(=O)C(=C)C)(COC(=O)C(=C)C)COC(=O)C(=C)C,CHEBI:35029
+T0458,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CCC(COC(=O)C(=C)C)(COC(=O)C(=C)C)COC(=O)C(=C)C,CHEBI:35029
+T0465,30,organic_peroxide,Includes peroxyacids; H2O2 alone excluded.,CC(C)(C)OOC(=O)C1=CC=CC=C1,
+T0470,4,alcohol,현재 ChEBI의 Z 이중결합 SMILES와 InChIKey를 대조해 일치 확인. 알코올 OH를 RG4에 대응. 이전 추출값 불일치는 현재 기록으로 교체하되 그 원인을 DB 오류로 단정하지 않음.,CC/C=C\CCO,CHEBI:28857
+T0473,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCOC(=O)CC(CC(=O)OCCCC)(C(=O)OCCCC)OC(=O)C,CHEBI:168067
+T0479,4,alcohol,Definition-derived structural rule alcohol,CC(O)COCC(C)O,
+T0479,14,ether,Definition-derived structural rule ether,CC(O)COCC(C)O,
+T0484,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,C1=CC=C(C=C1)C=CC=O,CHEBI:142921
+T0492,16,pure_aromatic_hydrocarbon,Definition-derived structural rule pure_aromatic_hydrocarbon,Cc1cccc(C)c1C,
+T0493,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,C=CC(=O)OCCOC1=CC=CC=C1,
+T0493,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,C=CC(=O)OCCOC1=CC=CC=C1,
+T0493,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",C=CC(=O)OCCOC1=CC=CC=C1,
+T0493,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",C=CC(=O)OCCOC1=CC=CC=C1,
+T0497,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=O)OCC(COC(=O)C)OC(=O)C,CHEBI:9661
+T0509,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,C=CC(=O)OCC1CCCO1,
+T0509,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,C=CC(=O)OCC1CCCO1,
+T0509,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",C=CC(=O)OCC1CCCO1,
+T0509,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",C=CC(=O)OCC1CCCO1,
+T0510,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OCCOCCOCCOC(=O)C(=C)C,
+T0510,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC(=C)C(=O)OCCOCCOCCOC(=O)C(=C)C,
+T0510,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OCCOCCOCCOC(=O)C(=C)C,
+T0510,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OCCOCCOCCOC(=O)C(=C)C,
+T0511,18,isocyanate_isothiocyanate,정의에 해당하는 isocyanate_isothiocyanate 부분구조 확인.,C1=CC=C(C(=C1)CC2=CC=C(C=C2)N=C=O)N=C=O,
+T0518,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCC(=O)OCC=C,CHEBI:171771
+T0522,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCCC(=O)OCC=C,CHEBI:180216
+T0524,6,amide_aromatic_representation,"N adjacent to amide carbonyl, including aromaticized cyclic amide representation.",CN(C)C(=O)C=C,
+T0524,6,amide_imide,Carbamate carbonyl excluded by terminal C/H requirement.,CN(C)C(=O)C=C,
+T0524,71,acrylamide_definition_example,RG71 lists acrylamide; explicit definition/example extension to N-substituted acrylamides.,CN(C)C(=O)C=C,
+T0524,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CN(C)C(=O)C=C,
+T0527,68,aromatic_amine,정의에 해당하는 aromatic_amine 부분구조 확인.,CCN(CC)C1=CC=C(C=C1)C,
+T0535,5,aldehyde,Definition-derived structural rule aldehyde,CCCCCC(C=O)=Cc1ccccc1,CHEBI:32318
+T0536,6,formamide,정의에 해당하는 formamide 부분구조 확인.,CCN(CC)C=O,CHEBI:183296
+T0540,4,alcohol,Excludes phenols and carboxylic acid OH.,CCC(C)(CCCC(C)C)O,CHEBI:84242
+T0541,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC1=CCC(CC1)C(C)(C)OC(=O)C,CHEBI:32320
+T0546,4,alcohol,ChEBI가 C=C 기하구조 미지정인 cinnamyl alcohol을 별도 정의. 해당 범위를 그대로 유지하고 E/Z 특정 이성질체로 바꾸지 않음. 일차 알코올 구조를 RG4에 대응.,OCC=Cc1ccccc1,CHEBI:17177
+T0551,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=O)OC1CC2CC1C3C2C=CC3,
+T0557,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCCC1CCC(=O)O1,CHEBI:145740
+T0561,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OC1CC2CCC1(C2(C)C)C,
+T0561,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OC1CC2CCC1(C2(C)C)C,
+T0561,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OC1CC2CCC1(C2(C)C)C,
+T0563,13,phosphate_ester,정의에 해당하는 phosphate_ester 부분구조 확인.,CC(C)CC(C)OP(=S)(OC(C)CC(C)C)[S-].CC(C)CC(C)OP(=S)(OC(C)CC(C)C)[S-].[Zn+2],
+T0564,6,amide_aromatic_representation,"N adjacent to amide carbonyl, including aromaticized cyclic amide representation.",C=CC(=O)N1CCOCC1,
+T0564,6,amide_imide,Carbamate carbonyl excluded by terminal C/H requirement.,C=CC(=O)N1CCOCC1,
+T0564,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,C=CC(=O)N1CCOCC1,
+T0564,71,acrylamide_definition_example,RG71 lists acrylamide; explicit definition/example extension to N-substituted acrylamides.,C=CC(=O)N1CCOCC1,
+T0564,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",C=CC(=O)N1CCOCC1,
+T0565,6,amide_aromatic_representation,N-vinyl lactam의 고리 C(=O)-N을 RG6에 대응. ILO/WHO ICSC1478의 중합 가능성 설명을 추가 근거로 RG76 배정. 비닐기만으로 RG71을 배정하지 않음.,C=CN1CCCC1=O,CHEBI:82551
+T0565,6,amide_imide,N-vinyl lactam의 고리 C(=O)-N을 RG6에 대응. ILO/WHO ICSC1478의 중합 가능성 설명을 추가 근거로 RG76 배정. 비닐기만으로 RG71을 배정하지 않음.,C=CN1CCCC1=O,CHEBI:82551
+T0565,76,icsc1478_material_polymerization,N-vinyl lactam의 고리 C(=O)-N을 RG6에 대응. ILO/WHO ICSC1478의 중합 가능성 설명을 추가 근거로 RG76 배정. 비닐기만으로 RG71을 배정하지 않음.,C=CN1CCCC1=O,CHEBI:82551
+T0566,73,quaternary_onium,Not primary/secondary/tertiary ammonium.,CCCCCCCCCC[N+](C)(C)CCCCCCCCCC.[Cl-],CHEBI:79935
+T0572,4,alcohol,"NIST의 CAS·분자식·InChI로 C10H22O3 구조 확인. C-O-C는 RG14, 말단 OH는 RG4에 해당. 공식 CAMEO 원문 RG14를 별도 보존하고 연구 주 입력에는 정의가 지지하는 RG4+14를 사용. 이는 NOAA 공식 배정 변경이 아닌 연구자 보완이며 원문만 쓰는 비교 네트워크를 별도 제공.",CCCCCCOCCOCCO,
+T0572,14,ether,"NIST의 CAS·분자식·InChI로 C10H22O3 구조 확인. C-O-C는 RG14, 말단 OH는 RG4에 해당. 공식 CAMEO 원문 RG14를 별도 보존하고 연구 주 입력에는 정의가 지지하는 RG4+14를 사용. 이는 NOAA 공식 배정 변경이 아닌 연구자 보완이며 원문만 쓰는 비교 네트워크를 별도 제공.",CCCCCCOCCOCCO,
+T0573,37,acid_anhydride,Definition-derived structural rule acid_anhydride,CC12CCCC=C1C(=O)OC2=O,
+T0574,4,alcohol,Excludes phenols and carboxylic acid OH.,CCCCCCO,CHEBI:87393
+T0577,58,organic_siloxane,Requires organic substituent; silica alone excluded.,C[Si](C)(C)O[Si](C)(C)O[Si](C)(C)C,CHEBI:9147
+T0585,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,C=CCOC(=O)CCC1CCCCC1,CHEBI:31188
+T0593,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCC(CC)COC(=O)C=CC(=O)OCC(CC)CCCC,
+T0599,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,C(CC=O)CC=O,CHEBI:64276
+T0600,58,organic_siloxane,Requires organic substituent; silica alone excluded.,C[Si](C)(C=C)O[Si](C)(C)C=C,
+T0604,20,thiol,정의에 해당하는 thiol 부분구조 확인.,CO[Si](CCCS)(OC)OC,
+T0604,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](CCCS)(OC)OC,
+T0609,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,CC(CCC=C(C)C)CC=O,CHEBI:47856
+T0611,12,thiocarbamate_thiono,정의에 해당하는 thiocarbamate_thiono 부분구조 확인.,CCCCN(CCCC)C(=S)[S-].CCCCN(CCCC)C(=S)[S-].[Zn+2],
+T0620,4,alcohol,Excludes phenols and carboxylic acid OH.,CCCCCCOCCO,
+T0620,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CCCCCCOCCO,
+T0622,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(CCC=C(C)C)CCOC(=O)C,CHEBI:70478
+T0623,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",C1CC(CC(C1)CN)CN,
+T0629,37,acid_anhydride,정의에 해당하는 acid_anhydride 부분구조 확인.,C1CCC2C(C1)C(=O)OC2=O,CHEBI:103210
+T0630,69,inorganic_nitrate,정의에 해당하는 inorganic_nitrate 부분구조 확인.,[N+](=O)([O-])[O-].[N+](=O)([O-])[O-].[Ca+2],CHEBI:64205
+T0638,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCOC(=O)CC(=O)OCC,CHEBI:167785
+T0646,4,alcohol,Excludes phenols and carboxylic acid OH.,CCOC(=O)CC(CC(=O)OCC)(C(=O)OCC)O,CHEBI:168426
+T0646,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCOC(=O)CC(CC(=O)OCC)(C(=O)OCC)O,CHEBI:168426
+T0648,4,alcohol,Excludes phenols and carboxylic acid OH.,C(CO)CO,CHEBI:16109
+T0651,4,alcohol,Excludes phenols and carboxylic acid OH.,CCOCC(C)O,
+T0651,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CCOCC(C)O,
+T0652,4,alcohol,Definition-derived structural rule alcohol,CC(C)(O)CCCC1=CCC(C=O)CC1,
+T0652,5,aldehyde,Definition-derived structural rule aldehyde,CC(C)(O)CCCC1=CCC(C=O)CC1,
+T0656,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CCOCCOCCOC,
+T0662,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,C1CCC(=O)OCC1,CHEBI:17915
+T0667,19,ketone,Definition-derived structural rule ketone,CC(=O)C=CC1C(C)=CCCC1(C)C,CHEBI:32319
+T0670,23,explicit_definition_example,RG23 공식 예시의 원소 금.,[Au],CHEBI:29287;CHEBI:30050
+T0679,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CO[Si](CCCN)(OC)OC,
+T0679,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](CCCN)(OC)OC,
+T0680,29,pure_saturated_hydrocarbon,Programmatic structural rule: pure_saturated_hydrocarbon. Pure C/H with only single bonds,CC1CCC(C1)C,
+T0689,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCOCCOCCOC(=O)C=C,
+T0689,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CCOCCOCCOC(=O)C=C,
+T0689,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CCOCCOCCOC(=O)C=C,
+T0689,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CCOCCOCCOC(=O)C=C,
+T0690,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OCCOC(=O)C(=C)C,CHEBI:53436
+T0690,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OCCOC(=O)C(=C)C,CHEBI:53436
+T0690,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OCCOC(=O)C(=C)C,CHEBI:53436
+T0691,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CC(C)N(C)C,
+T0693,4,alcohol,Definition-derived structural rule alcohol,CC(C)CCCCCCCCCCO,
+T0700,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CN(C)CCN(C)CCN(C)C,CHEBI:39475
+T0701,2,explicit_definition_example,RG2 공식 예시의 과염소산. 용액 농도에 따른 제품형 범위는 추가하지 않음.,OCl(=O)(=O)=O,CHEBI:29221
+T0706,42,organotin_example_extension,RG42 explicitly includes organotin examples despite its narrower transition-metal wording.,CCCCCCCCCCCC(=O)O[Sn](CCCCCCCC)(CCCCCCCC)OC(=O)CCCCCCCCCCC,
+T0709,14,ether,명칭의 trans/E와 ChEBI의 E 이중결합 구조를 대조. 메톡시의 C-O-C를 RG14에 대응. 다른 이성질체로 확대하지 않음.,C/C=C/c1ccc(OC)cc1,CHEBI:35616
+T0717,19,ketone,Definition-derived structural rule ketone,CCC(=O)C=CC1C(C)=CCCC1(C)C,
+T0718,13,carboxylate_ester,Neryl acetate의 Z 구조와 CAS를 대조. 아세트산 에스터 결합을 RG13에 대응. Geranyl acetate의 E 구조로 치환하지 않음.,CC(=O)OC/C=C(/C)CCC=C(C)C,CHEBI:141210
+T0724,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OC1CCCCC1,
+T0724,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OC1CCCCC1,
+T0724,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OC1CCCCC1,
+T0726,16,pure_aromatic_hydrocarbon,Definition-derived structural rule pure_aromatic_hydrocarbon,c1ccc(-c2cccc(-c3ccccc3)c2)cc1,
+T0733,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,CCCCCC1CCC(=O)O1,CHEBI:10575
+T0734,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCC(=O)OCCC(C)C,CHEBI:87422
+T0738,3,carboxylic_acid,Free acid only; carboxylate salts not silently protonated.,C(CS)C(=O)O,CHEBI:44111
+T0738,20,thiol,정의에 해당하는 thiol 부분구조 확인.,C(CS)C(=O)O,CHEBI:44111
+T0739,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](C)(C)OC,
+T0748,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(C)COC(=O)CCCCC(=O)OCC(C)C,CHEBI:34708
+T0749,33,inorganic_sulfide,"Programmatic structural rule: inorganic_sulfide. Isolated inorganic sulfide or hydrosulfide, or H2S",[Na+].[SH-],
+T0757,47,carbon_fluorine,정의에 해당하는 carbon_fluorine 부분구조 확인.,CC(CC(F)(F)F)(F)F,
+T0764,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,COCCO[Si](C=C)(OCCOC)OCCOC,
+T0764,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,COCCO[Si](C=C)(OCCOC)OCCOC,
+T0765,20,thioether,정의에 해당하는 thioether 부분구조 확인.,CCCCCCCCSCC1=CC(=C(C(=C1)C)O)CSCCCCCCCC,
+T0765,31,phenol,정의에 해당하는 phenol 부분구조 확인.,CCCCCCCCSCC1=CC(=C(C(=C1)C)O)CSCCCCCCCC,
+T0768,13,borate_ester,정의에 해당하는 borate_ester 부분구조 확인.,B(OCC)(OCC)OCC,CHEBI:38916
+T0769,4,alcohol,Excludes phenols and carboxylic acid OH.,C=CC(=O)OCCCCO,
+T0769,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,C=CC(=O)OCCCCO,
+T0769,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",C=CC(=O)OCCCCO,
+T0769,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",C=CC(=O)OCCCCO,
+T0770,16,pure_aromatic_hydrocarbon,Programmatic structural rule: pure_aromatic_hydrocarbon. Pure C/H structure with aromatic bond,CC(C)(CC(=C)C1=CC=CC=C1)C2=CC=CC=C2,
+T0770,76,styrenic_monomer,RG76 explicitly includes styrene and derivatives.,CC(C)(CC(=C)C1=CC=CC=C1)C2=CC=CC=C2,
+T0773,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CNC1=CC=CC=C1C(=O)OC,CHEBI:142267
+T0773,68,aromatic_amine,정의에 해당하는 aromatic_amine 부분구조 확인.,CNC1=CC=CC=C1C(=O)OC,CHEBI:142267
+T0774,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCC(=O)OCC,CHEBI:86055
+T0775,69,inorganic_nitrate,정의에 해당하는 inorganic_nitrate 부분구조 확인.,[N+](=O)([O-])[O-].[N+](=O)([O-])[O-].[Ni+2],
+T0780,3,carboxylic_acid,Free acid only; carboxylate salts not silently protonated.,CCCCCCCCC(=O)O,CHEBI:29019
+T0789,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(=CCCC(=CCCC(C)(C=C)O)C)C,CHEBI:7524
+T0798,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CCC(CC1=CC=CC=C1)(C(=O)C2=CC=C(C=C2)N3CCOCC3)N(C)C,
+T0798,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CCC(CC1=CC=CC=C1)(C(=O)C2=CC=C(C=C2)N3CCOCC3)N(C)C,
+T0798,19,ketone,정의에 해당하는 ketone 부분구조 확인.,CCC(CC1=CC=CC=C1)(C(=O)C2=CC=C(C=C2)N3CCOCC3)N(C)C,
+T0798,68,aromatic_amine,정의에 해당하는 aromatic_amine 부분구조 확인.,CCC(CC1=CC=CC=C1)(C(=O)C2=CC=C(C=C2)N3CCOCC3)N(C)C,
+T0802,37,acid_anhydride,정의에 해당하는 acid_anhydride 부분구조 확인.,CC1CCC2C(C1)C(=O)OC2=O,
+T0803,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](C1=CC=CC=C1)(OC)OC,
+T0804,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCC(CC)COC(=O)CS[Sn](C)(C)SCC(=O)OCC(CC)CCCC,
+T0804,42,organotin_example_extension,RG42 explicitly includes organotin examples despite its narrower transition-metal wording.,CCCCC(CC)COC(=O)CS[Sn](C)(C)SCC(=O)OCC(CC)CCCC,
+T0806,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,C=CCCCCCCCCC=O,
+T0818,8,azo,정의에 해당하는 azo 부분구조 확인.,C1=CC=C2C(=C1)C=CC(=C2N=NC3=C(C4=CC=CC=C4C=C3)S(=O)(=O)[O-])O.C1=CC=C2C(=C1)C=CC(=C2N=NC3=C(C4=CC=CC=C4C=C3)S(=O)(=O)[O-])O.[Ba+2],
+T0818,31,phenol,정의에 해당하는 phenol 부분구조 확인.,C1=CC=C2C(=C1)C=CC(=C2N=NC3=C(C4=CC=CC=C4C=C3)S(=O)(=O)[O-])O.C1=CC=C2C(=C1)C=CC(=C2N=NC3=C(C4=CC=CC=C4C=C3)S(=O)(=O)[O-])O.[Ba+2],
+T0818,32,sulfonate,정의에 해당하는 sulfonate 부분구조 확인.,C1=CC=C2C(=C1)C=CC(=C2N=NC3=C(C4=CC=CC=C4C=C3)S(=O)(=O)[O-])O.C1=CC=C2C(=C1)C=CC(=C2N=NC3=C(C4=CC=CC=C4C=C3)S(=O)(=O)[O-])O.[Ba+2],
+T0829,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCCCC[Sn](CCCCCCCC)(SCC(=O)OCC(CC)CCCC)SCC(=O)OCC(CC)CCCC,
+T0829,42,organotin_example_extension,RG42 explicitly includes organotin examples despite its narrower transition-metal wording.,CCCCCCCC[Sn](CCCCCCCC)(SCC(=O)OCC(CC)CCCC)SCC(=O)OCC(CC)CCCC,
+T0830,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCC(CC)COC(=O)CS[Sn](C)(SCC(=O)OCC(CC)CCCC)SCC(=O)OCC(CC)CCCC,
+T0830,42,organotin_example_extension,RG42 explicitly includes organotin examples despite its narrower transition-metal wording.,CCCCC(CC)COC(=O)CS[Sn](C)(SCC(=O)OCC(CC)CCCC)SCC(=O)OCC(CC)CCCC,
+T0832,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCC(CC)COC(=O)C(=C)C,
+T0832,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CCCCC(CC)COC(=O)C(=C)C,
+T0832,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CCCCC(CC)COC(=O)C(=C)C,
+T0834,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,COC(=O)C=CC1=CC=CC=C1,CHEBI:6857
+T0835,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,CC(CCC=C(C)C)C=O,CHEBI:229323
+T0838,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CO[Si](C)(CCCNCCN)OC,
+T0838,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CO[Si](C)(CCCNCCN)OC,
+T0839,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",COCCCN,
+T0839,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,COCCCN,
+T0840,5,aldehyde,명칭의 (E)-2-hexenal과 ChEBI의 E 이중결합을 대조. 말단 -CHO를 RG5에 대응.,CCC/C=C/C=O,CHEBI:28913
+T0841,22,explicit_definition_example,RG22 공식 예시의 원소 스트론튬.,[Sr],CHEBI:33324
+T0845,4,alcohol,Excludes phenols and carboxylic acid OH.,CCC(CO)(CO)N,
+T0845,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CCC(CO)(CO)N,
+T0850,7,pyridine_type_N,Heteroaromatic basic N motif; not a measured pKa.,CN1C=CN=C1,CHEBI:113454
+T0853,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC1=CC=C(C=C1)OC,CHEBI:89728
+T0854,31,phenol,정의에 해당하는 phenol 부분구조 확인.,CC1=CC=C(C=C1)O,CHEBI:17847
+T0858,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCC(C)COC(=O)C,CHEBI:50585
+T0862,31,phenol,CAS·명칭·C14H22O 및 para-tert-octyl 치환 구조가 맞는 CHEBI:34445를 채택. C11H16O의 p-tert-amylphenol 후보는 다른 물질로 배제. 페놀 OH를 RG31에 대응.,CC(C)(C)CC(C)(C)c1ccc(O)cc1,CHEBI:34445
+T0869,37,acid_anhydride,Definition-derived structural rule acid_anhydride,CC12CCCCC1C(=O)OC2=O,
+T0877,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCOC(=O)C1=CC=CC=C1,CHEBI:156074
+T0878,31,phenol,정의에 해당하는 phenol 부분구조 확인.,CC1=CC=CC=C1O,CHEBI:28054
+T0881,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCCC#CC(=O)OC,CHEBI:51749
+T0881,64,internal_alkyne,정의에 해당하는 internal_alkyne 부분구조 확인.,CCCCCCC#CC(=O)OC,CHEBI:51749
+T0884,5,aldehyde,정의에 해당하는 aldehyde 부분구조 확인.,C1=CC=C(C=C1)CC=O,CHEBI:16424
+T0885,12,thiocarbamate_thiono,정의에 해당하는 thiocarbamate_thiono 부분구조 확인.,CCN(CC)C(=S)[S-].CCN(CC)C(=S)[S-].[Zn+2],CHEBI:144351
+T0887,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCCCCCCCCOC(=O)C=C,CHEBI:191951
+T0887,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CCCCCCCCCCCCOC(=O)C=C,CHEBI:191951
+T0887,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CCCCCCCCCCCCOC(=O)C=C,CHEBI:191951
+T0889,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCC(COC(=O)CCS)(COC(=O)CCS)COC(=O)CCS,
+T0889,20,thiol,정의에 해당하는 thiol 부분구조 확인.,CCC(COC(=O)CCS)(COC(=O)CCS)COC(=O)CCS,
+T0890,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCC1CCC(=O)O1,CHEBI:145738
+T0895,4,alcohol,Definition-derived structural rule alcohol,CCCCCCCCCCCC(=O)OCC(O)C1OCC(O)C1O,
+T0895,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,CCCCCCCCCCCC(=O)OCC(O)C1OCC(O)C1O,
+T0895,14,ether,Definition-derived structural rule ether,CCCCCCCCCCCC(=O)OCC(O)C1OCC(O)C1O,
+T0900,12,thiocarbamate_thiono,정의에 해당하는 thiocarbamate_thiono 부분구조 확인.,CCCCCN(CCCCC)C(=S)[S-].CCCCCN(CCCCC)C(=S)[S-].[Zn+2],
+T0902,7,aliphatic_amine,"Amide, sulfonamide, hydrazine and aromatic amine N excluded.",CCN(C(C)C)C(C)C,CHEBI:193590
+T0904,58,alkoxysilane_example_extension,RG58 includes Si-O compounds and alkoxysilane examples; no assignment to silica from Si=O.,CCO[Si](C=C)(OCC)OCC,
+T0906,31,phenol,정의에 해당하는 phenol 부분구조 확인.,CC1=CC(=CC=C1)O,CHEBI:17231
+T0909,4,alcohol,Excludes phenols and carboxylic acid OH.,CCCC(CO)O,
+T0926,62,carbonate_anion,Carbonate or bicarbonate anion; carbonate esters excluded.,C(=O)([O-])[O-].[Ni+2],
+T0929,4,alcohol,Excludes phenols and carboxylic acid OH.,C(CCO)CCO,CHEBI:185431
+T0931,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCOCCOCCOC(=O)CCCCC(=O)OCCOCCOCCCC,
+T0931,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CCCCOCCOCCOC(=O)CCCCC(=O)OCCOCCOCCCC,
+T0942,17,aliphatic_halide,Excludes aryl halides and acyl halides; fluorine RG47.,C=CC(=C)Cl,CHEBI:39481
+T0942,65,conjugated_diene,정의에 해당하는 conjugated_diene 부분구조 확인.,C=CC(=C)Cl,CHEBI:39481
+T0942,76,chloroprene_review,Chloroprene monomer: material-specific public source recorded separately.,C=CC(=C)Cl,CHEBI:39481
+T0943,8,benzotriazole_example_core,"RG8 explicitly lists 1,2,3-benzotriazole; retained core in substituted derivatives.",CCC(C)(C)C1=CC(=C(C(=C1)N2N=C3C=CC=CC3=N2)O)C(C)(C)CC,
+T0943,31,phenol,정의에 해당하는 phenol 부분구조 확인.,CCC(C)(C)C1=CC(=C(C(=C1)N2N=C3C=CC=CC3=N2)O)C(C)(C)CC,
+T0944,32,sulfonate,Definition-derived structural rule sulfonate,CCCCCCCCCc1cc2ccccc2c(S(=O)(=O)[O-])c1CCCCCCCCC.CCCCCCCCCc1cc2ccccc2c(S(=O)(=O)[O-])c1CCCCCCCCC.[Zn+2],
+T0946,26,nitrile,정의에 해당하는 nitrile 부분구조 확인.,CC(CCC=C(C)C)CC#N,
+T0949,19,ketone,Definition-derived structural rule ketone,C=C(C)C1CC=C(C)C(=O)C1,CHEBI:15400
+T0963,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,COCCOCCOCCOCCOC,CHEBI:46785
+T0965,10,explicit_definition_example,RG10 공식 예시 barium hydroxide. 현재 무수 조성과 일치.,[OH-].[OH-].[Ba+2],CHEBI:32592
+T0966,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OCC1CCCO1,CHEBI:189338
+T0966,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC(=C)C(=O)OCC1CCCO1,CHEBI:189338
+T0966,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OCC1CCCO1,CHEBI:189338
+T0966,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OCC1CCCO1,CHEBI:189338
+T0967,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCCCCCCCCCCCCCCCOC(=O)C(=C)C,
+T0967,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CCCCCCCCCCCCCCCCCCOC(=O)C(=C)C,
+T0967,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CCCCCCCCCCCCCCCCCCOC(=O)C(=C)C,
+T0968,29,pure_saturated_hydrocarbon,Programmatic structural rule: pure_saturated_hydrocarbon. Pure C/H with only single bonds,CCCCCC(C)C,
+T0979,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,CCCCCCCCCCCCCOC(=O)CCCCC(=O)OCCCCCCCCCCCCC,
+T0980,4,alcohol,Excludes phenols and carboxylic acid OH.,CC(COC(C)COC(C)COC)O,CHEBI:183311
+T0980,14,ether,Three-membered cyclic ethers are represented by epoxide RG34; acetals can also match RG70.,CC(COC(C)COC(C)COC)O,CHEBI:183311
+T0981,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(=C)C(=O)OCC1=CC=CC=C1,
+T0981,71,acrylate,"Acrylic/methacrylic acid, esters and salts.",CC(=C)C(=O)OCC1=CC=CC=C1,
+T0981,76,acrylic_class_polymerizable,"RG76 explicitly includes acrylic acid, acrylate and acrylamide derivatives.",CC(=C)C(=O)OCC1=CC=CC=C1,
+T0982,16,pure_aromatic_hydrocarbon,Definition-derived structural rule pure_aromatic_hydrocarbon,CC(C)c1cccc2c(C(C)C)cccc12,
+T0994,51,explicit_definition_example,RG51 정의가 알루미늄 질화물을 명시적으로 포함.,N#[Al],CHEBI:50884
+T0995,18,isocyanate_isothiocyanate,정의에 해당하는 isocyanate_isothiocyanate 부분구조 확인.,C1=CC=C(C(=C1)CC2=CC=CC=C2N=C=O)N=C=O,
+T0997,4,alcohol,Excludes phenols and carboxylic acid OH.,CCCC(C(CC)CO)O,CHEBI:34273
+T0999,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CCCCOC(=O)C=CC(=O)OCCCC,
+T1008,13,carboxylate_ester,정의에 해당하는 carboxylate_ester 부분구조 확인.,CC(C)CCOC(=O)CC(C)C,CHEBI:31727
+T1010,13,carboxylate_ester,Definition-derived structural rule carboxylate_ester,CC1(C)C(C=C(Cl)C(F)(F)F)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,
+T1010,14,ether,Definition-derived structural rule ether,CC1(C)C(C=C(Cl)C(F)(F)F)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,
+T1010,17,aliphatic_halide,Definition-derived structural rule aliphatic_halide,CC1(C)C(C=C(Cl)C(F)(F)F)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,
+T1010,26,nitrile,Definition-derived structural rule nitrile,CC1(C)C(C=C(Cl)C(F)(F)F)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,
+T1010,47,carbon_fluorine,Definition-derived structural rule carbon_fluorine,CC1(C)C(C=C(Cl)C(F)(F)F)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,

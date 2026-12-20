@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>분리보관 적합성 조회와 배치 검산</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--mute:#5c5c5c;--line:#dadada;--soft:#f4f5f7;--accent:#1f5fae;--bad:#b3261e;--warn:#855600;--good:#1b6b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#ececec;--mute:#a9adb3;--line:#3a3e44;--soft:#202328;--accent:#8ab8f2;--bad:#ff9a91;--warn:#f0bd63;--good:#7fd19b}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:960px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:24px;line-height:1.35;margin:0 0 6px}h2{font-size:18px;margin:30px 0 8px}p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 20px}
+[role=tab]{font:inherit;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:700;margin-bottom:4px}
+input,select,textarea,.act{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--mute);border-radius:6px;padding:9px 11px}
+input,textarea{width:100%}textarea{min-height:120px;font-family:Consolas,monospace;font-size:14px}
+.act{cursor:pointer;background:var(--soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.cand{margin-top:8px;font-size:14px}
+.cand button{font:inherit;display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:7px 4px;cursor:pointer;color:var(--accent)}
+#grade{margin-top:20px;padding:16px 18px;border:2px solid var(--line);border-radius:8px}
+#grade b{font-size:26px;display:block;line-height:1.3}
+#grade.x{border-color:var(--bad)}#grade.x b{color:var(--bad)}#grade.c{border-color:var(--warn)}#grade.c b{color:var(--warn)}#grade.g{border-color:var(--good)}#grade.g b{color:var(--good)}#grade.u{border-style:dashed}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mute);font-size:14px}td.n,th.n{white-space:nowrap}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc{overflow-x:auto}.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:12px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>분리보관 적합성 조회와 배치 검산</h1>
+<p class="mute">767개 기록의 쌍 등급을 찾고, 논문의 배치를 이 화면에서 다시 채점합니다. 입력한 내용은 밖으로 보내지 않습니다. 연구용 시제품이며 함께 보관해도 된다는 허가가 아닙니다.</p>
+<div role="tablist" aria-label="기능">
+<button role="tab" id="t1" aria-controls="p1">두 물질 조회</button><button role="tab" id="t2" aria-controls="p2">배치 검산</button><button role="tab" id="t3" aria-controls="p3">내 배치 채점</button>
+</div>
+
+<section role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="row">
+<div><label for="a">첫째 물질</label><input id="a" autocomplete="off" placeholder="물질명 또는 기록 번호 (예: 아세톤, T0010)"><div class="cand" id="ca"></div></div>
+<div><label for="b">둘째 물질</label><input id="b" autocomplete="off" placeholder="물질명 또는 기록 번호"><div class="cand" id="cb"></div></div>
+</div>
+<div id="grade" aria-live="polite"></div><div id="out"></div>
+<h2>첫째 물질의 상대</h2>
+<p><select id="f" aria-label="보여 줄 상대"><option value="2">비적합한 상대</option><option value="1">주의가 필요한 상대</option><option value="9">등급이 바뀔 수 있는 상대</option></select> <span id="n" class="mute"></span></p>
+<div id="list" class="sc"></div>
+</section>
+
+<section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<p>군 수를 고르면 저장된 배치에서 같은 군에 놓인 쌍을 그룹 규칙으로 모두 다시 판정합니다.</p>
+<div class="bar"><div><label for="k">군 수</label><select id="k"></select></div><button class="act" id="all">1~49군을 모두 다시 계산</button></div>
+<div id="sum" aria-live="polite"></div>
+<h2>군마다의 구성</h2><div id="groups" class="sc"></div>
+</section>
+
+<section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+<p>다른 배치를 붙여 넣으면 같은 규칙으로 채점합니다. 한 줄에 <code>기록 번호,군 번호</code>를 적습니다. 767건이 한 번씩 있어야 논문의 최솟값과 견줍니다.</p>
+<label for="mine">배치</label><textarea id="mine" spellcheck="false" placeholder="T0001,1&#10;T0002,1&#10;T0003,2"></textarea>
+<div class="bar" style="margin-top:10px"><button class="act" id="score">채점</button><button class="act" id="fill">논문의 23군 배치 넣기</button></div>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<footer class="mute">
+<p>등급은 CAMEO Chemicals 3.1.0의 반응성 그룹 규칙에 따릅니다. 양, 농도, 온도, 용기의 상태는 들어 있지 않습니다. 용액과 혼합물은 대표 형태와 다를 수 있습니다. 이 화면은 NOAA나 EPA가 만들거나 보증한 것이 아닙니다.</p>
+<p>참조표에 없는 물질은 적합이 아니라 판정할 수 없음입니다. 실제 보관 전에 물질안전보건자료와 법령의 보관 기준을 확인하십시오. 한국어 그룹 이름은 이 연구에서 옮긴 것이며 괄호의 번호는 CAMEO의 그룹 번호입니다. 자료 확정일은 2026년 11월 16일입니다.</p>
+</footer>
+</main>
+<script>
+// REC: [기록 번호, 이름, 그룹, 다른 판정의 그룹(없으면 0), 공식 근거 여부, 대표 형태, 1~49군의 군 번호]
+const REC=__REC__;
+const REL=__REL__,KO=__KO__,EN=__EN__,WN=__WN__,PAPER=__PAPER__,G=['적합','주의','비적합'];
+const N=REC.length,ROW=new Map(REC.map((r,i)=>[r[0],i]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const names=r=>r[1].split(';').map(s=>s.trim()),head=r=>names(r)[0],num=x=>x.toLocaleString('en-US');
+
+// 이름이나 기록 번호가 정확히 하나와 맞을 때에만 답한다. 일부만 맞으면 후보를 보여 준다.
+function find(q){
+  const m=q.trim().toLowerCase();
+  if(!m)return{hit:null,near:[]};
+  const e=REC.filter(r=>r[0].toLowerCase()===m||r[1].toLowerCase()===m||names(r).some(s=>s.toLowerCase()===m));
+  if(e.length===1)return{hit:e[0],near:[]};
+  return{hit:null,near:e.length?e:REC.filter(r=>r[1].toLowerCase().includes(m))};
+}
+// 두 기록의 그룹을 모두 짝지어 가장 엄격한 등급과 그 이유를 찾는다.
+function cross(x,y){
+  let top=0,why=[];
+  for(const i of x)for(const j of y){
+    const[g,h]=REL[Math.min(i,j)+'~'+Math.max(i,j)];
+    if(g>top){top=g;why=[]}
+    if(g===top&&g)why.push([i,j,h]);
+  }
+  return{g:top,why};
+}
+// 다른 판정까지 넣었을 때 나올 수 있는 등급
+function span(a,b){
+  const s=new Set();
+  for(const x of[a[2],a[3]])if(x)for(const y of[b[2],b[3]])if(y)s.add(cross(x,y).g);
+  return[...s].sort();
+}
+let LEVEL=null;
+function levels(){                                        // 293,761쌍의 등급
+  if(LEVEL)return LEVEL;
+  LEVEL=new Uint8Array(N*N);
+  for(let i=0;i<N;i++)for(let j=0;j<i;j++)LEVEL[i*N+j]=LEVEL[j*N+i]=cross(REC[i][2],REC[j][2]).g;
+  return LEVEL;
+}
+// 군 번호의 목록을 채점한다. 기록이 한 건뿐인 군은 평균 지수에서 뺀다.
+function score(labels){
+  const L=levels(),by=new Map();
+  labels.forEach((g,i)=>{if(!by.has(g))by.set(g,[]);by.get(g).push(i)});
+  const blocks=[...by].sort((a,b)=>a[0]-b[0]).map(([g,v])=>{
+    const c=[0,0,0];
+    for(let a=1;a<v.length;a++)for(let b=0;b<a;b++)c[L[v[a]*N+v[b]]]++;
+    const pairs=v.length*(v.length-1)/2;
+    return{g,v,pairs,bad:c[2],care:c[1],index:pairs?100*(2*c[2]+c[1])/(2*pairs):null};
+  });
+  const use=blocks.filter(b=>b.pairs),sum=f=>use.reduce((s,b)=>s+f(b),0);
+  return{blocks,groups:blocks.length,bad:sum(b=>b.bad),care:sum(b=>b.care),mean:use.length?sum(b=>b.index)/use.length:null,max:use.length?Math.max(...use.map(b=>b.index)):null};
+}
+const stored=k=>REC.map(r=>r[6][k-1]);
+
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),gn=i=>`<span title="${esc(EN[i])}">${esc(KO[i])}&nbsp;(${i})</span>`,fix=x=>x===null?'':x.toFixed(2);
+let memory=23;
+function side(q,box,set){
+  const f=find(q);box.textContent='';
+  if(!f.hit&&q.trim()){
+    if(f.near.length){
+      box.append(`일부만 맞는 기록이 ${f.near.length}건입니다. 같은 물질이면 고르십시오.`);
+      for(const r of f.near.slice(0,8)){const b=document.createElement('button');b.textContent=`${head(r)}  ${r[0]}`;b.onclick=()=>set(r[0]);box.append(b)}
+    }else box.textContent='참조표에 없는 물질입니다.';
+  }
+  return f.hit;
+}
+function show(){
+  const a=side($('a').value,$('ca'),v=>{$('a').value=v;show()}),b=side($('b').value,$('cb'),v=>{$('b').value=v;show()}),d=$('grade'),o=$('out');
+  if(!a||!b||a===b){
+    d.className='u';d.innerHTML='<b>판정할 수 없음</b>'+(a&&a===b?'같은 기록을 두 번 넣었습니다.':'서로 다른 두 기록이 정확히 정해져야 등급을 답합니다.');o.innerHTML='';
+  }else{
+    const r=cross(a[2],b[2]),s=span(a,b);d.className=['g','c','x'][r.g];
+    d.innerHTML=`<b>${G[r.g]}</b>`+(s.length>1?`다른 판정이 맞으면 ${s.filter(x=>x!==r.g).map(x=>['적합으로','주의로','비적합으로'][x]).join(' 또는 ')} 바뀝니다. 그룹을 먼저 확인하십시오.`:r.g===2?'떼어 놓습니다.':r.g===1?'조건에 따라 위험할 수 있습니다. 함께 두려면 조건을 확인하십시오.':'규칙에서 알려진 위험한 반응이 없습니다. 양과 농도, 형태를 확인하십시오.');
+    o.innerHTML=(r.why.length?`<h2>등급을 정한 그룹의 조합</h2><div class="sc"><table><tr><th>첫째 물질의 그룹</th><th>둘째 물질의 그룹</th><th>경고</th></tr>${r.why.map(([i,j,h])=>`<tr><td>${gn(i)}</td><td>${gn(j)}</td><td>${h.map(x=>WN[x]).join(', ')||'없음'}</td></tr>`).join('')}</table></div>`:'')+
+      `<h2>두 기록의 근거</h2><div class="sc"><table><tr><th>물질</th><th class="n">기록 번호</th><th>그룹</th><th>근거</th><th>대표 형태</th></tr>${[a,b].map(x=>`<tr><td>${esc(head(x))}</td><td class="n">${x[0]}</td><td>${x[2].map(gn).join(', ')}${x[3]?`<br><span class="mute">다른 판정: ${x[3].map(gn).join(', ')}</span>`:''}</td><td class="n">${x[4]?'공식 근거':'정의 근거'}</td><td>${esc(x[5])}</td></tr>`).join('')}</table></div>`+
+      `<h2>767건의 기본 배치에서</h2><p><select id="m" aria-label="군 수">${Array.from({length:48},(_,i)=>`<option${48-i===memory?' selected':''}>${48-i}</option>`).join('')}</select> 개 군으로 나누면 두 기록은 <b>${a[6][memory-1]===b[6][memory-1]?'같은 군':'다른 군'}</b>에 있습니다. <span class="mute">사업장의 재고에서는 배치를 다시 구해야 합니다.</span></p>`;
+    $('m').onchange=e=>{memory=+e.target.value;show()};
+  }
+  const w=+$('f').value,l=a?REC.filter(x=>x!==a&&(w===9?span(a,x).length>1:cross(a[2],x[2]).g===w)):[];
+  $('n').textContent=a?`${head(a)}의 상대 766건 가운데 ${l.length}건`:'첫째 물질을 먼저 넣으십시오.';
+  $('list').innerHTML=l.length?`<table><tr><th>물질</th><th class="n">기록 번호</th><th>경고</th></tr>${l.map(x=>`<tr><td>${esc(head(x))}</td><td class="n">${x[0]}</td><td>${[...new Set(cross(a[2],x[2]).why.flatMap(y=>y[2]))].map(y=>WN[y]).join(', ')||'없음'}</td></tr>`).join('')}</table>`:'';
+}
+const mark=ok=>ok?'<span class="ok">같음</span>':'<span class="no">다름</span>';
+function table(s){
+  return`<table><tr><th class="r">군</th><th class="r">기록</th><th class="r">전체 쌍</th><th class="r">비적합 쌍</th><th class="r">주의 쌍</th><th class="r">지수</th><th>비적합 쌍에 든 물질</th></tr>${s.blocks.map(b=>{
+    const L=levels(),t=b.bad?b.v.filter(i=>b.v.some(j=>i!==j&&L[i*N+j]===2)):[];
+    return`<tr><td class="r">${esc(b.g)}</td><td class="r">${num(b.v.length)}</td><td class="r">${num(b.pairs)}</td><td class="r">${num(b.bad)}</td><td class="r">${num(b.care)}</td><td class="r">${fix(b.index)}</td><td>${t.slice(0,6).map(i=>esc(head(REC[i]))).join(', ')}${t.length>6?` 외 ${num(t.length-6)}건`:''}</td></tr>`}).join('')}</table>`;
+}
+function verify(){
+  const k=+$('k').value,s=score(stored(k)),p=PAPER[k];
+  const line=(name,x,y)=>`<tr><td>${name}</td><td class="r">${x}</td><td class="r">${y}</td><td>${mark(x===y)}</td></tr>`;
+  $('sum').innerHTML=`<div class="sc"><table><tr><th></th><th class="r">지금 계산한 값</th><th class="r">논문의 값</th><th>비교</th></tr>${line('군 수',String(s.groups),String(k))}${line('비적합 쌍',num(s.bad),p[0])}${line('주의 쌍',num(s.care),p[1])}${line('평균 지수',fix(s.mean),p[2])}${line('최대 지수',fix(s.max),p[3])}</table></div>`+
+    '<p class="mute">이 화면은 배치의 값을 다시 셉니다. 비적합 쌍이 더 적은 배치가 없다는 증명은 저장소의 <code>python -m ccn prove</code>로 확인합니다.</p>';
+  $('groups').innerHTML=table(s);
+}
+function every(){
+  let same=0,out='';
+  for(let k=49;k;k--){const s=score(stored(k)),v=[num(s.bad),num(s.care),fix(s.mean),fix(s.max)],ok=s.groups===k&&v.every((x,i)=>x===PAPER[k][i]);same+=ok;out+=`<tr><td class="r">${k}</td>${v.map(x=>`<td class="r">${x}</td>`).join('')}<td>${mark(ok)}</td></tr>`}
+  $('sum').innerHTML=`<p><b>49가지 가운데 ${same}가지가 논문의 값과 같습니다.</b></p>`;
+  $('groups').innerHTML=`<table><tr><th class="r">군 수</th><th class="r">비적합 쌍</th><th class="r">주의 쌍</th><th class="r">평균 지수</th><th class="r">최대 지수</th><th>논문과 비교</th></tr>${out}</table>`;
+}
+function mine(){
+  const z=$('result'),lines=$('mine').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),labels=new Map(),bad=[];
+  lines.forEach((s,i)=>{const m=s.match(/^"?(T\d{4})"?\s*[,;\t ]\s*"?([^",;\t]+)"?$/i),r=m&&ROW.get(m[1].toUpperCase());if(r===undefined||!m){if(i||!/^\W*id\b/i.test(s))bad.push(i+1)}else if(labels.has(r))bad.push(i+1);else labels.set(r,m[2].trim())});
+  if(bad.length){z.innerHTML=`<p class="no">읽지 못한 줄: ${bad.slice(0,10).join(', ')}${bad.length>10?' 등':''}. 기록 번호가 없거나 두 번 나온 줄입니다.</p>`;return}
+  if(!labels.size){z.textContent='배치를 먼저 넣으십시오.';return}
+  const id=new Map([...new Set(labels.values())].map((g,i)=>[g,i])),L=levels(),by=[...id].map(([g])=>[...labels].filter(x=>x[1]===g).map(x=>x[0]));
+  let b=0,c=0;for(const v of by)for(let i=1;i<v.length;i++)for(let j=0;j<i;j++){const g=L[v[i]*N+v[j]];b+=g===2;c+=g===1}
+  const k=id.size,p=PAPER[k],low=p&&+p[0].replace(/,/g,'');
+  z.innerHTML=`<p>기록 ${num(labels.size)}건, 군 ${num(k)}개. 비적합 쌍 <b>${num(b)}</b>, 주의 쌍 <b>${num(c)}</b></p>`+(labels.size<N?`<p class="mute">767건 가운데 ${num(N-labels.size)}건이 빠져 있어 논문의 최솟값과 견주지 않습니다.</p>`:!p?`<p>군이 ${k>49?'49개보다 많아':'하나도 없어'} 견줄 값이 없습니다.</p>`:b<low?`<p class="no">논문의 최솟값 ${p[0]}쌍보다 적습니다. 배치를 저장소의 이슈로 알려 주십시오.</p>`:`<p>${k}군에서 논문의 최솟값은 ${p[0]}쌍입니다. ${b===low?'같은 값입니다.':`이 배치는 ${num(b-low)}쌍이 더 많습니다.`}</p>`);
+}
+function tab(i){for(const x of[1,2,3]){$('t'+x).setAttribute('aria-selected',x===i);$('t'+x).tabIndex=x===i?0:-1;$('p'+x).hidden=x!==i}if(i===2)verify()}
+for(const i of[1,2,3]){$('t'+i).onclick=()=>tab(i);$('t'+i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const j=(i-1+d)%3+1;tab(j);$('t'+j).focus()}}}
+for(const i of['a','b','f'])$(i).oninput=show;
+$('k').innerHTML=Array.from({length:49},(_,i)=>`<option${49-i===23?' selected':''}>${49-i}</option>`).join('');
+$('k').onchange=verify;$('all').onclick=every;$('score').onclick=mine;$('fill').onclick=()=>{$('mine').value=stored(23).map((g,i)=>REC[i][0]+','+g).join('\n');mine()};
+const q=new URLSearchParams(location.hash.slice(1));
+$('a').value=q.get('a')||'T0010';$('b').value=q.get('b')||'T0038';tab(+q.get('tab')||1);show();
+}
+</script>
+</body>
+</html>

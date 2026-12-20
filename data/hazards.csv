@@ -1,0 +1,13 @@
+﻿hazard,name_en,name_ko
+C,Reaction products may be corrosive,부식성 생성물
+E,Reaction products may be explosive or sensitive to shock or friction,폭발성·민감성 생성물
+F,Reaction products may be flammable,가연성 생성물
+G,Reaction liberates gaseous products and may cause pressurization,기체 발생·가압
+NR,No known hazardous reaction,알려진 위험한 반응 없음
+R1,Exothermic reaction at ambient temperatures (releases heat),상온에서의 발열
+R2,Reaction products may be unstable above ambient temperatures,가열하면 불안정한 생성물
+R3,"Reaction may be particularly intense, violent, or explosive",특히 격렬한 반응
+R4,Polymerization reaction may become intense and may cause pressurization,중합 관련
+T,Reaction products may be toxic,독성 생성물
+UR,May be hazardous but unknown,종류를 알 수 없는 위험
+X,Possible exposure to radiation,

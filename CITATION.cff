@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "화학물질 적합성 네트워크와 분리보관 배치: 자료와 계산"
+message: "이 자료나 프로그램을 쓰면 아래와 같이 인용해 주십시오."
+type: software
+version: 1.0.0
+date-released: 2026-12-20
+license: MIT
+authors:
+  - family-names: 이
+    given-names: 의암

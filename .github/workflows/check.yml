@@ -1,0 +1,46 @@
+name: 재현 확인
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python tools/hashes.py --check
+      - run: python -m ccn check
+      - run: python -m ccn prove --python
+      - run: python -m unittest -v
+  # 1~49군 전체의 증명. 오래 걸리므로 사람이 직접 실행할 때에만 돈다.
+  prove:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m ccn prove --workers 4
+      - run: python -m ccn search
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results

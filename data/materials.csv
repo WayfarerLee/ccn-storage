@@ -1,0 +1,768 @@
+﻿id,name_ko,name_en,groups,evidence,evidence_level,batch,representative_form,cameo_cards
+T0001,수산화나트륨; 가성소다; 양잿물,"SODIUM HYDROXIDE, SOLID",10,official,,reviewed_554,고체·건조형,9073
+T0002,이산화 티타늄,TITANIUM DIOXIDE,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TITANIUM DIOXIDE,21114
+T0003,톨루엔; 메틸벤젠; 메틸벤졸,TOLUENE,16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TOLUENE,4654
+T0004,크실렌; 디메틸벤젠; 자일렌,,16,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,8151
+T0005,에탄올,ETHANOL,4,official,,reviewed_554,원본 명칭의 단일물질형,667
+T0006,Carbon black; Acetylene black,CARBON BLACK,29;50,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CARBON BLACK,5782
+T0007,2-프로판올,ISOPROPANOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOPROPANOL,946
+T0008,Silicon dioxide,"SILICA, AMORPHOUS",58,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: SILICA, AMORPHOUS",25061
+T0009,메틸알콜; 메탄올,METHANOL,4,official,,reviewed_554,원본 명칭의 단일물질형,3874
+T0010,아세톤,ACETONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ACETONE,8
+T0012,뷰틸 아세테이트,BUTYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTYL ACETATE,2672
+T0013,Ethylbenzene,ETHYLBENZENE,16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLBENZENE,6424
+T0014,황산,NITROSULFURIC ACID AND SULFURIC ACID,2,official,,reviewed_554,원본 명칭의 단일물질형,5193
+T0015,프로필렌 글리콜 메틸 에테르 아세테이트,,13;14,definition,definition_2,reviewed_554,원본 명칭의 단일물질형,
+T0016,Methyl ethyl ketone,METHYL ETHYL KETONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL ETHYL KETONE,1105
+T0017,아세트산에틸; 아세톡시에탄; 초산에틸에스테르; 초산에틸; 에틸아세테이트,ETHYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL ACETATE,665
+T0019,2-Butoxyethanol; Ethylene glycol monobutyl ether,ETHYLENE GLYCOL MONOBUTYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL MONOBUTYL ETHER,3412
+T0020,염화수소; 염산,"HYDROGEN CHLORIDE, ANHYDROUS",1,official,,reviewed_554,무수형,8731
+T0021,TALC,TALC,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TALC,21058
+T0023,"4-Methyl-2-pentanone; Methylisobutyl ketone, MIBK",METHYL ISOBUTYL KETONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL ISOBUTYL KETONE,3943
+T0025,트리에탄올아민,TRIETHANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIETHANOLAMINE,9144
+T0027,수산화칼륨; 가성가리; 칼륨수산화물; 가성칼륨,"POTASSIUM HYDROXIDE, [DRY SOLID, FLAKE, BEAD, OR GRANULAR]",10,official,,reviewed_554,고체·건조형,9484
+T0028,질산,,2,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0029,산화알루미늄,ALUMINUM OXIDE,46,official,,reviewed_554,원본 명칭의 단일물질형,16127
+T0030,Orthophosphoric acid,PHOSPHORIC ACID,60,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PHOSPHORIC ACID,4231
+T0031,탄산 칼슘,CALCIUM CARBONATE,62,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CALCIUM CARBONATE,25005
+T0032,Aluminium,,22,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0033,Dimethyl carbonate,DIMETHYL CARBONATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYL CARBONATE,580
+T0034,프로필렌 글리콜 메틸 에테르,1-METHOXY-2-PROPANOL,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 1-METHOXY-2-PROPANOL,9031
+T0035,Diiron trioxide,,46,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0037,"1,2-Ethanediol; Ethylene glycol",ETHYLENE GLYCOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL,8660
+T0038,과산화수소; 과수; 수퍼옥살,,44,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0040,"Diethylene glycol monobutyl ether; 2-(2-Butoxyethoxy)ethanol, Butyl Carbitol",DIETHYLENE GLYCOL MONOBUTYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL MONOBUTYL ETHER,8542
+T0041,부탄올,N-BUTYL ALCOHOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-BUTYL ALCOHOL,277
+T0042,Iron,"IRON, [POWDERED]",22,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: IRON, [POWDERED]",11656
+T0043,글리세롤,GLYCERINE,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: GLYCERINE,8708
+T0044,알루미늄 황산염,"ALUMINUM SULFATE, SOLID",38,official,,reviewed_554,고체·건조형,8226
+T0045,산화아연,"ZINC OXIDE, CRUDE",39,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: ZINC OXIDE, CRUDE",23075
+T0046,"2,6-다이-터트-뷰틸-p-크레졸",BUTYLATED HYDROXYTOLUENE,31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTYLATED HYDROXYTOLUENE,19925
+T0047,프로필렌 글리콜,PROPYLENE GLYCOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PROPYLENE GLYCOL,9030
+T0049,구리 프탈로시아닌,BLUE 15 B,7;16;46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BLUE 15 B,19885
+T0050,Copper,COPPER,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COPPER,16146
+T0051,Manganese,MANGANESE,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MANGANESE,16141
+T0052,모노에탄올아민,ETHANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHANOLAMINE,1146
+T0053,Calcium hydroxide,CALCIUM HYDROXIDE,61,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CALCIUM HYDROXIDE,8386
+T0055,Silicon,"SILICON POWDER, AMORPHOUS",22,official,,reviewed_554,"SILICON POWDER, AMORPHOUS",4438
+T0056,아세트산,"ACETIC ACID, GLACIAL",3,official,,reviewed_554,빙초산형,2272
+T0058,"Boric acid, crude natural",,60,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0059,Butane,BUTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTANE,5668
+T0060,"Vinylbenzene; Styrene, Ethenylbenzene",,16;76,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0061,이소부탄올,ISOBUTANOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOBUTANOL,3661
+T0064,Carbon; Activated carbon,"CARBON, ACTIVATED",50,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: CARBON, ACTIVATED",10765
+T0065,Methyl acetate; Acetic acid methyl ester,METHYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL ACETATE,1075
+T0069,사이클로헥사논,CYCLOHEXANONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CYCLOHEXANONE,3044
+T0070,Nickel; Raney nickel,NICKEL,22,official,,reviewed_554,원본 명칭의 단일물질형,17434
+T0071,산화 마그네슘,MAGNESIUM OXIDE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MAGNESIUM OXIDE,6945
+T0072,Zinc,ZINC DUST,22,official,,reviewed_554,ZINC DUST,4814
+T0074,"1,2,4-트라이메틸벤젠","1,2,4-TRIMETHYLBENZENE",16,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,2,4-TRIMETHYLBENZENE",5162
+T0076,n-Hexane; Hexane,N-HEXANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-HEXANE,851
+T0077,다이에틸렌 글리콜,DIETHYLENE GLYCOL,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL,8537
+T0081,n-Heptane; Heptane,N-HEPTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-HEPTANE,831
+T0082,다이프로필렌 글리콜 메틸 에테르,DIPROPYLENE GLYCOL METHYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIPROPYLENE GLYCOL METHYL ETHER,17813
+T0083,Hexahydrobenzene; Cyclohexane,CYCLOHEXANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CYCLOHEXANE,3043
+T0086,아질산나트륨; 아질산소다,SODIUM NITRITE,69,official,,reviewed_554,원본 명칭의 단일물질형,4511
+T0087,Calcium oxide,CALCIUM OXIDE,10,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CALCIUM OXIDE,311
+T0088,Graphite,GRAPHITE (NATURAL),50,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: GRAPHITE (NATURAL),25027
+T0089,Octadecanoic acid zinc salt; Zinc stearate,ZINC STEARATE,13;38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC STEARATE,25084
+T0090,M-크실렌,M-XYLENE,16,official,,reviewed_554,원본 명칭의 단일물질형,9183
+T0091,Carbon dioxide,CARBON DIOXIDE,60,official,,reviewed_554,원본 명칭의 단일물질형,330
+T0092,무수크롬산; 크롬(VI)산화물; 삼산화크롬,"CHROMIUM TRIOXIDE, ANHYDROUS",37;44,official,,reviewed_554,무수형,14654
+T0093,(Z)-9-옥타데칸산,OLEIC ACID,3;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: OLEIC ACID,8962
+T0094,암모니아; 무수물암모니아; 암모니아가스,"AMMONIA, ANHYDROUS",61,official,,reviewed_554,무수형,4860
+T0095,"다이클로로메탄,염화 메틸렌,메틸렌 다이클로라이드",DICHLOROMETHANE,17,official,,reviewed_554,원본 명칭의 단일물질형,3154
+T0096,"4,4-디이소시안산디페닐메탄; 메틸렌비스페닐이소시아네이트","DIPHENYLMETHANE-4,4'-DIISOCYANATE",18,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: DIPHENYLMETHANE-4,4'-DIISOCYANATE",8588
+T0097,포르말린; 포름알데히드,FORMALDEHYDE,5;76,official,,reviewed_554,원본 명칭의 단일물질형,22034
+T0098,시안화 나트륨,SODIUM CYANIDE,11,official,,reviewed_554,원본 명칭의 단일물질형,4477
+T0099,Chromium,CHROMIUM,22,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CHROMIUM,16144
+T0100,"2-Methyl-2-propenoic acid methyl ester; Methyl methacrylate, MMA",METHYL METHACRYLATE MONOMER,71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL METHACRYLATE MONOMER,7108
+T0103,2-뷰톡시에탄올 아세테이트,ETHYLENE GLYCOL MONOBUTYL ETHER ACETATE,13;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL MONOBUTYL ETHER ACETATE,8667
+T0104,O-크실렌,O-XYLENE,16,official,,reviewed_554,원본 명칭의 단일물질형,9182
+T0106,메틸사이클로헥산,METHYLCYCLOHEXANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYLCYCLOHEXANE,3919
+T0107,Octamethylcyclotetrasiloxane,,58,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0108,플루오르화수소; 불산; 불화수소산; 하이드로플루오릭산,"HYDROGEN FLUORIDE, ANHYDROUS",48;60,official,,reviewed_554,무수형,5022
+T0109,P-자일렌,P-XYLENE,16,official,,reviewed_554,원본 명칭의 단일물질형,9181
+T0111,벤질알코올,BENZYL ALCOHOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZYL ALCOHOL,8317
+T0112,"Phosphorodithioic acid O,O-bis(2-ethylhexyl) ester, zinc salt",,13,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0113,1-메틸-2-피롤리디논,N-METHYL-2-PYRROLIDONE,6,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-METHYL-2-PYRROLIDONE,8857
+T0114,Dipropylene glycol,DIPROPYLENE GLYCOL,4;14,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,8589
+T0115,"3-에톡시-프로피온산, 에틸 에스터",ETHYL-3-ETHOXYPROPIONATE,13;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL-3-ETHOXYPROPIONATE,24047
+T0116,메틸 에틸 케톡심,METHYL ETHYL KETOXIME,75,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL ETHYL KETOXIME,20651
+T0120,"알루미늄 나트륨 다이옥사이드, 이산화 알루미늄 나트륨","SODIUM ALUMINATE, SOLID",10,official,,reviewed_554,고체·건조형,1468
+T0123,디이소시안산헥사메틸렌,HEXAMETHYLENE DIISOCYANATE,18,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HEXAMETHYLENE DIISOCYANATE,3579
+T0124,페놀,"PHENOL, LIQUID",31,official,,reviewed_554,원본 명칭의 단일물질형,1310
+T0126,"Monoisopropanolamine; Isopropanolamine, MIPA",MONOISOPROPANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MONOISOPROPANOLAMINE,8864
+T0127,질산나트륨,SODIUM NITRATE,69,official,,reviewed_554,원본 명칭의 단일물질형,1509
+T0128,2-Methylpropane; Isobutane,ISOBUTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOBUTANE,8744
+T0129,Tin,TIN,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TIN,25075
+T0131,다이아세톤 알코올,DIACETONE ALCOHOL,4;19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIACETONE ALCOHOL,509
+T0132,다이아이소뷰틸케톤,DIISOBUTYL KETONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIISOBUTYL KETONE,3226
+T0133,아크릴산,,3;71;76,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0134,2-Ethylhexanol,2-ETHYL HEXANOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-ETHYL HEXANOL,8639
+T0136,Iron trichloride,FERRIC CHLORIDE,1,official,,reviewed_554,원본 명칭의 단일물질형,8680
+T0137,황산니켈,NICKEL SULFATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NICKEL SULFATE,4031
+T0138,다이에탄올아민,DIETHANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHANOLAMINE,8532
+T0139,"2,4,6-Tris[(dimethylamino)methyl]phenol","2,4,6-TRIDIMETHYLAMINOMETHYL PHENOL",7;31,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 2,4,6-TRIDIMETHYLAMINOMETHYL PHENOL",23007
+T0140,이플루오르화암모늄; 불화암모늄,"AMMONIUM BIFLUORIDE, SOLID",38;48,official,,reviewed_554,고체·건조형,2430
+T0141,Magnesium,MAGNESIUM,22,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MAGNESIUM,6949
+T0142,2-하이드록시에틸 메타아크릴 산,,4;13;71;76,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0143,포름산,FORMIC ACID,3,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FORMIC ACID,3513
+T0145,다이사이클로헥실아민,DICYCLOHEXYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DICYCLOHEXYLAMINE,3175
+T0146,n-뷰틸 아크릴 산,BUTYL ACRYLATE,71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTYL ACRYLATE,2674
+T0147,무수 말레산,MALEIC ANHYDRIDE,28;37,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MALEIC ANHYDRIDE,3806
+T0148,"N,N-디메틸포름아미드","N,N-DIMETHYLFORMAMIDE",6,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: N,N-DIMETHYLFORMAMIDE",3271
+T0149,2-Methylpentane,ISOHEXANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOHEXANE,8754
+T0150,2-페녹시에탄올,ETHYLENE GLYCOL PHENYL ETHER,4;14;16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL PHENYL ETHER,17818
+T0152,2-에틸헥산 산,ETHYLHEXOIC ACID,3,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLHEXOIC ACID,6483
+T0154,트라이에틸아민,TRIETHYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIETHYLAMINE,4691
+T0155,d-리모넨,D-LIMONENE,28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: D-LIMONENE,20568
+T0156,황산 암모늄,AMMONIUM SULFATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AMMONIUM SULFATE,10477
+T0157,염화 암모늄,AMMONIUM CHLORIDE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AMMONIUM CHLORIDE,2422
+T0159,Silver,SILVER,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SILVER,16142
+T0161,1-Propanol; Propyl alcohol,N-PROPANOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-PROPANOL,1391
+T0163,쿠멘,CUMENE,16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CUMENE,3018
+T0165,"글루타르산, 다이메틸 에스터",DIMETHYL GLUTARATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYL GLUTARATE,17806
+T0166,삼산화안티몬,ANTIMONY TRIOXIDE,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ANTIMONY TRIOXIDE,2507
+T0167,"톨루엔 디이소시아네이트 : 톨루엔다이아이소시아네이트; 벤젠, 1,3-다이아이소시아나토메틸; 다이아이소시아나토톨루엔; 아이소시안산, 메틸-m-페닐렌 에스터; 메틸페닐렌 아이소시아네이트; 톨일렌 아이소시아네이트; 톨루엔디이소시아네이트",TOLUENE DIISOCYANATE,18,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,17847
+T0169,"NICKEL (lI) SULFATE, HEXAHYDRATE",NICKEL SULFATE HEXAHYDRATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NICKEL SULFATE HEXAHYDRATE,20735
+T0170,염화아연,"ZINC CHLORIDE, ANHYDROUS",1,official,,reviewed_554,무수형,17708
+T0171,"N,N-다이메틸아미노-2-에탄올",2-DIMETHYLAMINOETHANOL,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-DIMETHYLAMINOETHANOL,3245
+T0172,아세트산 아이소뷰틸,ISOBUTYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOBUTYL ACETATE,3662
+T0174,"Copper (II) sulfate, pentahydrate",COPPER SULFATE PENTAHYDRATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COPPER SULFATE PENTAHYDRATE,20049
+T0175,Molybdenum,MOLYBDENUM,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MOLYBDENUM,25045
+T0176,Dibutylbis[(1-oxododecyl)oxy]stannane; Dibutyltin dilaurate,DIBUTYLTIN DILAURATE,39;42,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIBUTYLTIN DILAURATE,20133
+T0177,인,"PHOSPHORUS, AMORPHOUS (RED OR VIOLET)",50,official,,reviewed_554,"PHOSPHORUS, AMORPHOUS (RED OR VIOLET)",4235
+T0178,디소디움 디설파이트,,74,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0179,아세트산 프로필,N-PROPYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-PROPYL ACETATE,1390
+T0181,Tetrahydrofuran; THF,TETRAHYDROFURAN,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TETRAHYDROFURAN,1582
+T0182,N-[3-(트라이메톡시시릴)프로필]에틸렌다이아민)(AEAPTMS),,7;58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0183,Tetraethoxy silane; Tetraethoxysilicon,ETHYL SILICATE,58,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL SILICATE,3450
+T0184,메타크릴산,METHACRYLIC ACID,71;76,official,,reviewed_554,원본 명칭의 단일물질형,3869
+T0186,"2-Propenoic acid 2-ethyl-2-[[(1-oxo-2-propenyl)oxy]methyl]-1,3-propanediyl ester; Trimethylolpropane triacrylate",,13;71;76,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0187,하이드로퀴논,HYDROQUINONE,31;60,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HYDROQUINONE,3626
+T0188,2-아미노-2-메틸-1-프로판올,2-AMINO-2-METHYL-1-PROPANOL,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-AMINO-2-METHYL-1-PROPANOL,17006
+T0193,나프탈렌,NAPHTHALENE,16,official,,reviewed_554,원본 명칭의 단일물질형,4005
+T0194,납,LEAD,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: LEAD,16140
+T0195,벤젠,BENZENE,16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZENE,2577
+T0196,"1,1',1''-[Methylidynetris(oxy)trisethane; Triethyl orthoformate",ETHYL ORTHOFORMATE,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL ORTHOFORMATE,3441
+T0197,트라이에틸렌 테트라민,TRIETHYLENETETRAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIETHYLENETETRAMINE,4693
+T0198,"2-메틸-2,4-펜탄다이올",HEXYLENE GLYCOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HEXYLENE GLYCOL,8725
+T0200,3-Methylhexane,,29,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0201,에틸렌디아민,ETHYLENEDIAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENEDIAMINE,3407
+T0203,리날로올,,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0204,황산수소 나트륨,SODIUM BISULFITE,74,official,,reviewed_554,원본 명칭의 단일물질형,9514
+T0205,3-아미노프로필트라이에톡시실란,,7;58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0206,2-에틸헥실 아크릴산,2-ETHYLHEXYL ACRYLATE,71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-ETHYLHEXYL ACRYLATE,8674
+T0207,4-클로로벤조트라이플루오라이드,P-CHLOROBENZOTRIFLUORIDE,17;47;66,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: P-CHLOROBENZOTRIFLUORIDE,7335
+T0209,메틸사이클로펜테인,METHYLCYCLOPENTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYLCYCLOPENTANE,3923
+T0211,Vinyl acetate; Ethenyl acetate,VINYL ACETATE,13;28;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: VINYL ACETATE,4764
+T0212,2-Methylhexane,,29,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0213,"1,3,5-트라이메틸벤젠","1,3,5-TRIMETHYLBENZENE",16,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,3,5-TRIMETHYLBENZENE",4714
+T0214,"트리글리시딜 이소시아누레이트,1,3,5-트라이글리시딜 아이소사이아누레이트; 1,3,5-트라이아진-2,4,6(1H,3H,5H)-트라이온, 1,3,5-트리스(2-옥시레이닐메틸)-; 1,3,5-트라이아진-2,4,6(1H,3H,5H)-트라이온, 1,3,5-트리스(옥시레이닐메틸)-; 1,3,5-트리스(2,3-에폭시프로필)-1,3,5-트라이아진-2,4,6-(1H,3H,5H)-트라이온; 1,3,5-트리스(옥시란-2-일메틸)-1,3,5-트라이아지네인-2,4,6-트라이온; 1,3,5-트리스(옥시란일메틸)-1,3,5-트라이아진-2,4,6(1H,3H,5H)-트라이온; 트리스(2,3-에폭시 프로필)아이소사이아누레이트; 트리스(에폭시프로필)아이소사이아누레이트; S-트라이아진-2,4,6(1H,3H,5H)-트라이온; 트라이글리시딜 아이소사이아누레이트 Triglycidyl isocyanurate; 1,3,5-Tris(oxiranylmethyl)-1,3,5-triazine-2,4,6(1H,3H,5H)-trione","TRIS(2,3-EPOXYPROPYL)ISOCYANURATE",6;34;76,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: TRIS(2,3-EPOXYPROPYL)ISOCYANURATE",20344
+T0215,Diiron tris(sulfate),FERRIC SULFATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FERRIC SULFATE,3470
+T0217,Copper(I) cyanide,COPPER CYANIDE,11,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COPPER CYANIDE,455
+T0218,아세트산 2-에톡시에틸,ETHYLENE GLYCOL MONOETHYL ETHER ACETATE,13;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL MONOETHYL ETHER ACETATE,3414
+T0219,Decamethylcyclopentasiloxane,,58,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0222,테트라나트륨 무기인산,TETRASODIUM PYROPHOSPHATE,37;39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TETRASODIUM PYROPHOSPHATE,25074
+T0223,2-Hydroxypropanoic acid ethyl ester; Ethyl lactate,ETHYL LACTATE,4;13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL LACTATE,700
+T0224,"아크릴산 1,6-헥산디일","1,6-HEXANEDIOL DIACRYLATE",71;76,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,6-HEXANEDIOL DIACRYLATE",20479
+T0225,Titanium,,22,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0226,"벤조일 퍼록사이드 [이명:과산화 벤조일; 과산화물, 다이벤조일; 벤옥실; 벤조과산화물; 벤조일 초과산화물; 다이페닐글리옥살 과산화물; 다이벤조일 과산화물]",BENZOYL PEROXIDE,30,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZOYL PEROXIDE,233
+T0228,클로로포름; 트리클로로메탄; 메테닐트리클로라이드; 삼염화메탄,CHLOROFORM,17,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CHLOROFORM,2893
+T0230,"Tetrahydro-2H-1,4-oxazine; Morpholine",MORPHOLINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MORPHOLINE,1150
+T0231,Benzyl benzoate; Benzoic acid phenylmethyl ester,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0232,"2-피롤리딘온, 1-에틸-",,6,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0233,"트랜스-1,2-다이클로로에틸렌","1,2-DICHLOROETHYLENE, (TRANS ISOMERS)",17;28,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,2-DICHLOROETHYLENE, (TRANS ISOMERS)",17858
+T0235,2-(2-에톡시에톡시에탄올),DIETHYLENE GLYCOL MONOETHYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL MONOETHYL ETHER,8539
+T0236,"2,4-펜탄다이온","PENTANE-2,4-DIONE",19,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: PENTANE-2,4-DIONE",4169
+T0237,실리콘 카바이드,SILICON CARBIDE,51,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SILICON CARBIDE,25062
+T0238,Cyclopentane,CYCLOPENTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CYCLOPENTANE,498
+T0239,Trimethoxy(methyl)silane,,58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0242,다이에틸렌트라이아민,DIETHYLENETRIAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENETRIAMINE,3202
+T0243,시안화칼륨,POTASSIUM CYANIDE,11,official,,reviewed_554,원본 명칭의 단일물질형,5150
+T0244,Magnesium carbonate,MAGNESITE,62,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MAGNESITE,25039
+T0245,Tin dioxide,TIN(IV) OXIDE,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TIN(IV) OXIDE,25077
+T0246,Sulfinylbismethane; Dimethyl sulfoxide,DIMETHYL SULFOXIDE,32,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYL SULFOXIDE,8559
+T0247,도데실벤젠설폰산,DODECYLBENZENESULFONIC ACID,2,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,3336
+T0248,차아염소산 칼슘,CALCIUM HYPOCHLORITE,39;44,official,,reviewed_554,원본 명칭의 단일물질형,10826
+T0250,"exo-1,7,7-Trimethylbicyclo[2.2.1]hept-2-yl acrylate",,13;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0251,"1,1-다이클로로-1플루오로에테인","1,1-DICHLORO-1-FLUOROETHANE",17;47,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,1-DICHLORO-1-FLUOROETHANE",16010
+T0253,비스(2-에틸헥실) 프탈산,DI(2-ETHYLHEXYL) PHTHALATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DI(2-ETHYLHEXYL) PHTHALATE,16095
+T0254,2-헵타논,N-AMYL METHYL KETONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-AMYL METHYL KETONE,1087
+T0256,3-메톡시-3-메틸-1-부탄올,,4;14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0257,"2,2,4-트라이메틸-1,3-펜탄다이올 다이아이소뷰틸산염",,13,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0258,시클로헥실아민; 시클로헥산아민; 아미노시클로헥산; 헥사하이드로벤젠아민,CYCLOHEXYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CYCLOHEXYLAMINE,496
+T0259,1-옥타데칸올,,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0261,Hexanedioic acid bis(2-ethylhexyl) ester; Di(2-ethylhexyl) adipate,BIS(2-ETHYLHEXYL) ADIPATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BIS(2-ETHYLHEXYL) ADIPATE,8580
+T0262,"N,N-다이메틸아세트아마이드",DIMETHYLACETAMIDE,6,official,,reviewed_554,원본 명칭의 단일물질형,8561
+T0263,플루오르화나트륨; 불화나트륨; 불화소다,SODIUM FLUORIDE,39,official,,reviewed_554,원본 명칭의 단일물질형,9070
+T0264,프탈 무수물,PHTHALIC ANHYDRIDE,37,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PHTHALIC ANHYDRIDE,4254
+T0265,"트리클로로에틸렌; 아세틸렌트리클로라이드; 1-클로로-2,2-디클로로에틸렌; 1,1-디클로로-2-클로로에틸렌",TRICHLOROETHYLENE,17;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRICHLOROETHYLENE,4680
+T0266,Pentane,N-PENTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-PENTANE,1288
+T0268,트라이톨릴 인산,TRICRESYL PHOSPHATE,13;16,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,9141
+T0269,"하이드록시에틸 아크릴 산 : 아크릴 산, 2-하이드록시에틸에스터; 2-(아크릴로일옥시)에탄올; 다이에틸렌 글리콜 모노아크릴 산; 에탄다이올-1,2-모노아클릴 산; 에틸렌 글리콜 아크릴 산; 에틸렌 글리콜 모노아크릴 산; 하이드록시에틸 아크릴 산; β-하이드록시아크릴 산; 2-하이드록시에틸-2-프로펜 산; 프로펜 산: 2-하이드록시에틸 에스터",HYDROXYETHYLACRYLATE,4;71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HYDROXYETHYLACRYLATE,6757
+T0270,펜에틸 알코올,,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0271,"(E)-3,7-Dimethyl-2,6-octadien-1-ol",GERANIOL,4;28,official,,reviewed_554,원본 명칭의 단일물질형,20432
+T0272,리나릴 아세트산,,13,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0273,아세토니트릴 : 메틸 시아나이드; 시아노메탄; 에탄나이트릴,ACETONITRILE,26,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ACETONITRILE,11
+T0274,"2,2,4-트라이메틸-1,3-프로판산, 2-메틸-, 모노에스터; 텍사놀","2,2,4-TRIMETHYL-1,3-PENTANEDIOL MONOISOBUTYRATE",13,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 2,2,4-TRIMETHYL-1,3-PENTANEDIOL MONOISOBUTYRATE",24066
+T0275,"3,7-Dimethyl-6-octen-1-ol; Citronellol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0276,트리페닐인산,TRIPHENYL PHOSPHATE,13;16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIPHENYL PHOSPHATE,21197
+T0278,다이페닐아민,DIPHENYLAMINE,68,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIPHENYLAMINE,8586
+T0279,"[(1-Methyl-1,2-ethanediyl)bis[oxy(methyl-2,1-ethanediyl)]diacrylate; Tripropylene glycol diacrylate",,13;14;71;76,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0280,시트랄,CITRAL,5;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CITRAL,17122
+T0281,"Iron (II) sulfate, heptahydrate",FERROUS SULFATE,45,official,,reviewed_554,원본 명칭의 단일물질형; FeSO4·7H2O,3478
+T0282,트리스(1-클로로-2-프로필)인산염,TRIS(1-CHLORO-2-PROPYL) PHOSPHATE,13;17,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIS(1-CHLORO-2-PROPYL) PHOSPHATE,20016
+T0283,Copper sulfate,CUPRIC SULFATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CUPRIC SULFATE,3025
+T0284,"1,3-Butanediol; 1,3-Butylene glycol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0286,헥실 신나믹 알데히드,,5,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0287,"3-Aminomethyl-3,5,5-trimethylcyclohexylamine; Isophorone diamine",ISOPHORONEDIAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOPHORONEDIAMINE,3692
+T0288,다이메틸 프탈산,DIMETHYL PHTHALATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYL PHTHALATE,4960
+T0289,"3,5,5-Trimethylhexanoic acid",,3,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0290,Diethylene glycol monoethyl ether acetate,DIETHYLENE GLYCOL ETHYL ETHER ACETATE,13;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL ETHYL ETHER ACETATE,24036
+T0291,"α,α'-디메틸 벤질하이드로과산화물",CUMENE HYDROPEROXIDE,30,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CUMENE HYDROPEROXIDE,478
+T0293,아세트산 벤질,BENZYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZYL ACETATE,17803
+T0295,수산화 테트라메틸암모니윰,TETRAMETHYLAMMONIUM HYDROXIDE,10;73,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TETRAMETHYLAMMONIUM HYDROXIDE,4610
+T0296,비스페놀-A,"4,4'-ISOPROPYLIDENEDIPHENOL",31,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 4,4'-ISOPROPYLIDENEDIPHENOL",8331
+T0297,Zinc cyanide,ZINC CYANIDE,11,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC CYANIDE,4808
+T0298,"산화에틸렌; 1,2-에폭시에탄",ETHYLENE OXIDE,34;76,official,,reviewed_554,원본 명칭의 단일물질형,694
+T0299,2-Butanol,SEC-BUTYL ALCOHOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SEC-BUTYL ALCOHOL,8353
+T0301,과탄산 나트륨,SODIUM PERCARBONATE,39;44;62,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM PERCARBONATE,4514
+T0302,"1,3,4,6,7,8-Hexahydro-4,6,6,7,8,8-hexamethylcyclopenta[g]-2-benzopyran",,14,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0303,Tungsten,TUNGSTEN,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TUNGSTEN,25079
+T0304,펜타에리스리톨,PENTAERYTHRITOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PENTAERYTHRITOL,8974
+T0305,Octanoic acid; Caprylic acid,OCTANOIC ACID,3,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: OCTANOIC ACID,17440
+T0306,트라이에틸렌 글리콜 모노뷰틸 에테르,,4;14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0308,2-Methyl-2-propenoic acid butyl ester; Butyl methacrylate,N-BUTYL METHACRYLATE,71;76,official,,reviewed_554,원본 명칭의 단일물질형,2701
+T0309,트라이멜리트 무수물,TRIMELLITIC ANHYDRIDE,3;37;60,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIMELLITIC ANHYDRIDE,21179
+T0310,질산칼륨,POTASSIUM NITRATE,69,official,,reviewed_554,원본 명칭의 단일물질형,1370
+T0311,이소포론,ISOPHORONE,19;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOPHORONE,8758
+T0313,"4-Methoxyphenol; Hydroquinone monomethyl ether, Mequinol",HYDROQUINONE MONOMETHYL ETHER,14;31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HYDROQUINONE MONOMETHYL ETHER,20491
+T0314,3-Oxo-2-pentylcyclopentaneacetic acid methyl ester,,13;19,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0315,과황산 암모늄,AMMONIUM PERSULFATE,38;44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AMMONIUM PERSULFATE,105
+T0316,과황산 나트륨,SODIUM PERSULFATE,44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM PERSULFATE,1517
+T0317,Isopropyl acetate,ISOPROPYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOPROPYL ACETATE,948
+T0318,Wollastonite,WOLLASTONITE,39;58;61,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: WOLLASTONITE,21230
+T0319,"2-Propenoic acid 2-(hydroxymethyl)-2-[[(1-oxo-2-propenyl)oxy]methyl]-1,3-propanediyl ester; Pentaerythritol triacrylate",PENTAERYTHRITOL TRIACRYLATE,4;71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PENTAERYTHRITOL TRIACRYLATE,20856
+T0320,디이소시안산이소포론,ISOPHORONE DIISOCYANATE,18,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOPHORONE DIISOCYANATE,3693
+T0321,2-에톡시에탄올,ETHYLENE GLYCOL MONOETHYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL MONOETHYL ETHER,3413
+T0322,"에틸 아크릴레이트; 아크릴산 에틸; 2-프로페노익산, 에틸 에스터; 아크릴산 에틸 에스터; 에틸 프로페노에이트; 에틸 프로-2-에노에이트",,13;71;76,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0323,"트라이페닐 아인산 : 포스포로우스 산, 트리페닐 에스테르; 페닐 아인산염; 트라이페녹시포스핀",TRIPHENYL PHOSPHITE,32;50,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIPHENYL PHOSPHITE,21199
+T0324,2-(2-뷰톡시에톡시)에탄올 아세테이트,DIETHYLENE GLYCOL MONOBUTYL ETHER ACETATE,13;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL MONOBUTYL ETHER ACETATE,8540
+T0325,염소,CHLORINE,44;59,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CHLORINE,2862
+T0326,"Dihydro-2(3H)-furanone; 4-Hydroxybutyric acid lactone, γ-Butyrolactone",4-BUTYROLACTONE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 4-BUTYROLACTONE,19941
+T0327,Dinonylnaphthalenesulfonic acid barium salt,,32,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0328,Terpineol,,4,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0330,바이닐트라이메톡시실레인,,58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0331,"2,6-Dimethyl-7-octen-2-ol; 2,6-Dimethyloct-7-en-2-ol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0332,메틸렌 디페닐 디이소시안산,,18,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0333,"1,4-부탄디올","1,4-BUTANEDIOL",4,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,4-BUTANEDIOL",8344
+T0335,테트라에틸렌펜타민,TETRAETHYLENEPENTAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TETRAETHYLENEPENTAMINE,4594
+T0336,타이타늄산 테트라뷰틸,TETRABUTYL TITANATE,10,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TETRABUTYL TITANATE,9105
+T0337,Ethanedioic acid; Oxalic acid,OXALIC ACID,3,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: OXALIC ACID,8966
+T0338,Dodecamethylcyclohexasiloxane,,58,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0339,이염화 프로필렌,"1,2-DICHLOROPROPANE",17,official,,reviewed_554,원본 명칭의 단일물질형,4358
+T0340,"2(3H)-Benzothiazolethione; 2-Mercaptobenzothiazole, Captax, MBT",2-MERCAPTOBENZOTHIAZOLE,7;20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-MERCAPTOBENZOTHIAZOLE,18168
+T0341,아크릴아미드; 에틸렌카르복스아미드; 2-프로펜아미드; 비닐아미드,ACRYLAMIDE,6;71;76,official,,reviewed_554,원본 명칭의 단일물질형,2302
+T0342,"1,3-비스(아미노메틸)벤젠","M-XYLENE-ALPHA,ALPHA'-DIAMINE",68,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: M-XYLENE-ALPHA,ALPHA'-DIAMINE",25082
+T0343,과황산 칼륨,POTASSIUM PERSULFATE,44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: POTASSIUM PERSULFATE,1375
+T0344,2-Hydroxy-2-methylpropanoic acid methyl ester,,4;13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0345,코발트,COBALT,22,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COBALT,16145
+T0346,디이소노닐 프탈레이트,DI-ISONONYL PHTHALATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DI-ISONONYL PHTHALATE,11096
+T0350,"2,2'-[1,2-Ethanediylbis(oxy)]bisethanol; Triethylene glycol",TRIETHYLENE GLYCOL,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIETHYLENE GLYCOL,9148
+T0351,Benzyl salicylate,BENZYL SALICYLATE,13;31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZYL SALICYLATE,19875
+T0353,3-Methylpentane,,29,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0355,"2-Methoxy-4-(2-propenyl)phenol; Eugenol, 4-Allyl-2-methoxyphenol, 4-Allyguaiacol",EUGENOL,28;31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: EUGENOL,20399
+T0356,칼슘,CALCIUM,22,official,,reviewed_554,원본 명칭의 단일물질형,309
+T0357,"하이드록시프로필 아크릴산(아크릴산, 모노에스테르, 함유1,2-프로판디올)",HYDROXYPROPYL ACRYLATE,4;71;76,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,8740
+T0358,"DL-Hexane-1,2-diol",,4,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0359,아이소프로필 미리스테이트,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0361,"4-(1,1-Dimethylethyl)-α-methylbenzenepropanal",,5,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0362,"β-D-Fructofuranosyl-α-D-glucopyranoside; Saccharose, Sucrose",SUCROSE,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SUCROSE,12695
+T0364,아이소아밀 아세테이트,ISO-AMYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISO-AMYL ACETATE,8743
+T0367,"1,3-부타디엔","1,3-BUTADIENE",65;76,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,3-BUTADIENE",4891
+T0370,과망간산칼륨,POTASSIUM PERMANGANATE,44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: POTASSIUM PERMANGANATE,4324
+T0371,트리에틸포스페이트,TRIETHYL PHOSPHATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIETHYL PHOSPHATE,17832
+T0372,질산암모늄,AMMONIUM NITRATE,38;69,official,,reviewed_554,원본 명칭의 단일물질형,98
+T0373,Potassium iodide,POTASSIUM IODIDE,39;50,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: POTASSIUM IODIDE,9014
+T0374,디부틸 프탈레이트,N-BUTYL PHTHALATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-BUTYL PHTHALATE,5717
+T0375,아크릴로니트릴; 비닐시아나이드; 2-프로펜니트릴; 시아노에틸렌,,26;76,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0376,비스(1-메틸-1-페닐에틸) 과산화물,DICUMYL PEROXIDE,30,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DICUMYL PEROXIDE,555
+T0377,염화 제일철,"FERROUS CHLORIDE, SOLID",45,official,,reviewed_554,고체·건조형,8686
+T0378,"1,4-Dioxacycloheptadecane-5,17-dione; Astratone, Ethylene brassylate",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0379,Nonane,N-NONANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-NONANE,4098
+T0380,염소산나트륨,SODIUM CHLORATE,44,official,,reviewed_554,원본 명칭의 단일물질형,4469
+T0381,[3-(Methacryloxy)propyl]trimethoxysilane,,13;58;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0382,아조다이카본아미드,AZODICARBONAMIDE,6;8,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AZODICARBONAMIDE,19157
+T0383,2-Methylbutane,ISOPENTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOPENTANE,943
+T0385,"2,2'-(Methylimino)bisethanol; N-Methyldiethanolamine",METHYLDIETHANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYLDIETHANOLAMINE,7103
+T0386,헥사메틸디실록산,,58,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0387,"2,3-Dimethylpentane",,29,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0388,Manganese carbonate,,62,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0389,글리시딜 메트아크릴레이트,GLYCIDYL METHACRYLATE,34;71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: GLYCIDYL METHACRYLATE,8709
+T0390,무수아세트산,ACETIC ANHYDRIDE,37,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ACETIC ANHYDRIDE,2276
+T0391,도데실메타크릴레이트,DODECYL METHACRYLATE,71;76,official,,reviewed_554,원본 명칭의 단일물질형,11253
+T0392,바륨 비스[2-클로로-5-(하이드록시-1-나프탈일)아조톨루엔-4-설포네이트,D&C RED 9,8;31;39;66,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: D&C RED 9,20092
+T0394,"(부톡시메틸)옥시란 : 1-부톡시-2,3-에폭시프로판; 2,3-에폭시프로필 부틸 에테르; 부틸 2,3-에폭시프로필 에테르; 2-(부톡시메틸)옥시란",N-BUTYL GLYCIDYL ETHER,14;34,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-BUTYL GLYCIDYL ETHER,19929
+T0395,다이뷰틸 산화주석,,42,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0397,아밀 알코올,N-PENTANOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-PENTANOL,2467
+T0398,"4-(1,1-Dimethylethyl)cyclohexanol acetate; Vertenex, p-t-Butylcyclohexyl acetate",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0399,2-푸란메탄올; 2-하이드록시메틸푸란,FURFURYL ALCOHOL,4;14;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FURFURYL ALCOHOL,3523
+T0400,"(E)-3,7-Dimethyl-2,6-octadien-1-ol acetate; Geranyl acetate",GERANYL ACETATE,13;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: GERANYL ACETATE,20433
+T0402,"1,2,3-Trimethylbenzene",,16,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0403,Silver nitrate,SILVER NITRATE,69,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SILVER NITRATE,4443
+T0404,5-Heptyldihydro-2(3H)-furanone,,13,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0405,"2,2’-아조비스",AZODIISOBUTYRONITRILE,8;26,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AZODIISOBUTYRONITRILE,2545
+T0409,도데실페놀,MONODODECYLPHENOL,31,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,21842
+T0410,5-메틸헥산-2-온,5-METHYLHEXAN-2-ONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 5-METHYLHEXAN-2-ONE,3939
+T0412,"1,3,3-Trimethyl-2-oxabicyclo[2.2.2]octane","1,8-CINEOL",14,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,8-CINEOL",20035
+T0414,하이드록시프로필 메타크릴레이트,HYDROXYPROPYL METHACRYLATE,4;71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HYDROXYPROPYL METHACRYLATE,8741
+T0416,"exo-1,7,7-Trimethylbicyclo[2.2.1]heptan-2-ol acetate",,13,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0417,Hydroxycitronellal,,4;5,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0420,프로필렌 글리콜 페닐 에테르(주요 이성질체-2차 알코올),,4;14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0421,2-(2-메톡시에톡시)에탄올,DIETHYLENE GLYCOL MONOMETHYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL MONOMETHYL ETHER,8541
+T0422,Lead monoxide(PbO),LITHARGE,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: LITHARGE,8795
+T0423,탄산바륨,BARIUM CARBONATE,62,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BARIUM CARBONATE,8302
+T0424,Nickel dichloride,NICKEL CHLORIDE,38,official,,reviewed_554,원본 명칭의 단일물질형,4026
+T0425,메틸아크릴레이트,,13;71;76,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0426,"α-Methyl-4-(1-methylethyl)benzenepropanal; 3-p-Cumenyl-2-methylpropionaldehyde, Cyclamen aldehyde",,5,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0427,2-Hydroxytriethylamine; Diethylethanolamine,2-DIETHYLAMINOETHANOL,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-DIETHYLAMINOETHANOL,3194
+T0428,"1,7,7-Trimethylbicyclo[2.2.1]heptan-2-one; Camphor",CAMPHOR,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CAMPHOR,2797
+T0429,퍼옥시아세트산,PERACETIC ACID,30,official,,reviewed_554,원본 명칭의 단일물질형,5112
+T0430,옥테인,N-OCTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-OCTANE,1240
+T0432,"톨루엔 디이소시아네이트; 2,4-다이아이소시안산","TOLUENE-2,4-DIISOCYANATE",18;76,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: TOLUENE-2,4-DIISOCYANATE",1613
+T0433,"p-다이옥세인 : 1,4-다이옥세인; 1,4-디에틸렌 이산화물; 디에틸렌 에테르",DIOXANE,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIOXANE,617
+T0434,테트라클로로에틸렌; 퍼클로로에틸렌,PERCHLOROETHYLENE,17;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PERCHLOROETHYLENE,4591
+T0435,Chromium trinitrate,CHROMIUM NITRATE,69,official,,reviewed_554,원본 명칭의 단일물질형,2945
+T0437,1-도데카놀,DODECANOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DODECANOL,8595
+T0438,벤즈알데하이드,BENZALDEHYDE,5,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZALDEHYDE,216
+T0440,피리딘,PYRIDINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PYRIDINE,1403
+T0441,살리실산 메틸,METHYL SALICYLATE,13;31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL SALICYLATE,17825
+T0443,Zinc sulfate,ZINC SULFATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC SULFATE,4826
+T0444,카프로락탐,CAPROLACTAM,6;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CAPROLACTAM,8396
+T0445,Sodium dichromate dihydrate,SODIUM DICHROMATE,39;44,official,,reviewed_554,원본 명칭의 단일물질형; Na2Cr2O7·2H2O,4482
+T0446,2-메틸-2-프로펜산 2-메틸프로필 에스터,ISOBUTYL METHACRYLATE,71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOBUTYL METHACRYLATE,3671
+T0447,Methyl tert-butyl ether,METHYL TERT-BUTYL ETHER,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL TERT-BUTYL ETHER,7091
+T0448,Monochlorodifluoromethane; Freon 22,CHLORODIFLUOROMETHANE,47,official,,reviewed_554,원본 명칭의 단일물질형,2889
+T0449,트라이프로필렌 글리콜,TRIPROPYLENE GLYCOL,4;14,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,9155
+T0450,n-옥틸 알코올,OCTANOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: OCTANOL,8916
+T0451,티람; 이황화테트라메틸티우람,THIRAM,12,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: THIRAM,1603
+T0452,클로로벤젠,CHLOROBENZENE,66,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CHLOROBENZENE,2877
+T0453,Nickel monoxide,NICKEL OXIDE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NICKEL OXIDE,20733
+T0454,1-(2-아미노에틸)피퍼아진,N-AMINOETHYLPIPERAZINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-AMINOETHYLPIPERAZINE,2403
+T0455,2-Methyl-2-propanol; t-Butanol,TERT-BUTYL ALCOHOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TERT-BUTYL ALCOHOL,8351
+T0456,"4-Methoxybenzaldehyde; p-Anisic aldehyde, p-Anisaldehyde",,5;14,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0457,"1,3-Benzenediol; Resorcin, Resorcinol",RESORCINOL,31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: RESORCINOL,4409
+T0458,"2-Methyl-2-propenoic acid 2-ethyl-2-[[(2-methyl-1-oxo-2-propenyl)oxy]methyl]-1,3-propanediyl ester; Trimethylolpropane trimethacrylate",,13;71;76,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0460,크레졸,,31,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,6071
+T0461,Zinc pyrithione,ZINC PYRITHIONE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC PYRITHIONE,21240
+T0462,"p-멘타-1,8-다이엔 : (±)-1-메틸-4-(1-메틸바이닐)사이클로헥센; 1,8-p-멘타다이엔; 1-메틸-4-(1-메틸바이닐)사이클로헥센; 1-메틸-4-(1-메틸에텐일)사이클로헥센; 1-메틸-4-아이소프로펜일-1-사이클로헥센; 1-메틸-4-프로프-1-엔-2-일-사이클로헥센; 사이클로헥센, 1-메틸-4-(1-메틸바이닐)-, (+)- (PICCS); 사이클로헥센, 1-메틸-4-(1-메틸에텐일)-",DIPENTENE,28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIPENTENE,3303
+T0464,3-Methoxybutyl acetate,BUTOXYL,13;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTOXYL,2671
+T0465,"Benzenecarboperoxoic acid 1,1-dimethylethyl ester; tert-Butyl perbenzoate",,30,definition,definition_2,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0466,오산화인; 무수인산,PHOSPHORIC ANHYDRIDE,37;60,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PHOSPHORIC ANHYDRIDE,4233
+T0467,아염소산나트륨; 아염소산소다,SODIUM CHLORITE,39;44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM CHLORITE,1479
+T0470,(Z)-3-Hexen-1-ol,,4,definition,definition_3,reviewed_554,현재 CAS의 대표 단일 조성,
+T0471,Cobalt sulfate,COBALT SULFATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COBALT SULFATE,8443
+T0472,질산 구리,CUPRIC NITRATE,69,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CUPRIC NITRATE,3023
+T0473,"2-(Acetyloxy)-1,2,3-propanetricarboxylic acid tributyl ester",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0475,"4-(2,6,6-Trimethyl-1-cyclohexen-1-yl)-3-buten-2-one; β-Ionone",BETA-IONONE,19;28;65,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BETA-IONONE,20530
+T0476,니코틴; 1-메틸-2-(3-피리딜)피롤리딘,NICOTINE,7,official,,reviewed_554,원본 명칭의 단일물질형,4032
+T0477,"1,3-Dioxolane",DIOXOLANE,14;70,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIOXOLANE,618
+T0478,Aluminium fluoride; Aluminium trifluoride,ALUMINUM FLUORIDE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ALUMINUM FLUORIDE,8224
+T0479,"다이프로필렌 글리콜, 혼합 이성질체와 우성이성질체",,4;14,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0480,황화 아연,ZINC SULFIDE,33,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC SULFIDE,23077
+T0481,아지드화나트륨; 아지움,SODIUM AZIDE,8,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM AZIDE,1474
+T0483,"2,5-Dimethyl-2,5-bis(tert-butylperoxy)hexane","2,5-DIMETHYL-2,5-DI-(TERT-BUTYLPEROXY)HEXANE",30,official,,reviewed_554,원본 명칭의 단일물질형,3259
+T0484,3-Phenyl-2-propenal; Cinnamic aldehyde,,5,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0486,Silver cyanide,SILVER CYANIDE,11,official,,reviewed_554,원본 명칭의 단일물질형,1453
+T0487,Antimony,ANTIMONY POWDER,22,official,,reviewed_554,ANTIMONY POWDER,2500
+T0489,4-Isopropyltoluene; p-Cymene,P-CYMENE,16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: P-CYMENE,3065
+T0490,"Sulfuric acid, cobalt(2+) salt, hydrate (1:1:7)",COBALT SULFATE HEPTAHYDRATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COBALT SULFATE HEPTAHYDRATE,20043
+T0491,1-도데케인싸이올,LAURYL MERCAPTAN,20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: LAURYL MERCAPTAN,8777
+T0492,"벤젠, 트라이메틸- (이성질체 혼합물)",,16,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0493,2-Propenoic acid 2-phenoxyethyl ester,,13;14;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0494,염화 알루미늄,"ALUMINUM CHLORIDE, ANHYDROUS",1;59,official,,reviewed_554,무수형,8223
+T0495,무기아연 염류,ZINC DITHIOPHOSPHATE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC DITHIOPHOSPHATE,23073
+T0497,글리세롤 트라이아세테이트,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0500,페녹시벤젠,DIPHENYL OXIDE,14;16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIPHENYL OXIDE,6330
+T0501,Decane,N-DECANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-DECANE,3070
+T0502,삼산화이붕소,BORON OXIDE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BORON OXIDE,25004
+T0504,"1,1`-메틸렌비스(4-이소시아나토시클로헥산)","1,1-METHYLENE BIS(4-ISOCYANATOCYCLOHEXANE)",18,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,1-METHYLENE BIS(4-ISOCYANATOCYCLOHEXANE)",18125
+T0505,Iodine,IODINE,49,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: IODINE,25035
+T0506,"1,1,1,3,3,3-헥사메틸디실라잔",HEXAMETHYL DISILAZANE,45,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HEXAMETHYL DISILAZANE,6703
+T0508,Acetic acid hexyl ester; Hexyl acetate,HEXYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HEXYL ACETATE,6713
+T0509,2-Propenoic acid (tetrahydro-2-furanyl)methyl ester; Tetrahydrofurfuryl acrylate,,13;14;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0510,"2-Methyl-2-propenoic acid 1,2-ethanediylbis(oxy-2,1-ethanediyl) ester; 2,2'-Ethylenedioxydiethyl dimethacrylate",,13;14;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0511,1-Isocyanato-2-[(4-isocyanatophenyl)methyl]benzene,,18,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0512,Iron sulfate,FERROUS SULFATE,45,official,,reviewed_554,"원본 명칭의 단일물질형; FeSO4, anhydrous",3478
+T0513,2-메톡시에탄올,ETHYLENE GLYCOL MONOMETHYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL MONOMETHYL ETHER,3415
+T0514,2-Aminobenzoic acid methyl ester; Methyl anthranilate,METHYL ANTHRANILATE,13;68,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL ANTHRANILATE,20617
+T0515,규불화나트륨,SODIUM FLUOROSILICATE,39;59,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM FLUOROSILICATE,9083
+T0516,Tin dichloride,"STANNOUS CHLORIDE, SOLID",38;45,official,,reviewed_554,고체·건조형,1534
+T0517,"에피클로로히드린; (클로로메틸)에틸렌산화물; 3-클로로프로필렌산화물; 감마-클로로프로필렌산화물; 글리세롤에피클로로히드린; 1-클로로-2,3-에폭시프로판; 클로로메틸옥시란","1-CHLORO-2,3-EPOXYPROPANE",17;34;76,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1-CHLORO-2,3-EPOXYPROPANE",3354
+T0518,Hexanoic acid 2-propenyl ester; Allyl carproate,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0520,Cobalt dinitrate,COBALT NITRATE,69,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COBALT NITRATE,8442
+T0521,Decanal,DECALDEHYDE,5,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DECALDEHYDE,8495
+T0522,2-Propenyl heptanoate; Allyl heptylate,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0524,"N,N-Dimethylacrylamide",,6;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0527,"N,N-디에틸-4-메틸벤젠아민",,68,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0530,"[1,3(or 1,4)-Phenylenebis(1-methylethylidene)]bis[(1,1-dimethylethyl) peroxide; Bis(tert-butylperoxyisopropyl)benzene",BIS(TERT-BUTYLDIOXYISOPROPYL)BENZENE,30;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BIS(TERT-BUTYLDIOXYISOPROPYL)BENZENE,19928
+T0531,tert-Butyl acetate,TERT-BUTYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TERT-BUTYL ACETATE,8347
+T0533,일산화탄소,CARBON MONOXIDE,50,official,,reviewed_554,원본 명칭의 단일물질형,335
+T0534,플루오르화 암모늄,AMMONIUM FLUORIDE,38;48,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AMMONIUM FLUORIDE,2427
+T0535,"2-(Phenylmethylene)heptanal; 2-Benzylideneheptanal, α-Amylcinnamaldehyde",,5,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0536,"N,N-Diethylformamide",,6,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0538,도데칸,N-DODECANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-DODECANE,20320
+T0540,"3,7-Dimethyl-3-octanol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0541,"α,α,4-Trimethyl-3-cyclohexene-1-methanol acetate; Terpinyl acetate",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0542,2-(2-(2-메톡시에톡시)에톡시)-에탄올,TRIETHYLENE GLYCOL METHYL ETHER,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIETHYLENE GLYCOL METHYL ETHER,24065
+T0544,Barium,BARIUM,22,official,,reviewed_554,원본 명칭의 단일물질형,2548
+T0546,3-Phenyl-2-propen-1-ol; Cinnamyl alcohol,,4,definition,definition_3,reviewed_554,"현재 CAS의 대표 단일 조성; C=C geometry unspecified, retained",
+T0547,Butanoic acid ethyl ester; Ethyl butyrate,ETHYL BUTYRATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL BUTYRATE,673
+T0548,다이페닐 인산 크레실,CRESYL DIPHENYL PHOSPHATE (CDP MIXED ISOMERS),13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CRESYL DIPHENYL PHOSPHATE (CDP MIXED ISOMERS),20056
+T0551,"3a,4,5,6,7,7a-Hexahydro-4,7-methano-1H-inden-6-ol, acetate",,13,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0553,Decanedioic acid bis(2-ethylhexyl) ester; Dioctyl sebacate,BIS(2-ETHYLHEXYL) SEBACATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BIS(2-ETHYLHEXYL) SEBACATE,20383
+T0554,2-프로판올 티탄(4+) 염,TETRAISOPROPYL TITANATE,10,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TETRAISOPROPYL TITANATE,22937
+T0556,n-아밀 아세테이트,N-AMYL ACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-AMYL ACETATE,2465
+T0557,"5-Hexyldihydro-2(3H)-furanone; γ-Decalactone, 4-Decanolide",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0558,크롬산스트론티움,STRONTIUM CHROMATE,39;44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: STRONTIUM CHROMATE,4547
+T0559,브롬화수소; 하이드로브롬산,"HYDROGEN BROMIDE, ANHYDROUS",1,official,,reviewed_554,무수형,886
+T0560,트라이데칸,TRIDECANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIDECANE,17834
+T0561,아이소보닐 메타크릴레이트,,13;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0562,(다이메틸아미노)벤젠; 다이메틸아닐린,"N,N-DIMETHYLANILINE",7,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: N,N-DIMETHYLANILINE",3247
+T0563,"4-Methyl-2-pentanol hydrogen phosphorodithioate zinc salt; Phosphorodithioic acid O,O-bis(1,3-dimethylbutyl) ester, zinc salt",,13,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0564,1-(4-모폴리닐)-2-프로펜-1-온,,6;14;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0565,1-Ethenyl-2-pyrrolidinone,,6;76,definition,definition_3,reviewed_554,현재 CAS의 대표 단일 조성,
+T0566,염화 디데실디메틸암모늄,,73,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0567,"[1R-(1R*,4E,9S*)]-4,11,11-Trimethyl-8-methylenebicyclo[7.2.0]undec-4-ene",BETA-CARYOPHYLLENE,28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BETA-CARYOPHYLLENE,19963
+T0569,2-(2-아미노에틸아미노)에탄올,AMINOETHYLETHANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AMINOETHYLETHANOLAMINE,8228
+T0570,Undecane,UNDECANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: UNDECANE,4736
+T0571,비소,ARSENIC,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ARSENIC,171
+T0572,n-Hexyl carbitol,,4;14,definition,definition_3,reviewed_554,원본 명칭의 단일물질형,
+T0573,"테트라하이드로메틸-1,3-아이소벤조푸란디온",,37,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0574,n-Hexanol; Hexyl alcohol,,4,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0577,Octamethyltrisiloxane,,58,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0578,다이-tert-뷰틸 퍼옥사이드,DI-TERT-BUTYL PEROXIDE,30,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DI-TERT-BUTYL PEROXIDE,6178
+T0581,"2-Methoxy-4-(1-propenyl)phenol; 4-Hydroxy-3-methoxy-1-propenylbenzene, Isoeugenol",ISOEUGENOL,28;31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOEUGENOL,20539
+T0584,Ethenylmethylbenzene; Vinyltoluene,"VINYLTOLUENE, STABILIZED",16;28;76,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,4776
+T0585,Cyclohexane propanoic acid 2-propenyl ester; Allyl 3-cyclohexylpropionate,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0586,아닐린; 아미노벤젠; 페닐아민,ANILINE,68,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ANILINE,2485
+T0587,1-옥텐,1-OCTENE,28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 1-OCTENE,8917
+T0588,Divanadium pentaoxide,VANADIUM PENTOXIDE,38;44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: VANADIUM PENTOXIDE,4757
+T0589,2-Methylbutanoic acid ethyl ester; Ethyl 2-methylbutyrate,ETHYL-2-METHYL BUTYRATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL-2-METHYL BUTYRATE,21902
+T0590,"1,2-Benzenediol; Catechol",CATECHOL,31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CATECHOL,8407
+T0591,Vanadium,VANADIUM (FUME OR DUST),22,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: VANADIUM (FUME OR DUST),16147
+T0592,에틸 아세토아세테이트,ETHYL ACETOACETATE,13;19;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL ACETOACETATE,8629
+T0593,Bis(2-ethylhexyl) maleate,,13,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0595,"Ethyl 2,3-epoxy-3-phenylbutyrate",3-METHYL-3-PHENYLGLYCIDIC ACID ETHYL ESTER,13;34,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 3-METHYL-3-PHENYLGLYCIDIC ACID ETHYL ESTER,20689
+T0596,2-프로핀-1-올; 1-프로핀-3-올; 2-프로핀일알콜,PROPARGYL ALCOHOL,4;63;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PROPARGYL ALCOHOL,1379
+T0598,모노실란,SILANE,51,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SILANE,4434
+T0599,"글루타르알데히드; 1,5-펜탄디알",,5,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0600,"1,3-Diethenyl-1,1,3,3-tetramethyldisiloxane; Tetramethyl-1,3-divinyldisiloxane",,58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0601,Diisononyl adipate,DIISONONYL ADIPATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIISONONYL ADIPATE,24044
+T0602,2-이미다졸리딘티온,ETHYLENE THIOUREA,6;20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE THIOUREA,16082
+T0603,"N,N-Dimethyl cyclohexanamine; Cyclohexyldimethylamine",DIMETHYLCYCLOHEXYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYLCYCLOHEXYLAMINE,11947
+T0604,(3-Mercaptopropyl)trimethoxysilane,,20;58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0608,헥사민,HEXAMETHYLENETETRAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HEXAMETHYLENETETRAMINE,3581
+T0609,"3,7-Dimethyl-6-octenal; Citronellal",,5,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0610,3-아미노프로필다이메틸아민,DIMETHYLAMINOPROPYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYLAMINOPROPYLAMINE,20232
+T0611,"Bis(dibutylcarbamodithioato-S,S`)zinc; Zinc dibutyldithiocarbamate",,12,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0612,tert-부틸 퍼옥시-2-에틸헥사노에이트,TERT-BUTYL PEROXY-2-ETHYLHEXANOATE,30,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TERT-BUTYL PEROXY-2-ETHYLHEXANOATE,2720
+T0613,Propanoic acid; Propionic acid,PROPIONIC ACID,3,official,,reviewed_554,원본 명칭의 단일물질형,7573
+T0614,Ethyl cyclohexane,ETHYL CYCLOHEXANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL CYCLOHEXANE,11320
+T0615,3-Methyl-2-butanone; Methyl isopropyl ketone,3-METHYLBUTAN-2-ONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 3-METHYLBUTAN-2-ONE,3900
+T0616,나트륨,SODIUM,21,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM,7794
+T0617,이산화 황,SULFUR DIOXIDE,1;50,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SULFUR DIOXIDE,1554
+T0618,파라-터트-부틸페놀,4-TERT-BUTYL PHENOL,31,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 4-TERT-BUTYL PHENOL,19934
+T0620,헥실 셀로솔브,,4;14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0622,"3,7-Dimethyl-6-octen-1-ol acetate; Citronellyl acetate",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0623,"1,3-사이클로헥산디메탄아민",,7,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0624,아이오딘화 구리(I),COPPER IODIDE,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: COPPER IODIDE,8455
+T0625,중크롬산칼륨,POTASSIUM BICHROMATE,39;44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: POTASSIUM BICHROMATE,4305
+T0626,"2,2'-Oxybispropane; Isopropyl ether",DIISOPROPYL ETHER,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIISOPROPYL ETHER,3232
+T0627,Sodium borohydride; Sodium tetrahydroborate,SODIUM BOROHYDRIDE,35,official,,reviewed_554,원본 명칭의 단일물질형,4466
+T0629,"헥사하이드로-1,3-아이소벤조퓨란다이온",,37,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0630,Calcium nitrate,,69,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0631,중크롬산나트륨,SODIUM DICHROMATE,39;44,official,,reviewed_554,"원본 명칭의 단일물질형; Na2Cr2O7, anhydrous",4482
+T0635,1-Nitropropane,1-NITROPROPANE,27,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 1-NITROPROPANE,1226
+T0638,다이에틸말로네이트,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0639,N-Ethylethanamine; Diethylamine,DIETHYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLAMINE,3193
+T0640,C.I. pigment green 036,C.I. PIGMENT GREEN 36,7;46;66,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: C.I. PIGMENT GREEN 36,20918
+T0641,2-Pentanone,METHYL PROPYL KETONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL PROPYL KETONE,1130
+T0643,"Nitric acid, nickel(2+) salt, hexahydrate",NICKEL NITRATE,69,official,,reviewed_554,원본 명칭의 단일물질형; Ni(NO3)2·6H2O,4029
+T0646,"2-Hydroxy-1,2,3-propanetricarboxylic acid triethyl ester; Triethyl citrate",,4;13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0648,"1,3-Propanediol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0649,셀레늄,SELENIUM POWDER,22,official,,reviewed_554,SELENIUM POWDER,4427
+T0651,1-에톡시-2-프로판올,,4;14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0652,4-(4-Hydroxy-4-methylpentyl)-3-cyclohexene-1-carboxaldehyde; Lyral,,4;5,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0653,카드뮴,CADMIUM,22,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CADMIUM,16143
+T0654,아세트알데히드,ACETALDEHYDE,5;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ACETALDEHYDE,2269
+T0655,"1,2-Benzenedicarboxylic acid diethyl ester; Diethyl phthalate",DIETHYL PHTHALATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYL PHTHALATE,8534
+T0656,1-에톡시-2-(2-메톡시에톡시)에테인,,14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0657,다이메톡시메탄,METHYLAL,70,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYLAL,1079
+T0660,Cycloheptane,CYCLOHEPTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CYCLOHEPTANE,3040
+T0661,"N'-(3,4-Dichlorophenyl)-N,N-dimethyl urea; 1,1-Dimethyl-3-(3,4-dichlorophenyl)urea",DIURON,6;66,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIURON,3334
+T0662,엡실론-카프롤락톤,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0663,Tetradecane,N-TETRADECANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-TETRADECANE,21081
+T0664,Zirconium,"ZIRCONIUM, DRY, COILED WIRE, FINISHED METAL SHEETS OR STRIPS",22,official,,reviewed_554,고체·건조형,19064
+T0665,메탄올레이트 나트륨,SODIUM METHYLATE,10,official,,reviewed_554,원본 명칭의 단일물질형,4505
+T0667,"4-(2,6,6-trimethylcyclohex-2-ene-1-yl)-but-3-ene-2-one",,19,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0668,디이소데실 프탈레이트,DIISODECYL PHTHALATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIISODECYL PHTHALATE,8552
+T0669,Nickel acetate; Acetic acid nickel(2+) salt,NICKEL ACETATE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NICKEL ACETATE,8877
+T0670,Gold,,23,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0671,"산화프로필렌; 메틸에틸렌산화물; 1,2-에폭시프로판; 1,2-프로필렌산화물; 2,3-에폭시프로판",PROPYLENE OXIDE,34;76,official,,reviewed_554,원본 명칭의 단일물질형,5159
+T0672,t-뷰틸 히드로과산화물,TERT-BUTYL HYDROPEROXIDE,30,official,,reviewed_554,원본 명칭의 단일물질형,2692
+T0673,4-메틸펜탄-2-올,METHYL ISOBUTYL CARBINOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL ISOBUTYL CARBINOL,3942
+T0674,"2,2,4-Trimethylpentane",ISOOCTANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOOCTANE,941
+T0677,Methyl benzoate,METHYL BENZOATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL BENZOATE,3894
+T0678,Dichromium tris(sulfate),CHROMIC SULFATE,38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CHROMIC SULFATE,2944
+T0679,3-(Trimethoxysilyl)-1-propanamine,,7;58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0680,"cis-1,3-Dimethylcyclopentane",,29,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0681,2-다이메틸아미노에틸 메타크릴 산,2-DIMETHYLAMINOETHYL METHACRYLATE,7;13;71;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-DIMETHYLAMINOETHYL METHACRYLATE,3246
+T0683,사염화 티타늄,TITANIUM TETRACHLORIDE,1,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TITANIUM TETRACHLORIDE,1610
+T0684,노닐페놀류,NONYLPHENOL,31,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,8914
+T0685,황산하이드록실아민,HYDROXYLAMINE SULFATE,38;45,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HYDROXYLAMINE SULFATE,3633
+T0686,Dimethylamine,"DIMETHYLAMINE, ANHYDROUS",7,official,,reviewed_554,무수형,8562
+T0687,Sulfur hexafluoride,SULFUR HEXAFLUORIDE,98,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SULFUR HEXAFLUORIDE,1555
+T0689,Acrylic acid 2-[(2-(ethyloxy)ethyloxy]ethyl ester; 2-[2-(Ethyloxy)ethyloxy]ethyl acrylate,,13;14;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0690,에틸렌 글라이콜 다이메타크릴레이트,,13;71;76,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0691,"N,N-Dimethylisopropylamine",,7,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0692,트라이뷰틸 인산,TRIBUTYL PHOSPHATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIBUTYL PHOSPHATE,12842
+T0693,Isotridecan-1-ol,,4,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0694,트리페닐포스핀,TRIPHENYL PHOSPHINE,7;45,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIPHENYL PHOSPHINE,21198
+T0698,3-Methyl-1-butanol; Isoamyl alcohol,ISOAMYL ALCOHOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOAMYL ALCOHOL,3659
+T0700,"N-[2-(Dimethylamino)ethyl]-N,N',N'-trimethyl-1,2-ethanediamine; Pentamethyldiethylenetriamine",,7,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0701,Perchloric acid,,2,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0702,이산화 염소,CHLORINE DIOXIDE,44;59,official,,reviewed_554,원본 명칭의 단일물질형; ClO2. 수화물은 제외,370
+T0703,Ethyl propanoate; Ethyl propionate,ETHYL PROPIONATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL PROPIONATE,710
+T0706,Dioctyltin dilaurate,,42,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0709,"(E)-Anethole; Benzene, 1-methoxy-4-(1E)-1-propenyl-",,14,definition,definition_3,reviewed_554,현재 CAS의 대표 단일 조성,
+T0710,플루오르화칼륨; 불화칼륨; 불화가리,POTASSIUM FLUORIDE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: POTASSIUM FLUORIDE,1361
+T0711,다이아이소프로판올아민,DIISOPROPANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIISOPROPANOLAMINE,8553
+T0712,"N,N-다이메틸벤질아민",BENZYLDIMETHYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZYLDIMETHYLAMINE,2604
+T0713,"1,2-이염화에탄; 에틸렌디클로라이드; 이염화에틸렌",ETHYLENE DICHLORIDE,17,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE DICHLORIDE,3410
+T0714,n-데실 알코올,DECYL ALCOHOL,4,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DECYL ALCOHOL,6122
+T0715,Sodium permanganate,SODIUM PERMANGANATE,44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM PERMANGANATE,1515
+T0716,"1,3-다이페닐구아니딘","1,3-DIPHENYLGUANIDINE",7,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,3-DIPHENYLGUANIDINE",20287
+T0717,Methylionone,,19,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0718,"(Z)-3,7-Dimethyl-2,6-octadien-1-ol acetate; Neryl acetate",,13,definition,definition_3,reviewed_554,현재 CAS의 대표 단일 조성,
+T0720,"1,1-옥시비스에탄",DIETHYL ETHER,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYL ETHER,696
+T0721,"다이벤조-1,4-티아진",PHENOTHIAZINE,7;20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PHENOTHIAZINE,20886
+T0722,2-Mercaptoethanol; Mercaptoethanol,THIOGLYCOL,4;20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: THIOGLYCOL,4628
+T0724,2-Methyl-2-propenoic acid cyclohexyl ester; Cyclohexyl methacrylate,,13;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0726,Triphenyl; Terphenyl,,16,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0728,백금,PLATINUM,23,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PLATINUM,25055
+T0729,"(1-Methylethenyl)benzene; AMS, α-Methylstyrene, 2-Phenylpropene",ISOPROPENYLBENZENE,16;28;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOPROPENYLBENZENE,3698
+T0730,카벤다짐,CARBENDAZIM,7;9,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CARBENDAZIM,19955
+T0731,"N-(1,3-디메틸부틸-N`-페닐-p-페닐렌디아민)","N-(1,3-DIMETHYLBUTYL)-N'-PHENYL-P-PHENYLENEDIAMINE",7,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: N-(1,3-DIMETHYLBUTYL)-N'-PHENYL-P-PHENYLENEDIAMINE",20235
+T0733,"Dihydro-5-pentyl-2(3H)-furanone; Nonan-4-olide, 4-Hydroxynonanoic acid lactone",,13,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0734,Butanoic acid 3-methylbutyl ester; Isoamyl butyrate,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0735,[(2-Propenyloxy)methyl]oxirane,ALLYL GLYCIDYL ETHER,14;28;34;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ALLYL GLYCIDYL ETHER,2365
+T0736,트라이부톡시에틸인산,TRIBUTOXYETHYL PHOSPHATE,13;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIBUTOXYETHYL PHOSPHATE,21145
+T0738,3-Mercaptopropionic acid,,3;20,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0739,Dimethoxydimethylsilane,,58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0741,Octanal,N-OCTYLALDEHYDE,5,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-OCTYLALDEHYDE,4108
+T0744,포스포릴 삼염화물; 인 옥시염화물,PHOSPHORUS OXYCHLORIDE,40,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PHOSPHORUS OXYCHLORIDE,4241
+T0745,벤질 에테르,DIBENZYL ETHER,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIBENZYL ETHER,11126
+T0748,Hexanedioic acid bis(2-methylpropyl) ester; Diisobutyl adipate,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0749,"소듐 하이드로설파이드, 황화수소나트륨",,33,definition,definition_2,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0751,다이사이클로펜타디엔,DICYCLOPENTADIENE,65;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DICYCLOPENTADIENE,3179
+T0752,Ammonium ferric hexacyanoferrate,FERRIC AMMONIUM FERROCYANIDE,11;38,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FERRIC AMMONIUM FERROCYANIDE,20406
+T0753,"1,2-다이클로로벤젠",O-DICHLOROBENZENE,66,official,,reviewed_554,원본 명칭의 단일물질형,6211
+T0754,"4,4`-메틸렌디아닐린","4,4'-DIAMINODIPHENYLMETHANE",68,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 4,4'-DIAMINODIPHENYLMETHANE",3080
+T0757,"1,1,1,3,3-Pentafluorobutane",,47,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0758,"3,6,9,12-Tetraazatetradecane-1,14-diamine; 3,6,9,12-Tetraazatetradecamethylenediamine",PENTAETHYLENEHEXAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PENTAETHYLENEHEXAMINE,20857
+T0759,Zinc nitrate,ZINC NITRATE,69,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC NITRATE,4815
+T0760,Tetrahydro-2-furanmethanol; Tetrahydrofurfuryl alcohol,TETRAHYDROFURFURYL ALCOHOL,4;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TETRAHYDROFURFURYL ALCOHOL,7954
+T0761,"N,N-Dimethyl-p-toiuidine","N,N-DIMETHYL-P-TOLUIDINE",68,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: N,N-DIMETHYL-P-TOLUIDINE",17431
+T0762,1-Butylene oxide; Ethyloxirane,"1,2-BUTYLENE OXIDE",34;76,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,2-BUTYLENE OXIDE",2689
+T0763,Dibutyltin diacetate,DIBUTYLTIN DIACETATE,39;42,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIBUTYLTIN DIACETATE,20132
+T0764,바이닐트리스(메톡시에톡시)실레인,,14;58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0765,"2,4-Bis(octylthiomethyl)-6-methylphenol",,20;31,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0768,붕산 트라이에틸,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0769,4-하이드록시뷰틸 아크릴레이트,,4;13;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0770,"1,1'-(1,1-Dimethyl-3-methylene-1,3-propanediyl)bisbenzene",,16;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0773,Methyl 2-(methylamino)benzoate; Dimethyl anthranilate,,13;68,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0774,"Hexanoic acid ethyl ester; Ethyl caproate, Ethyl hexanoate",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0775,이질산 니켈,,69,definition,definition_2,reviewed_554,원본 명칭의 단일물질형,
+T0777,비스(2-에틸헥실)인산염,DI-(2-ETHYLHEXYL)PHOSPHORIC ACID,13;60,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DI-(2-ETHYLHEXYL)PHOSPHORIC ACID,6146
+T0779,Indium,INDIUM,22,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: INDIUM,25034
+T0780,Nonanoic acid; Pelargonic acid,,3,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0782,Methylnaphthalene,METHYLNAPHTHALENE,16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYLNAPHTHALENE,20667
+T0783,Butyl propionate,N-BUTYL PROPRIONATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-BUTYL PROPRIONATE,2741
+T0785,"2,3-Dimethylbutane","2,3-DIMETHYLBUTANE",29,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 2,3-DIMETHYLBUTANE",579
+T0787,"Cyclopentanone; Adipic ketone, Ketocyclopentane",CYCLOPENTANONE,19;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CYCLOPENTANONE,3061
+T0788,Antimony-potassium-tartrate,ANTIMONY POTASSIUM TARTRATE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ANTIMONY POTASSIUM TARTRATE,2499
+T0789,"3,7,11-Trimethyl-1,6,10-dodecatrien-3-ol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0790,포스핀; 인화수소,PHOSPHINE,7;45,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: PHOSPHINE,1322
+T0792,부틸벤질 프탈산; 벤질부틸프탈산,BUTYL BENZYL PHTHALATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTYL BENZYL PHTHALATE,8354
+T0793,"(3,3,5-Trimethylcyclohexylidene)bis[(1,1-dimethylethyl)]peroxide; 1,1-Di-t-butylperoxy-3,3,5-trimethylcyclohexane","1,1-DI-(TERT-BUTYLPEROXY)-3,3,5-TRIMETHYL CYCLOHEXANE",30;70,official,,reviewed_554,원본 명칭의 단일물질형,1935
+T0795,"2,2-Dimethylbutane",NEOHEXANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NEOHEXANE,1166
+T0796,톨루엔 디이소시아네이트,"TOLUENE-2,6-DIISOCYANATE",18,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: TOLUENE-2,6-DIISOCYANATE",5219
+T0798,2-Benzyl-2-dimethylamino-1-(4-morpholino-phenyl)-1-butanone,,7;14;19;68,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0800,"1,1',1''-Nitrilotris-2-propanol; Triisopropanolamine",TRIISOPROPANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIISOPROPANOLAMINE,12874
+T0801,"1-Methoxy-4-(2-propenyl)benzene; 4-Allylanisole, Estragole",ESTRAGOLE,14;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ESTRAGOLE,20350
+T0802,"Hexahydro-5-methyl-1,3-isobenzofurandione; Hexahydro-4-methylphthalic anhydride",,37,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0803,Trimethoxyphenylsilane,,58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0804,"10-Ethyl-4,4-dimethyl-7-oxo-8-oxa3,5-dithia-4-stannatetradecanoic acid 2-ethylhexyl ester",,13;42,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0805,"4,4'-Thiobis(3-methyl-6-tert-butylphenol)","4,4'-THIOBIS(6-TERT-BUTYL-M-CRESOL)",20;31,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 4,4'-THIOBIS(6-TERT-BUTYL-M-CRESOL)",21102
+T0806,10-Undecenal,,5,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0807,플루오로규산; 하이드로플루오규산; 불화규산,FLUOROSILICIC ACID,1;48,official,,reviewed_554,원본 명칭의 단일물질형,9379
+T0808,"2,2'-Oxybis[N,N-dimethylethanamine]; Bis (dimethylaminoethyl) ether",BIS(2-(DIMETHYLAMINO)ETHYL)ETHER,7;14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BIS(2-(DIMETHYLAMINO)ETHYL)ETHER,25020
+T0811,Ammonium sulfamidate,AMMONIUM SULFAMATE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: AMMONIUM SULFAMATE,2457
+T0812,Nitrogen trifluoride; Nitrogen fluoride,NITROGEN TRIFLUORIDE,44;59,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NITROGEN TRIFLUORIDE,1212
+T0813,옥시벤젠설포닐 하이드라진,"DIPHENYLOXIDE-4,4'-DISULFONYL HYDRAZIDE",8;14;32,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: DIPHENYLOXIDE-4,4'-DISULFONYL HYDRAZIDE",3310
+T0816,삼염화붕소,BORON TRICHLORIDE,59,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BORON TRICHLORIDE,254
+T0817,p-페닐렌디아민,P-PHENYLENEDIAMINE,68,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: P-PHENYLENEDIAMINE,17716
+T0818,C.I. pigment red 049:1,,8;31;32,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0821,노닐페놀류,NONYLPHENOL,31,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,8914
+T0822,Trifluoroacetic acid,TRIFLUOROACETIC ACID,3;17;47,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIFLUOROACETIC ACID,4695
+T0825,트리부틸아민; 트리-N-부틸아민; N-N-디부틸-1-부탄아민; N-트리부틸아민,TRIBUTYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIBUTYLAMINE,4672
+T0826,Butanoic acid; n-Butyric acid,BUTYRIC ACID,3,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTYRIC ACID,2749
+T0827,2-(메틸아미노)에탄올,METHYLETHANOLAMINE,4;7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYLETHANOLAMINE,7105
+T0829,"10-Ethyl-4,4-dioctyl-7-oxo-8-oxa-3,5-dithia-4-stannatetradecanoic acid 2-ethylhexyl ester",,13;42,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0830,"10-Ethyl-4-[[2-[(2-ethylhexyl)oxy]-2-oxoethyl]thio]-4-methyl-7-oxo-8-oxa-3,5-dithia-4-stannatetradecanoic acid 2-ethylhexyl ester",,13;42,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0832,2-에틸헥실메타크릴레이트,,13;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0833,사염화규소,SILICON TETRACHLORIDE,55,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SILICON TETRACHLORIDE,4437
+T0834,Methyl 3-phenyl-2-propenoate; Methyl cinnamate,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0835,"2,6-Dimethyl-5-heptenal",,5,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0836,"Barium oxide, obtained by calcining witherite",BARIUM OXIDE,10,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BARIUM OXIDE,199
+T0838,N-(2-Aminoethyl)-[3-aminopropyl]methyldimethoxy silane,,7;58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0839,3-Methoxypropylamine; γ-Methoxypropylamine,,7;14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0840,(E)-2-Hexenal,,5,definition,definition_3,reviewed_554,현재 CAS의 대표 단일 조성,
+T0841,Strontium,,22,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0842,염화티오닐,THIONYL CHLORIDE,40,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: THIONYL CHLORIDE,1600
+T0844,염화 N-헥사데실트리메틸암모늄; 세틸트리메틸암모늄클로라이드; 세트리모늄클로라이드,HEXADECYLTRIMETHYLAMMONIUM CHLORIDE,46;73,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HEXADECYLTRIMETHYLAMMONIUM CHLORIDE,8717
+T0845,"2-Amino-2-ethyl-1,3-propanediol",,4;7,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0848,"3,7,11-Trimethyl-2,6,10-dodecatrien-1-ol",FARNESOL,4;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FARNESOL,20400
+T0849,"브로노폴; 2-브로모-2-니트로-1,3-프로판디올; 베타-브로모-베타-니트로트리메틸렌글리콜","2-BROMO-2-NITROPROPANE-1,3-DIOL",4;17;27,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 2-BROMO-2-NITROPROPANE-1,3-DIOL",18067
+T0850,1-Methyl-1H-imidazole,,7,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0851,심클로센,"TRICHLORO-S-TRIAZINETRIONE, DRY",38;40;44;59,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: TRICHLORO-S-TRIAZINETRIONE, DRY",9131
+T0852,염화벤질,BENZYL CHLORIDE,17,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZYL CHLORIDE,2602
+T0853,1-Methoxy-4-methylbenzene; 4-Methylanisol,,14,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0854,P-크레졸,,31,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0855,"1,1'-Oxybisbutane; Dibutyl ether",N-BUTYL ETHER,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-BUTYL ETHER,281
+T0856,"2,2'-[(2,2-Dimethyl-1,3-propanediyl)bis(oxymethylene)]bisoxirane; Neopentyl glycol diglycidyl ether",NEOPENTYL GLYCOL DIGLYCIDYL ETHER,14;34,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NEOPENTYL GLYCOL DIGLYCIDYL ETHER,20730
+T0858,2-메틸-1-뷰탄올 아세테이트,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0859,n-Pentadecane,N-PENTADECANE,29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-PENTADECANE,20854
+T0860,"1,1,2-트리클로로에탄","1,1,2-TRICHLOROETHANE",17,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,1,2-TRICHLOROETHANE",10031
+T0861,1-메틸나프탈렌,1-METHYLNAPHTHALENE,16,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 1-METHYLNAPHTHALENE,10146
+T0862,4-tert-옥틸페놀,,31,definition,definition_3,reviewed_554,현재 CAS의 대표 단일 조성,
+T0863,"3,3-비스(4-하이드록시페닐)-1(3H)-아이소벤조퓨란온",PHENOLPHTHALEIN,13;31,official,,reviewed_554,원본 명칭의 단일물질형,20885
+T0864,황화수소,HYDROGEN SULFIDE,33,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HYDROGEN SULFIDE,3625
+T0865,"4,4`-메틸렌비스(2-클로로아닐린)","4,4'-METHYLENEBIS(2-CHLOROANILINE)",66;68,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 4,4'-METHYLENEBIS(2-CHLOROANILINE)",16087
+T0866,"N-아이소프로필-N`-페닐-1,4-페닐렌다이아민",N-ISOPROPYL-N'-PHENYL-P-PHENYLENEDIAMINE,68,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-ISOPROPYL-N'-PHENYL-P-PHENYLENEDIAMINE,20551
+T0867,도데실벤젠,DODECYLBENZENE,16;29,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DODECYLBENZENE,8604
+T0868,삼산화비소,ARSENIC TRIOXIDE,38;50,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ARSENIC TRIOXIDE,2530
+T0869,"Hexahydromethyl 1,3-isobenzofurandione; Methylhexahydrophthalic anhydride",,37,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0874,Copper dichloride,COPPER CHLORIDE,38,official,,reviewed_554,원본 명칭의 단일물질형,2988
+T0875,플루오린,FLUORINE,44;59,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FLUORINE,764
+T0877,Ethyl benzoate; Ethyl benzenecarboxylate,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0878,O-크레졸,,31,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0879,2-Methylpropanoic acid 2-methylpropyl ester; Isobutyl isobutyrate,ISOBUTYL ISOBUTYRATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOBUTYL ISOBUTYRATE,11662
+T0880,"1,4-벤조퀴논; 2,5-시클로헥사디엔-1,4-디온; p-벤조퀴논",BENZOQUINONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZOQUINONE,2591
+T0881,2-Nonynoic acid methyl ester; Methyl 2-nonynoate,,13;64,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0882,"디-N-부틸아민; N-부틸-1-부탄아민; N,N-디부틸아민",DI-N-BUTYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DI-N-BUTYLAMINE,3094
+T0883,Boric acid(H3BO3) trimethyl ester,TRIMETHYL BORATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIMETHYL BORATE,4715
+T0884,Phenylacetaldehyde,,5,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0885,"Bis(diethylcarbamodithioato-S,S`)zinc; Zinc diethyldithiocarbamate, ZDEC",,12,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0886,불화규산칼륨,POTASSIUM FLUOROSILICATE,39;59,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: POTASSIUM FLUOROSILICATE,4309
+T0887,2-Propenoic acid dodecyl ester; Dodecyl acrylate,,13;71;76,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0889,"2-Ethyl-2-[(3-mercapto-1-oxopropoxy)methyl]propane-1,3-diyl bis[3-mercaptopropionate]",,13;20,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0890,5-Butyldihydro-2(3H)-furanone; γ-Octalactone,,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0891,1-브로모프로판,1-BROMOPROPANE,17,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 1-BROMOPROPANE,2660
+T0892,Tungsten carbide,TUNGSTEN CARBIDE,51,official,,reviewed_554,원본 명칭의 단일물질형,21205
+T0893,Nonanal,NONANAL,5,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: NONANAL,20803
+T0895,Sorbitan monolauric acid ester; Sorbitan monododecanoate,,4;13;14,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0897,"Trifluoroborane compd. with 1,1'-oxybis[ethane] (1:1)",BORON TRIFLUORIDE DIETHYL ETHERATE,14;48;60,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BORON TRIFLUORIDE DIETHYL ETHERATE,2634
+T0899,"규산, 알루미늄 나트륨 염",SODIUM ALUMINOSILICATE,39;58,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM ALUMINOSILICATE,21010
+T0900,Zinc bis(dipentyldithiocarbamate),,12,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0901,Zinc carbonate,ZINC CARBONATE,62,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ZINC CARBONATE,4804
+T0902,Diisopropyl(ethyl)amine,,7,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0904,Ethenyltriethoxysilane; Vinyl triethoxysilane,,58,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0905,Iron trinitrate,FERRIC NITRATE,69,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FERRIC NITRATE,3469
+T0906,메타-크레졸,,31,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0907,Dodec-1-ene,1-DODECENE,28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 1-DODECENE,8597
+T0908,디알릴 프탈레이트,DIALLYL PHTHALATE,13;28;76,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIALLYL PHTHALATE,20104
+T0909,"1,2-Pentanediol",,4,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0910,염화벤조일 : 벤젠카보닐 염화물; 벤조산 클로라이드,BENZOYL CHLORIDE,40,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BENZOYL CHLORIDE,2594
+T0911,디이소프로필아민,DIISOPROPYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIISOPROPYLAMINE,3229
+T0913,"1,2-디메톡시에탄","1,2-DIMETHOXYETHANE",14,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 1,2-DIMETHOXYETHANE",3239
+T0914,"N,N-다이메틸도데실아민","N,N-DIMETHYLDODECYLAMINE",7,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: N,N-DIMETHYLDODECYLAMINE",20238
+T0915,카드뮴산화물,CADMIUM OXIDE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CADMIUM OXIDE,4895
+T0917,플루오로붕산; 붕불산; 붕불화수소산; 테트라플루오로붕산; 하이드로플루오로붕산,FLUOROBORIC ACID,1,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FLUOROBORIC ACID,763
+T0919,Zinc acetate,ZINC ACETATE,39,official,,reviewed_554,"원본 명칭의 단일물질형; Zn(CH3COO)2, anhydrous",4794
+T0920,염화메틸; 클로로메탄,METHYL CHLORIDE,17,official,,reviewed_554,원본 명칭의 단일물질형,1094
+T0921,이소부탄알,ISOBUTYL ALDEHYDE,5,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ISOBUTYL ALDEHYDE,8366
+T0922,클로로아세트산; 염화아세트산; 클로로에탄오익산; 클로로초산,"CHLOROACETIC ACID, SOLID",3;17,official,,reviewed_554,고체·건조형,374
+T0923,"2,6-비스(1,1-디메틸에틸)페놀","2,6-DI-TERT-BUTYLPHENOL",31,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 2,6-DI-TERT-BUTYLPHENOL",8508
+T0925,트로클로센 나트륨,SODIUM DICHLORO-S-TRIAZINETRIONE,38;40;44;59,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM DICHLORO-S-TRIAZINETRIONE,4481
+T0926,탄산 니켈,,62,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0927,아세토페논,ACETOPHENONE,19,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ACETOPHENONE,7421
+T0928,Chromium trichloride,CHROMIC CHLORIDE,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CHROMIC CHLORIDE,4921
+T0929,"1,5-Pentanediol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0930,트라이망가니즈 테트라옥사이드,MANGANESE TETROXIDE,39;44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: MANGANESE TETROXIDE,25041
+T0931,Hexanedioic acid bis[2-(2-butoxyethoxy)ethyl]ester; Bis[2-(2-butoxyethoxy)ethyl] hexanedioate,,13;14,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0934,2-옥틸-3(2H)-이소티아졸론,2-OCTYL-3-ISOTHIAZOLONE,6;28;75,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-OCTYL-3-ISOTHIAZOLONE,20814
+T0936,이염화실란,DICHLOROSILANE,55,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DICHLOROSILANE,3167
+T0937,메르캅토아세트산; 2-티오글리콜산; 알파-메르캅토아세트산; 티오글리콜산,THIOGLYCOLIC ACID,3;20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: THIOGLYCOLIC ACID,1599
+T0939,황산디메틸; 디메틸설페이트; 메틸황산염,DIMETHYL SULFATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYL SULFATE,589
+T0940,푸르푸랄; 2-푸르알데히드,FURFURAL,5;14;28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FURFURAL,3522
+T0941,산화질소,NITRIC OXIDE,44,official,,reviewed_554,원본 명칭의 단일물질형,1192
+T0942,클로로프렌,,17;65;76,definition,definition_1,reviewed_554,단일 화학종으로 연구 범위 정의,
+T0943,"페놀, 2-(2H-벤조트라이아졸-2-일)-4,6-비스(1,1-다이메틸프로필)-",,8;31,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0944,Dinonylnaphthalenesulfonic acid zinc salt,,32,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0945,"2,2'-아조비스[2,4-다이메틸발레로나이트릴]","2,2'-AZODI-(2,4-DIMETHYLVALERONITRILE)",8;26,official,,matched_456,"CAMEO 자료명으로 대표 형태 고정: 2,2'-AZODI-(2,4-DIMETHYLVALERONITRILE)",2543
+T0946,"3,7-Dimethyl-6-octenenitrile; Citronellylnitrile",,26,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0947,다이메틸다이설파이드,DIMETHYL DISULFIDE,20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYL DISULFIDE,3268
+T0949,"·p-멘타-6,8-다이엔-2-온, (R)-(-)",,19,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0950,Silicic acid (H4SiO4) tetramethyl ester; Tetramethyl orthosilicate,METHYL ORTHOSILICATE,58,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: METHYL ORTHOSILICATE,3954
+T0952,o-클로로벤즈알데하이드,2-CHLOROBENZALDEHYDE,5;17;66,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-CHLOROBENZALDEHYDE,19979
+T0953,n-뷰틸아민,N-BUTYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: N-BUTYLAMINE,2677
+T0954,2-메틸부-3-틴-2-올,2-METHYL-2-HYDROXY-3-BUTYNE,4;63,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 2-METHYL-2-HYDROXY-3-BUTYNE,8849
+T0955,하이드록실아민수화염화물,HYDROXYLAMINE HYDROCHLORIDE,38;45,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: HYDROXYLAMINE HYDROCHLORIDE,20501
+T0958,메틸아민,"METHYLAMINE, ANHYDROUS",7,official,,reviewed_554,무수형,8850
+T0959,Sodium perchlorate,SODIUM PERCHLORATE,44,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM PERCHLORATE,1514
+T0960,브롬,BROMINE,44;59,official,,reviewed_554,원본 명칭의 단일물질형,257
+T0962,다이바이닐벤젠,DIVINYL BENZENE,16;28;76,official,,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,6358
+T0963,Bis[2-(2-methoxyethoxy)ethyl] ether,,14,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0965,수산화 바륨,,10,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0966,"2-Methyl-2-propenoic acid, (tetrahydro-2-furanyl)methyl ester; Tetrahydrofurfuryl methacrylate",,13;14;71;76,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0967,2-Methyl-2-propenoic acid octadecyl ester; Stearyl methacrylate,,13;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0968,2-Methylheptane,,29,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0970,칼륨; 가리,POTASSIUM,21,official,,reviewed_554,원본 명칭의 단일물질형,4289
+T0971,Thiobismethane; Dimethyl sulfide,DIMETHYL SULFIDE,20,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIMETHYL SULFIDE,590
+T0973,질산 바륨,BARIUM NITRATE,69,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BARIUM NITRATE,198
+T0974,Lead dinitrate,LEAD NITRATE,69,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: LEAD NITRATE,3742
+T0975,황산은,SILVER SULFATE,23;46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SILVER SULFATE,9051
+T0976,"N,N-Diethyl-1,3-propanediamine; 3-(Diethylamino)propylamine",3-DIETHYLAMINOPROPYLAMINE,7,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 3-DIETHYLAMINOPROPYLAMINE,3195
+T0977,"1,1-Diethoxyethane; Diethyl acetal, Acetal",ACETAL,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ACETAL,2
+T0978,"1,1`-옥시비스(2-메톡시에탄)",DIETHYLENE GLYCOL DIMETHYL ETHER,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL DIMETHYL ETHER,8538
+T0979,Hexanedioic acid ditridecyl ester,,13,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0980,1-[2-(2-(Methoxy-1-methylethoxy)-1-methylethoxy] 2-propanol,,4;14,definition,definition_1,reviewed_554,원본 명칭의 단일물질형,
+T0981,2-Methyl-2-propenoic acid phenylmethyl ester; Benzyl methacrylate,,13;71;76,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0982,Diisopropylnaphthalene,,16,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,
+T0983,트라이메틸 인산,TRIMETHYL PHOSPHATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: TRIMETHYL PHOSPHATE,17402
+T0984,1-Hexene,1-HEXENE,28,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: 1-HEXENE,3585
+T0985,zinc aetate,ZINC ACETATE,39,official,,reviewed_554,원본 명칭의 단일물질형; Zn(CH3COO)2·2H2O,4794
+T0986,폼아마이드,FORMAMIDE,6,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: FORMAMIDE,11433
+T0988,Barium chloride,BARIUM CHLORIDE,46,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BARIUM CHLORIDE,19846
+T0989,Bis(1-oxododecyl) peroxide; Dilauroyl peroxide,LAUROYL PEROXIDE,30,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: LAUROYL PEROXIDE,963
+T0990,다이에틸렌 글라이콜 다이에틸 에터,DIETHYLENE GLYCOL DIETHYL ETHER,14,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIETHYLENE GLYCOL DIETHYL ETHER,20188
+T0991,"테트라하이드로싸이오펜-1,1-이산화물",SULFOLANE,32,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SULFOLANE,9094
+T0993,크리올라이트,SODIUM ALUMINUM FLUORIDE,39,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: SODIUM ALUMINUM FLUORIDE,25064
+T0994,Aluminium nitride,,51,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0995,"Methylenebis(2-phenyl isocyanate); 2,2`-methylenediphenyl diisocyanate",,18,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T0996,Potassium hydrogendifluoride,POTASSIUM BIFLUORIDE,38;48,official,,reviewed_554,원본 명칭의 단일물질형,4310
+T0997,"2-Ethyl-1,3-hexanediol; 2-Ethylhexane-1,3-diol",,4,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T0998,트라이에틸알루미늄,ALUMINUM TRIETHYL,35,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ALUMINUM TRIETHYL,2397
+T0999,(Z)-2-Butenedioic acid dibutyl ester; Dibutyl maleate,,13,definition,definition_2,reviewed_554,현재 CAS의 대표 단일 조성,
+T1000,Phosphoric acid dibutyl ester,DIBUTYL PHOSPHATE,13;60,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: DIBUTYL PHOSPHATE,25018
+T1001,3-Methylbutanoic acid ethyl ester; Ethyl 3-methylbutanoate,ETHYL ISOVALERATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYL ISOVALERATE,21901
+T1002,"1,2-Ethanediol diacetate; Ethylene glycol diacetate",ETHYLENE GLYCOL DIACETATE,13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: ETHYLENE GLYCOL DIACETATE,8661
+T1004,Nickel dibromide,NICKEL BROMIDE,38,official,,reviewed_554,원본 명칭의 단일물질형,8879
+T1005,2-Hydroxypropanoic acid butyl ester; Butyl lactate,BUTYL LACTATE,4;13,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: BUTYL LACTATE,5686
+T1006,Hexanoic acid; Caproic acid,CAPROIC ACID,3,official,,matched_456,CAMEO 자료명으로 대표 형태 고정: CAPROIC ACID,859
+T1008,"3-Methylbutanoic acid 3-methylbutyl ester; 3-Methylbutyl 3-methylbutanoate, Isoamyl isovalerate",,13,definition,definition_1,reviewed_554,현재 CAS의 대표 단일 조성,
+T1010,싸이할로쓰린,,13;14;17;26;47,definition,definition_3,reviewed_554,동일 CAS의 이성질체 범위 포함; 순수 대표 조성 기준,

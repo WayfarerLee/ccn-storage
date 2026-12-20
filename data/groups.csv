@@ -1,0 +1,69 @@
+﻿group,name_en,name_ko
+1,"Acids, Strong Non-oxidizing",강산(비산화성)
+2,"Acids, Strong Oxidizing",강산(산화성)
+3,"Acids, Carboxylic",카복실산
+4,Alcohols and Polyols,알코올과 폴리올
+5,Aldehydes,알데하이드
+6,Amides and Imides,아마이드와 이미드
+7,"Amines, Phosphines, and Pyridines","아민, 포스핀, 피리딘"
+8,"Azo, Diazo, Azido, Hydrazine, and Azide Compounds","아조, 다이아조, 아지도, 하이드라진, 아자이드 화합물"
+9,Carbamates,카바메이트
+10,"Bases, Strong",강염기
+11,"Cyanides, Inorganic",무기 시안화물
+12,Thiocarbamate Esters and Salts/Dithiocarbamate Esters and Salts,싸이오카바메이트류
+13,"Esters, Sulfate Esters, Phosphate Esters, Thiophosphate Esters, and Borate Esters",에스터류
+14,Ethers,에테르
+16,"Hydrocarbons, Aromatic",방향족 탄화수소
+17,Halogenated Organic Compounds,유기 할로젠 화합물
+18,Isocyanates and Isothiocyanates,아이소사이아네이트류
+19,Ketones,케톤
+20,"Sulfides, Organic",유기 황화물
+21,"Metals, Alkali, Very Active",알칼리 금속(매우 활성)
+22,"Metals, Elemental and Powder, Active",활성 금속
+23,"Metals, Less Reactive",반응성이 낮은 금속
+25,Diazonium Salts,다이아조늄염
+26,Nitriles,나이트릴
+27,"Nitro, Nitroso, Nitrate, and Nitrite Compounds, Organic","유기 나이트로, 나이트로소, 질산, 아질산 화합물"
+28,"Hydrocarbons, Aliphatic Unsaturated",지방족 불포화 탄화수소
+29,"Hydrocarbons, Aliphatic Saturated",지방족 포화 탄화수소
+30,"Peroxides, Organic",유기 과산화물
+31,Phenols and Cresols,페놀과 크레졸
+32,"Sulfonates, Phosphonates, and Thiophosphonates, Organic","유기 설폰산염, 포스폰산염, 싸이오포스폰산염"
+33,"Sulfides, Inorganic",무기 황화물
+34,Epoxides,에폭사이드
+35,"Metal Hydrides, Metal Alkyls, Metal Aryls, and Silanes","금속 수소화물, 금속 알킬, 금속 아릴, 실레인"
+37,Anhydrides,무수물
+38,"Salts, Acidic",산성 염
+39,"Salts, Basic",염기성 염
+40,"Acyl Halides, Sulfonyl Halides, and Chloroformates",아실 할라이드류
+42,Organometallics,유기금속
+44,"Oxidizing Agents, Strong",강산화제
+45,"Reducing Agents, Strong",강환원제
+46,Non-Redox-Active Inorganic Compounds,비산화환원성 무기물
+47,Fluorinated Organic Compounds,유기 플루오린 화합물
+48,"Fluoride Salts, Soluble",수용성 플루오린화 염
+49,"Oxidizing Agents, Weak",약산화제
+50,"Reducing Agents, Weak",약환원제
+51,"Nitrides, Phosphides, Carbides, and Silicides","질화물, 인화물, 탄화물, 규화물"
+55,Chlorosilanes,클로로실레인
+58,Siloxanes,실록세인
+59,Halogenating Agents,할로젠화제
+60,"Acids, Weak",약산
+61,"Bases, Weak",약염기
+62,Carbonate Salts,탄산염
+63,"Alkynes, with Acetylenic Hydrogen",아세틸렌성 수소가 있는 알카인
+64,"Alkynes, with No Acetylenic Hydrogen",아세틸렌성 수소가 없는 알카인
+65,Conjugated Dienes,공액 다이엔
+66,Aryl Halides,아릴 할라이드
+68,"Amines, Aromatic",방향족 아민
+69,"Nitrate and Nitrite Compounds, Inorganic",무기 질산염과 아질산염
+70,"Acetals, Ketals, Hemiacetals, and Hemiketals",아세탈과 케탈류
+71,Acrylates and Acrylic Acids,아크릴레이트와 아크릴산
+72,Phenolic Salts,페놀염
+73,Quaternary Ammonium and Phosphonium Salts,4차 암모늄염과 포스포늄염
+74,Sulfite and Thiosulfate Salts,아황산염과 싸이오황산염
+75,Oximes,옥심
+76,Polymerizable Compounds,중합성 화합물
+98,Not Chemically Reactive,반응성이 없는 물질
+99,Insufficient Information for Classification,분류할 정보가 부족한 물질
+100,Water and Aqueous Solutions,물과 수용액
