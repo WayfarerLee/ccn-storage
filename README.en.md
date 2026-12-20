@@ -20,7 +20,7 @@ python -m unittest              # tests
 
 `check` must end with 7,514 equal cells and 0 different cells. Another 381 cells hold text that cannot be computed. Of the equal cells, 4,874 list substances and their groups, so those confirm the data rather than a computation. Exit code 0 means that everything agreed.
 
-Open `docs/index.html` for the web app. It works offline: look up a pair, rescore the 49 allocations in the browser, or paste your own allocation.
+Web app: https://wayfarerlee.github.io/ccn-storage/ (or open `docs/index.html`, which works offline): look up a pair, rescore the 49 allocations in the browser, or paste your own allocation.
 
 ## What is proved
 
