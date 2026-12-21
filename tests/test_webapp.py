@@ -27,7 +27,7 @@ class Webapp(unittest.TestCase):
     def test_loads_nothing_from_outside(self):
         html = PAGE.read_text(encoding="utf-8")
         # Only these two explicit navigation links may leave the self-contained page.
-        for suffix in ("", "/blob/main/REVIEW.md"):
+        for suffix in ("", "/blob/main/REVIEW.md", "/blob/main/CLAIMS.csv", "/blob/main/EDITION5.md"):
             anchor = '<a href="https://github.com/WayfarerLee/ccn-storage' + suffix + '" target="_blank" rel="noopener noreferrer">'
             self.assertEqual(html.count(anchor), 1)
             html = html.replace(anchor, "<a>")

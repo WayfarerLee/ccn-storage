@@ -21,7 +21,7 @@ python -m unittest -v
 
 Read `results/review.json` first. Only use this run's listed outputs when status is `pass`. The report covers file integrity, 171 clique and coloring certificates, seven warning counts in two 32-group assignments and the 48-compartment constraint at 22–26 initial groups. The test suite needs Node.js and a C++17 compiler for all tests to run. Check the skipped count.
 
-- `results/tables.csv` gives per-table totals. Of 7,514 matched cells and text values, 4,874 are list entries from two appendix tables. The 381 excluded cells include numerical claims. Filter `results/cells.csv` by `not_checked`. For Table 4.8, only the total of 1,300 is recomputed. Its three categories rely on other evidence.
+- `results/tables.csv` gives per-table totals. Of 7,546 matched cells and text values, 4,874 are list entries from two appendix tables. The 428 excluded cells include numerical claims. Filter `results/cells.csv` by `not_checked`. Table 4.8 is reconstructed event by event. Edition five lists 446 unavoidable decreases, 836 avoidable decreases and 18 unresolved observations. Subsequent witnesses resolve 14 of those 18 as avoidable, leaving four open. See [the claim index](CLAIMS.csv), [proof guide](EDITION5.md) and `results/rg48.csv`. Run `python -m ccn.edition5 --workers 8` to re-prove all 98 bounds and the pair restrictions used in the 446 cases. Add `--all` with Node.js and requirements-retrain.txt installed to run tests, strict search replay and all three retraining seeds.
 - `python -m ccn check` runs the 49 tables and 36 text values alone. Unknown table identifiers fail. The public snapshot is not an exhaustive audit of a dissertation.
 - `python -m ccn prove` requests 98 lower bounds across two graphs. A C++17 compiler is required for completion. Automatic fallback without a compiler exits 2 after the partial run. Explicit `python -m ccn prove --python` checks 82 cases (1 and 10–49 groups in each graph), omitting 16 cases. Inspect `results/bounds.csv`.
 - `python -m ccn search --strict` requires all 1,200 fixed-budget runs to match their stored assignments. Runs limited to 30 ms are rescored only.
@@ -52,7 +52,7 @@ For initial groups 22–26, completing separation within 48 compartments while p
 ## Not covered
 
 - Whether the chemical judgments are right. The accuracy of 208 records whose groups were assigned from definitions was not measured.
-- A past laboratory inventory of 158 items (Tables 4.35 and 4.36), which cannot be published.
+- Private data and the associated results in Tables 4.35–4.37 and Figure 4.15.
 - Claims marked level 4 in the dissertation that are listed in [README.md](README.md).
 
 AI tools were used to write and check the programs. This is not independent verification by human experts, which is why the repository exists.

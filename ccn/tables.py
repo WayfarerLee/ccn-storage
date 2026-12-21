@@ -342,15 +342,11 @@ def percent(a, b):
 
 @reproduces("4.8")
 def decreases():
-    """군을 하나 줄였는데 쌍이 준 그룹 조합의 횟수. 세 가지 구분은 연구 과정의 증명에 의존하므로 다시 계산하지 않는다."""
-    i, j = np.nonzero(np.triu(graph()))
-    combos = defaultdict(list)
-    for n, (a, b) in enumerate(zip(i, j)):
-        for c in {(min(x, y), max(x, y)) for x in GROUPS[a] for y in GROUPS[b] if PAIR_LEVEL[x, y] == 2}:
-            combos[c].append(n)
-    together = np.array([minimum(k)[i] == minimum(k)[j] for k in range(1, 50)])
-    count = np.array([together[:, v].sum(1) for v in combos.values()])
-    return [[None, None, None]] * 3 + [[None, whole((count[:, :-1] < count[:, 1:]).sum()), None]]
+    """사건별 증인과 경계를 대조한다. M/A 전제의 재증명은 ccn.edition5에서 실행한다."""
+    from .rg48 import audit
+    events = audit()
+    counts = Counter(r["v5"] for r in events)
+    return [[None, whole(n), None] for n in [counts["F"], counts["W"], counts["U"], len(events)]]
 
 
 @reproduces("4.9")
@@ -607,8 +603,21 @@ def price_lines(graph_name, names):
 
 @reproduces("가.1")
 def appendix_bounds():
-    body = [[None, None, *v, None] for v in price_lines("reduced", ("27-31", "23-26", "22", "21", "19-20", "18", "17"))]
-    return [[None] * 5] * 2 + body + [[None] * 5] * 4
+    """제5판 가.1의 가격 부등식 계수를 증명서에서 읽어 인쇄 정밀도에 맞춘다."""
+    prices = {x["name"]: x for x in read_json(CERTIFICATES / "bounds.json") if x["graph"] == "reduced"}
+    body = []
+    for name in ("27-31", "23-26", "22", "21", "19-20", "18", *map(str, range(17, 4, -1))):
+        c = prices[name]
+        total = Fraction(sum(c["prices"].values()), c["scale"])
+        limit = Fraction(c["limit"], c["scale"])
+        fines = Fraction(sum(t[0] for t in c["triples"]), c["scale"])
+        def display(v):
+            if v.denominator > 100:
+                return f"{float(v):,.3f}"
+            return f"{float(v):,.3f}".rstrip("0").rstrip(".")
+        body.append([None, None, display(total), display(limit),
+                     display(fines) if fines else None, None])
+    return [[None] * 6] * 2 + body + [[None] * 6] * 3
 
 
 @reproduces("가.2")

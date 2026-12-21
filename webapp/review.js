@@ -1,5 +1,81 @@
 // Embedded by build.py. No network request is needed to compute this report.
 const CLIQUE=__CLIQUE__, SOURCE_HASHES=__SOURCE_HASHES__;
+const RG_EVENTS=__RG_EVENTS__;
+const RG_LABEL={F:'필수 감소',W:'회피 가능',U:'미확정'};
+const RG_METHOD={pair:'쌍 경계',projection:'사영 경계',dual:'정수 부등식'};
+
+function rgFilter(query='',k='',type=''){
+  const q=query.trim().toUpperCase().replace(/\s+/g,'');
+  const pair=q.match(/^(?:RG)?(\d+)[~:×,/-](?:RG)?(\d+)$/);
+  const code=q.match(/^(?:RG)?(\d+)$/);
+  return RG_EVENTS.filter(r=>{
+    if(k&&r.k!==Number(k))return false;
+    if(type==='new'&&!(r.old==='U'&&r.v5==='W'))return false;
+    if(type==='extra'&&!(r.v5==='U'&&r.followup==='W'))return false;
+    if(type==='open'&&r.followup!=='U')return false;
+    if(RG_LABEL[type]&&r.v5!==type)return false;
+    if(!q)return true;
+    if(pair)return r.a===Math.min(+pair[1],+pair[2])&&r.b===Math.max(+pair[1],+pair[2]);
+    if(code)return r.a===+code[1]||r.b===+code[1];
+    if(/^K\d+$/.test(q))return r.k===Number(q.slice(1));
+    if(/^K\d+-\d+-\d+$/.test(q))return r.event_id===q;
+    return [r.event_id,r.before_id,r.after_id,KO[r.a],KO[r.b],EN[r.a],EN[r.b]]
+      .some(s=>s.toUpperCase().replace(/\s+/g,'').includes(q));
+  });
+}
+
+function rgRow(r){
+  const badge=key=>'<strong class="rg-'+key+'">'+RG_LABEL[key]+'</strong>';
+  const more=s=>'<small>'+esc(s)+'</small>';
+  const cell=(name,content)=>'<td data-title="'+name+'">'+content+'</td>';
+  let proof='근거 부족';
+  if(r.method==='witness'){
+    proof=num(r.before)+' → '+num(r.after)+'쌍'+more(r.before_id+' → '+r.after_id);
+  }else if(RG_METHOD[r.method]){
+    proof='전 하한 '+num(r.lower)+' &gt; 후 상한 '+num(r.upper)+more(RG_METHOD[r.method]);
+  }
+  const changed=r.v5!==r.followup;
+  return '<tr'+(changed?' class="changed"':'')+'>'+
+    cell('사건 번호','<code>'+esc(r.event_id)+'</code>'+more(r.k+' → '+(r.k-1)+'군'))+
+    cell('기본 잔류 쌍',num(r.base_before)+' → '+num(r.base_after)+'쌍'+
+      '<small title="'+esc(KO[r.a]+' × '+KO[r.b])+'">RG '+r.a+' × '+r.b+'</small>')+
+    cell('제5판',badge(r.v5)+(r.old!==r.v5?more('제4판 미확정'):''))+
+    cell('후속 판정',changed?badge(r.followup)+more('후속 확인'):'<span class="mute">유지</span>')+
+    cell('근거',proof)+'</tr>';
+}
+
+function initEvents($){
+  const query=$('rg-query'),k=$('rg-k'),type=$('rg-type'),prev=$('rg-prev'),next=$('rg-next');
+  const pageSize=20;
+  let matches=[],start=0;
+  const count=t=>rgFilter('','',t).length;
+  $('rg-overview').innerHTML='<span>제5판 <b>'+num(RG_EVENTS.length)+'</b>건</span>'+
+    ['F','W','U'].map(t=>'<span>'+RG_LABEL[t]+' <b class="rg-'+t+'">'+num(count(t))+'</b>건</span>').join('');
+  $('rg-followup').textContent='제5판의 회피 가능 사건에는 제4판에서 미확정이었던 '+count('new')+'건이 포함됩니다. 제5판 미확정 '+count('U')+
+    '건 중 후속 검산으로 '+count('extra')+'건의 회피를 더 확인했습니다. 후속 검산까지 포함하면 회피 가능 '+num(count('W')+count('extra'))+'건, 미확정 '+count('open')+'건입니다.';
+  k.innerHTML='<option value="">전체</option>'+[...new Set(RG_EVENTS.map(r=>r.k))].sort((a,b)=>b-a)
+    .map(n=>'<option value="'+n+'">'+n+' → '+(n-1)+'군</option>').join('');
+  function render(){
+    const end=Math.min(start+pageSize,matches.length);
+    $('rg-count').textContent=end?num(matches.length)+'건 중 '+num(start+1)+'~'+num(end)+'건':'검색 조건에 맞는 사건이 없습니다.';
+    $('rg-rows').innerHTML=matches.slice(start,end).map(rgRow).join('');
+    $('rg-grid').hidden=!end;
+    prev.disabled=start===0;
+    next.disabled=end===matches.length;
+  }
+  function apply(){
+    matches=rgFilter(query.value,k.value,type.value);
+    start=0;
+    render();
+  }
+  query.oninput=apply;
+  k.onchange=type.onchange=apply;
+  prev.onclick=()=>{if(!prev.disabled){start-=pageSize;render()}};
+  next.onclick=()=>{if(!next.disabled){start+=pageSize;render()}};
+  $('rg-reset').onclick=()=>{query.value=k.value=type.value='';apply();query.focus()};
+  apply();
+}
+
 function reviewSnapshot(clique=CLIQUE){
   const L=levels(),counts=[0,0,0],tests=[];
   function test(name,got,want){
@@ -42,6 +118,7 @@ async function fileDigest(file){
   return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
 }
 function initReview($){
+  initEvents($);
   const run=$('review-run'),save=$('review-save'),out=$('review-result'),input=$('review-files');
   let report=null,sequence=0,verified={};
   $('clique-list').textContent=CLIQUE.join(' · ');

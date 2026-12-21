@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from ccn.data import ALTERNATIVE, DATA, GROUPS, MATERIALS, OFFICIAL, PAIR_HAZARDS, PAIR_LEVEL, ROOT, minimum, read_json, table  # noqa: E402
+from ccn.rg48 import audit  # noqa: E402
 
 ORDER = ["R1", "G", "R3", "F", "T", "E", "C", "R4", "R2", "UR"]
 
@@ -33,9 +34,13 @@ def build():
                     for path in sources}
     html = (HERE / "template.html").read_text(encoding="utf-8")
     html = html.replace("__REVIEW_CODE__", (HERE / "review.js").read_text(encoding="utf-8"))
+    # Include only the public per-event results. Proofs run in Python, not in the browser.
+    fields = ("event_id", "k", "a", "b", "base_before", "base_after", "old", "v5", "followup",
+              "method", "lower", "upper", "before_id", "after_id", "before", "after")
+    events = [{key: row[key] for key in fields} for row in audit()]
     parts = dict(__REC__=rows, __REL__=rules, __KO__={r["group"]: r["name_ko"] for r in groups}, __EN__={r["group"]: r["name_en"] for r in groups},
                  __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values,
-                 __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints)
+                 __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints, __RG_EVENTS__=events)
     for key, value in parts.items():
         if html.count(key) != 1:
             raise ValueError(key)

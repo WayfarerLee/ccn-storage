@@ -1,0 +1,164 @@
+﻿한국어 제목,제5판 ID,계산판 표 ID,데이터소스,코드 함수,검증서/증거,명령어,검증범위,유형,상태
+연구 질문,Table 1.1,—,—,—,—,—,연구 설계 항목으로 계산 대조 제외,표,미검증
+계획과 수행 범위,Table 1.2,—,—,—,—,—,계획서와의 대조 항목으로 계산 대조 제외,표,미검증
+공간 계산 선행연구,Table 1.3,—,—,—,—,—,문헌 비교 항목으로 계산 대조 제외,표,미검증
+선행연구의 단계별 지수와 재집계 결과,Table 1.4,1.4,data/reference_schemes.csv,ccn.tables.earlier_study,expected/tables.json,python -m ccn check 1.4,공개 군별 집계로 지수와 쌍 수를 재집계. 원자료의 군 소속은 제외,표,계산판 대응
+연구 질문별 차별점,Table 1.5,—,—,—,—,—,문헌 해석 항목으로 계산 대조 제외,표,미검증
+분리 판정 자료,Table 2.1,—,—,—,—,—,문헌 비교 항목으로 계산 대조 제외,표,미검증
+여섯 물질을 두 군으로 분류한 예시,Table 2.2,2.2,ccn/tables.py,ccn.tables.six_materials,expected/tables.json,python -m ccn check 2.2,여섯 정점 예시에서 두 군으로 나누는 31가지 비교,표,계산판 대응
+그래프 개념,Table 2.3,—,—,—,—,—,용어 해설 항목으로 계산 대조 제외,표,미검증
+담금질 인자,Table 2.4,—,—,—,—,—,인자 정의 항목으로 계산 대조 제외,표,미검증
+탐색별 악화 이동 처리,Table 2.5,—,—,—,—,—,기법 설명 항목으로 계산 대조 제외,표,미검증
+비적합 관계의 형태에 따른 최소 추가 칸의 수,Table 2.6,2.5,ccn/tables.py,ccn.tables.shapes,expected/tables.json,python -m ccn check 2.5,다섯 예시의 간선 수와 단독·묶음 추가 칸 산정,표,계산판 대응
+방법별 사용 위치,Table 2.7,—,—,—,—,—,문서 구성 항목으로 계산 대조 제외,표,미검증
+실험 설계와 측정량,Table 3.1,—,—,—,—,—,설계 개요 항목으로 계산 대조 제외,표,미검증
+자료 구성과 용도,Table 3.2,—,—,—,—,—,자료 계보 항목으로 계산 대조 제외,표,미검증
+"후보 1,010건의 확인 결과 (건)",Table 3.3,3.3,data/candidates.csv,ccn.tables.candidates,expected/tables.json,python -m ccn check 3.3,근거 구분별 포함·제외 집계. 선정의 타당성은 제외,표,계산판 대응
+분석에서 제외된 243건의 이유,Table 3.4,3.4,data/candidates.csv,ccn.tables.exclusions,expected/tables.json,python -m ccn check 3.4,제외 범주와 사업장 수 합계. 사유 서술은 제외,표,계산판 대응
+반응성 그룹의 근거에 따른 기록의 구분,Table 3.5,3.5,data/materials.csv | data/same_cas_cards.csv,ccn.tables.evidence,expected/tables.json,python -m ccn check 3.5,연결된 카드의 그룹 집합과 자료 내 분류 집계. 동일성 재판정은 제외,표,계산판 대응
+쌍 등급의 판정 예시,Table 3.6,3.6,data/materials.csv | data/group_pairs.csv | data/groups.csv,ccn.tables.pair_examples,expected/tables.json,python -m ccn check 3.6,예시의 조합별 등급과 대표 등급 대조,표,계산판 대응
+최소 군 수의 비교에 사용한 판정 조건,Table 3.7,3.7,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.conditions,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn check 3.7,각 판정 조건의 대상 수와 조합 수,표,계산판 대응
+연구 용어,Table 3.8,—,—,—,—,—,정의 항목으로 계산 대조 제외,표,미검증
+경고의 분류와 경고가 부여된 그룹 쌍의 수,Table 3.9,3.9,data/group_pairs.csv,ccn.tables.hazard_counts,expected/tables.json,python -m ccn check 3.9,비적합 그룹 쌍의 코드별 횟수. 한 쌍에 여러 코드 허용,표,계산판 대응
+단계별 초기화와 반복,Table 3.10,—,data/search_audit.csv,ccn.edition5_search._annealing,tests/test_edition5_search.py,python -m unittest tests.test_edition5_search,초기 배치 구성 과정 제외. 원표 전체 대조 제외,표,관련 계산
+담금질 설정,Table 3.11,—,data/search_audit.csv,ccn.edition5_search._annealing,tests/test_edition5_search.py,python -m unittest tests.test_edition5_search,선정 사유와 내부 이동 경로 제외. 원표 전체 대조 제외,표,관련 계산
+온도와 수용 확률,Table 3.12,—,data/search_audit.csv | data/materials.csv | data/group_pairs.csv,ccn.edition5_search._annealing,tests/test_edition5_search.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_search,이론적 확률과 관측 수용률 구분. 원표 전체 대조 제외,표,관련 계산
+예비 실험,Table 3.13,—,—,—,—,—,예비 실행 자료 미포함 항목으로 계산 대조 제외,표,미검증
+추가 탐색 설정,Table 3.14,—,data/search_trials.csv | data/materials.csv | data/group_pairs.csv,ccn.edition5_search._independent,tests/test_edition5_search.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_search,독립 시작의 저장 결과만 검토. 원표 전체 대조 제외,표,관련 계산
+두 가지 하한과 실제 배치의 비교 (쌍),Table 3.15,3.11,data/materials.csv | data/group_pairs.csv,ccn.tables.two_bounds,certificates/allocations/minimum.csv | certificates/bounds.json,python -m ccn check 3.11,30~34군의 두 하한 식과 기본 배치 잔류량,표,계산판 대응
+탐색 비교 조건,Table 3.16,—,data/search_trials.csv | data/search_runs.csv | data/search_classes.csv | data/materials.csv | data/group_pairs.csv,ccn.edition5_search._comparison,tests/test_edition5_search.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_search,고정 시도와 제한시간 조건 구별. 원표 전체 대조 제외,표,관련 계산
+평균 지수 탐색 설정,Table 3.17,—,—,—,—,—,이전 실행 경로 미포함 항목으로 계산 대조 제외,표,미검증
+그룹 예측 설정,Table 3.18,—,data/prediction/cards.csv | data/group_pairs.csv | data/prediction/features.npz,ccn.retrain.main,ccn/retrain.py,python -m ccn retrain,원구조에서 특징 생성하는 단계 제외. 원표 전체 대조 제외,표,관련 계산
+확인 순서 실험 조건,Table 3.19,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.edition5_analysis._information,tests/test_edition5_analysis.py,python -m unittest tests.test_edition5_analysis,모의 실험의 개수와 분할 수. 원표 전체 대조 제외,표,관련 계산
+확인 전략,Table 3.20,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.inventory.one,expected/tables.json,python -m ccn check 4.26 라.3,계산 구현과 설계 서술 구분. 원표 전체 대조 제외,표,관련 계산
+검증 단계 구분,Table 3.21,—,—,—,—,—,증거 평가 기준 항목으로 계산 대조 제외,표,미검증
+그룹 구성이 동일하면서 비적합으로 판정되는 35쌍,Table 4.1,4.1,data/materials.csv | data/group_pairs.csv | data/groups.csv,ccn.tables.identical,expected/tables.json,python -m ccn check 4.1,같은 그룹 구성 안의 비적합 쌍 집계,표,계산판 대응
+다른 판정이 가능한 13개 기록과 개별 변경 시의 영향,Table 4.2,4.2,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.alternatives,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn check 4.2,개별 변경의 증감과 색수. 전체 조합에서 48·49군 구분 조건도 검사,표,계산판 대응
+일부 기록의 판정에 따른 최소 군 수의 변화,Table 4.3,4.3,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.other_judgments,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn check 4.3,명시된 카드·그룹 변경 시나리오의 색수,표,계산판 대응
+참조 자료 구성,Table 4.4,—,—,—,—,—,구성 설명 항목으로 계산 대조 제외,표,미검증
+군 수에 따른 비적합 쌍의 최솟값,Table 4.5,4.5,data/materials.csv | data/group_pairs.csv,ccn.tables.minima | ccn.bounds.lower_bounds,certificates/allocations/minimum.csv | certificates/allocations/minimum_without35.csv | certificates/bounds.json,python -m ccn check 4.5 && python -m ccn prove,두 판정의 달성값과 증감. 하한은 별도 prove 명령,표,계산판 대응
+탐색 방법별 최솟값에 도달한 실행의 수와 초과한 비적합 쌍,Table 4.6,4.6,data/search_trials.csv | data/search_runs.csv | data/search_classes.csv | data/materials.csv | data/group_pairs.csv,ccn.tables.search_methods,certificates/allocations/minimum.csv,python -m ccn check 4.6,공개 최종 배치의 도달 수와 초과량 중앙값. 탐색 경로·실측 시간 제외,표,계산판 대응
+기본 배치에 잔류하는 비적합 관계의 형태,Table 4.7,4.7,data/materials.csv | data/group_pairs.csv,ccn.tables.shapes_left,certificates/allocations/minimum.csv,python -m ccn check 4.7,저장된 기본 배치의 군별 잔류와 관련 기록 수,표,계산판 대응
+군의 축소 시 쌍이 감소한 그룹 조합의 구분,Table 4.8,4.8,data/materials.csv | data/group_pairs.csv,ccn.tables.decreases | ccn.rg48.audit | ccn.rg48_bounds.check | ccn.rg48_witnesses.check | ccn.rg48_covers.verify_prices,certificates/allocations/minimum.csv | certificates/rg48_events.csv | certificates/rg48_bounds.json | certificates/rg48_witnesses.csv | certificates/bounds.json,python -m ccn.edition5 --workers 8,기본 검사도 감소 총수와 세 분류를 모두 검산. M/A 전제와 I* 하한 재증명은 전체 명령에서 수행,표,계산판 대응
+32군의 비적합 최소 배치에서 경고가 부여된 쌍의 수,Table 4.9,4.9,data/materials.csv | data/group_pairs.csv,ccn.tables.warnings,certificates/allocations/minimum.csv | certificates/cliques48.json | certificates/allocations/warnings_K32.csv,python -m ccn check 4.9,32군의 코드별 최솟값·최댓값과 경고 회피. 각 극값의 동시 달성은 별도,표,계산판 대응
+비적합 쌍의 수가 동일한 두 배치의 격리에 필요한 추가 칸,Table 4.10,4.10,data/materials.csv | data/group_pairs.csv,ccn.tables.same_minimum,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.10,고정한 두 배치에서 단독·묶음 격리 칸 수,표,계산판 대응
+격리 목표에 따른 최소 구획 수,Table 4.11,4.11,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.goals,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn check 4.11,분리 조건별 클리크와 채색. 단독 분리 수 포함,표,계산판 대응
+기본 배치의 완전 격리에 필요한 추가 칸과 구획,Table 4.12,4.12,data/materials.csv | data/group_pairs.csv,ccn.tables.isolation,certificates/allocations/minimum.csv,python -m ccn check 4.12,기본 배치의 완전 격리에 드는 칸 수,표,계산판 대응
+초기의 비적합 쌍과 완전 격리에 필요한 구획의 비교,Table 4.13,4.13,data/materials.csv | data/group_pairs.csv,ccn.tables.two_goals,certificates/allocations/minimum.csv | certificates/allocations/other.csv | certificates/conflict.json,python -m ccn check 4.13,22~26군에서 48구획 조건 하한과 저장 배치의 일치,표,계산판 대응
+군 수에 따른 두 목표의 동시 달성 여부,Table 4.14,4.14,data/materials.csv | data/group_pairs.csv,ccn.tables.both_goals,certificates/allocations/minimum.csv | certificates/allocations/other.csv | certificates/conflict.json,python -m ccn check 4.14,22~26군 충돌과 21군 하한 등 일부. 16~20군 충돌 증명과 21군 정확값은 제외,표,계산판 대응
+23군의 두 배치에서 추가 칸의 수에 따른 잔류 비적합 쌍,Table 4.15,4.15,data/materials.csv | data/group_pairs.csv,ccn.tables.extra_cells,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.15,23군 두 배치의 추가 칸 예산별 잔류. 정수계획 결과,표,계산판 대응
+두 배치의 우선순위가 변경되는 추가 칸의 수,Table 4.16,4.16,data/materials.csv | data/group_pairs.csv,ccn.tables.turning_points,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.16,22~26군 고정 두 배치의 우선순위 전환점,표,계산판 대응
+23군에서 추가 공간의 활용 방법별 비교,Table 4.17,4.17,data/materials.csv | data/group_pairs.csv,ccn.tables.one_cell_or_group,certificates/allocations/minimum.csv,python -m ccn check 4.17,한 칸·한 군 추가 시 선택과 배치 변화 비교,표,계산판 대응
+판정의 변화에 대응하기 위해 필요한 구획의 수,Table 4.18,4.18,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.under_any_judgment,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.18,기본·48구획안의 기준 및 합집합 그래프별 구획 수,표,계산판 대응
+세 군으로 분류한 두 배치의 구성,Table 4.19,4.19,data/materials.csv | data/group_pairs.csv,ccn.tables.two_allocations,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.19,두 3군 배치의 구성·등급·군별 지수,표,계산판 대응
+비적합 최소 배치와 평균 최소화안의 비교,Table 4.20,4.20,data/materials.csv | data/group_pairs.csv,ccn.tables.mean_or_pairs,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.20,3~8군의 두 배치 지수와 잔류. 평균 지수의 전역 최소성은 제외,표,계산판 대응
+선행연구의 일곱 가지 분류 기법에 대한 재집계 결과,Table 4.21,4.21,data/reference_schemes.csv,ccn.tables.seven_schemes,expected/tables.json,python -m ccn check 4.21,공개된 일곱 방식의 군별 집계값으로 지수와 순위 대조,표,계산판 대응
+추가 칸 설치 전·후의 비적합 쌍 수와 지수 비교,Table 4.22,4.22,data/materials.csv | data/group_pairs.csv,ccn.tables.index_after_cell,certificates/allocations/minimum.csv | certificates/allocations/one_cell.csv,python -m ccn check 4.22,추가 칸으로 이동한 뒤의 등급과 지수,표,계산판 대응
+평가 지표별 한계,Table 4.23,—,—,—,—,—,해석 항목으로 계산 대조 제외,표,미검증
+예측 모형별 반응성 그룹과 쌍 등급의 예측 결과,Table 4.24,4.24,data/prediction/cards.csv | data/group_pairs.csv,ccn.tables.models,expected/tables.json,python -m ccn check 4.24,저장 예측의 물질·쌍 분류. 외부 평가와 재학습 제외,표,계산판 대응
+예측 오류의 종류별 정정에 따른 잔류 비적합 쌍,Table 4.25,4.25,data/prediction/cards.csv | data/group_pairs.csv,ccn.tables.corrections,expected/tables.json,python -m ccn check 4.25,오류 유형별 가상 정정 후 모의 재고 잔류,표,계산판 대응
+확인 순서에 따른 잔류 비적합 쌍,Table 4.26,4.26,data/prediction/cards.csv | data/group_pairs.csv,ccn.tables.checking_order,expected/tables.json,python -m ccn check 4.26,확인 전략별 모의 재고 잔류. 사후 최선은 비교 기준,표,계산판 대응
+판정의 변화에 따른 기본 배치의 잔류 비적합 쌍,Table 4.27,4.27,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.worst_judgment,certificates/allocations/minimum.csv,python -m ccn check 4.27,기본 배치의 조합별 최악 잔류와 변화량,표,계산판 대응
+"8,192가지 판정 조합에서의 40군 배치 비교",Table 4.28,4.28,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.forty,certificates/allocations/minimum.csv | certificates/allocations/other.csv | certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn check 4.28,40군 배치의 조합별 잔류와 최선값 초과,표,계산판 대응
+유기주석의 판정에 따른 여덟 물질의 잔류 비적합 쌍,Table 4.29,4.29,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.eight_under_judgment,certificates/allocations/minimum.csv,python -m ccn check 4.29,여덟 기록의 변경 수·이동안별 모군 내부 잔류,표,계산판 대응
+조회 범위,Table 4.30,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,webapp.build.build,tests/test_web_warnings.py | tests/test_webapp.py,python -m unittest tests.test_webapp tests.test_web_warnings,기능 시험과 화면 설명 구분. 원표 전체 대조 제외,표,관련 계산
+단계별 기록 항목,Table 4.31,—,—,—,—,—,절차 제안 항목으로 계산 대조 제외,표,미검증
+공간 조건별 대응,Table 4.32,—,—,—,—,—,절차 제안 항목으로 계산 대조 제외,표,미검증
+대안 비교표의 작성 예시(4.5.5항의 여덟 물질),Table 4.33,4.33,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.comparison,certificates/allocations/minimum.csv,python -m ccn check 4.33,같은 모군의 세 대안별 기준·최악 관계,표,계산판 대응
+잔류 재발 원인,Table 4.34,—,—,—,—,—,사례별 재발 근거 미포함 항목으로 계산 대조 제외,표,미검증
+비공개 검증 제외,Table 4.35,—,—,—,—,—,비공개 검증 제외,표,비공개 검증 제외
+비공개 검증 제외,Table 4.36,—,—,—,—,—,비공개 검증 제외,표,비공개 검증 제외
+비공개 검증 제외,Table 4.37,—,—,—,—,—,비공개 검증 제외,표,비공개 검증 제외
+앞 단계의 최적 선택과 다음 단계의 결과 비교,Table 4.38,4.38,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv | data/prediction/cards.csv,ccn.tables.chain,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.38,고정 사례의 단계별 비교. 해석·일반화 제외,표,계산판 대응
+단계별 측정 범위,Table 4.39,—,—,—,—,—,연구 해석 항목으로 계산 대조 제외,표,미검증
+제한점과 과제,Table 5.1,—,—,—,—,—,연구자 판단 항목으로 계산 대조 제외,표,미검증
+군 수에 따른 비적합 쌍 최솟값의 하한,Table 가.1,가.1,data/materials.csv | data/group_pairs.csv,ccn.tables.appendix_bounds | ccn.bounds.lower_bounds,certificates/bounds.json,python -m ccn check 가.1 && python -m ccn prove,제5판 24행·6열 중 가격합·한도·벌점의 수치 43칸. 하한은 별도 증명,표,계산판 대응
+35쌍을 제외한 판정에서 비적합 쌍 최솟값의 하한,Table 가.2,가.2,data/materials.csv | data/group_pairs.csv,ccn.tables.appendix_bounds35 | ccn.bounds.lower_bounds,certificates/bounds.json,python -m ccn check 가.2 && python -m ccn prove,35쌍 제외 판정의 가격합·한도 네 행. 하한은 별도 증명,표,계산판 대응
+본문의 다른 결과와 근거,Table 가.3,가.3,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.appendix_claims,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv | certificates/conflict.json,python -m ccn check 가.3,일부 결과와 격리 하한 계수. 증명 수준·다른 카드의 전 범위 보장은 제외,표,계산판 대응
+군 수에 따른 비적합 쌍과 남는 관계,Table 나.1,나.1,data/materials.csv | data/group_pairs.csv,ccn.tables.appendix_minima | ccn.bounds.lower_bounds,certificates/allocations/minimum.csv | certificates/allocations/minimum_without35.csv | certificates/bounds.json,python -m ccn check 나.1 && python -m ccn prove,1~49군 두 판정의 달성값과 기본 잔류. 하한은 별도 증명,표,계산판 대응
+군 수에 따른 격리의 부담과 지수,Table 나.2,나.2,data/materials.csv | data/group_pairs.csv,ccn.tables.appendix_isolation,certificates/allocations/minimum.csv,python -m ccn check 나.2,1~49군의 기본 배치에서 격리 칸과 지수,표,계산판 대응
+일반 반응성 그룹 68종,Table 다.1,다.1,data/groups.csv | data/materials.csv,ccn.tables.appendix_groups,expected/tables.json,python -m ccn check 다.1,목록과 그룹별 빈도의 일치. 명칭의 화학적 적절성은 제외,표,계산판 대응
+분석 자료 767건의 그룹과 근거,Table 다.2,다.2,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.appendix_materials,certificates/cliques48.json | certificates/allocations/warnings_K32.csv,python -m ccn check 다.2,식별정보 열을 제외한 6열의 목록·차수·표시 대조. 물질 동일성 검증은 제외,표,계산판 대응
+다른 카드의 판정을 하나씩 적용한 결과,Table 다.3,다.3,data/materials.csv | data/group_pairs.csv | data/same_cas_cards.csv,ccn.tables.appendix_cards,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn check 다.3,다른 카드를 한 건씩 적용한 쌍 수 변화와 색수,표,계산판 대응
+예측 모형의 조건,Table 라.1,—,data/prediction/cards.csv | data/group_pairs.csv | data/prediction/features.npz,ccn.retrain.main,ccn/retrain.py,python -m ccn retrain,재학습은 저장 특징에서 시작. 원표 전체 대조 제외,표,관련 계산
+예측 모형의 오류와 그룹이 모두 일치한 물질,Table 라.2,라.2,data/prediction/cards.csv | data/group_pairs.csv,ccn.tables.appendix_errors,expected/tables.json,python -m ccn check 라.2,양방향 한쪽 예측과 하향 유형·단일 및 복수 그룹별 일치,표,계산판 대응
+예측한 물질과 확인한 물질의 수에 따른 잔류 비적합 쌍,Table 라.3,라.3,data/prediction/cards.csv | data/group_pairs.csv,ccn.tables.appendix_orders,expected/tables.json,python -m ccn check 라.3,가림·예산별 모의 재고 집계. 독립 현장 자료 검증 제외,표,계산판 대응
+연구 도구 사용,Table 마.1,—,—,—,—,—,사용 이력 항목으로 계산 대조 제외,표,미검증
+연구 경과,Table 마.2,—,—,—,—,—,연혁 항목으로 계산 대조 제외,표,미검증
+연구 정정 기록,Table 마.3,—,—,—,—,—,변경 이력 항목으로 계산 대조 제외,표,미검증
+연구 질문의 위치,Fig. 1.1,—,—,—,—,—,개념도,그림,미검증
+연구 수행 순서,Fig. 1.2,—,—,—,—,—,절차도,그림,미검증
+공간 조건별 비교,Fig. 1.3,—,—,—,—,—,가상 예시의 도해,그림,미검증
+다섯 물질의 군 분할 예,Fig. 2.1,—,—,—,—,—,설명용 그래프,그림,미검증
+후보에서 분석 자료까지,Fig. 3.1,—,data/candidates.csv,ccn.tables.candidates,expected/tables.json,python -m ccn check 3.3,표 3.3 관련 수치만 연결. 선정 집계 일부. 그림 자체 미검증,그림,관련 계산
+단독 격리와 묶음 격리,Fig. 3.2,—,—,—,—,—,설명용 도해,그림,미검증
+근거별 쌍 등급 분포,Fig. 4.1,—,—,—,—,—,전체 건수에 대한 본문 검사로 근거별 층화는 확인되지 않음,그림,미검증
+판정과 최소 군 수,Fig. 4.2,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.goals,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn check 4.11,표 4.11 관련 수치만 연결. 표에 대응하는 조건의 색수. 그림 자체 미검증,그림,관련 계산
+군 수와 잔류 쌍,Fig. 4.3,—,data/materials.csv | data/group_pairs.csv,ccn.tables.appendix_minima | ccn.bounds.lower_bounds,certificates/allocations/minimum.csv | certificates/allocations/minimum_without35.csv | certificates/bounds.json,python -m ccn check 나.1 && python -m ccn prove,표 나.1 관련 수치만 연결. 군 수별 기본값. 그림 자체 미검증,그림,관련 계산
+두 그룹의 배치 변화,Fig. 4.4,—,—,—,—,—,개별 위치·도해 대조 미포함,그림,미검증
+묶음 격리 구획 수,Fig. 4.5,—,data/materials.csv | data/group_pairs.csv,ccn.tables.appendix_isolation,certificates/allocations/minimum.csv,python -m ccn check 나.2,표 나.2 관련 수치만 연결. 군 수별 구획 수. 그림 자체 미검증,그림,관련 계산
+초기 선택과 최종 구획의 충돌,Fig. 4.6,—,data/materials.csv | data/group_pairs.csv,ccn.tables.two_goals,certificates/allocations/minimum.csv | certificates/allocations/other.csv | certificates/conflict.json,python -m ccn check 4.13,표 4.13 관련 수치만 연결. 저장한 두 배치 사이의 차이. 그림 자체 미검증,그림,관련 계산
+3군 배치의 구성과 지수,Fig. 4.7,—,data/materials.csv | data/group_pairs.csv,ccn.tables.two_allocations,certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn check 4.19,표 4.19 관련 수치만 연결. 배치별 집계. 그림 자체 미검증,그림,관련 계산
+잔류 비적합과 평균 지수,Fig. 4.8,—,data/materials.csv | data/group_pairs.csv,ccn.tables.appendix_isolation,certificates/allocations/minimum.csv,python -m ccn check 나.2,표 나.2 관련 수치만 연결. 기본 배치 지수. 그림 자체 미검증,그림,관련 계산
+32군 두 배치의 경고 비교,Fig. 4.9,—,data/materials.csv | data/group_pairs.csv,ccn.review_evidence._warnings,certificates/allocations/minimum.csv | certificates/allocations/other.csv | certificates/cliques48.json | certificates/allocations/warnings_K32.csv,python -m ccn.review,일곱 경고의 합과 개별 횟수. 그림 자체 미검증,그림,관련 계산
+모의 재고의 탐지와 잔류,Fig. 4.10,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.tables.corrections,expected/tables.json,python -m ccn check 4.25,표 4.25 관련 수치만 연결. 모형별 누락·잔류 수. 그림 자체 미검증,그림,관련 계산
+정보 확인량과 잔류,Fig. 4.11,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.tables.appendix_orders,expected/tables.json,python -m ccn check 라.3,표 라.3 관련 수치만 연결. 가림·확인 예산별 값. 그림 자체 미검증,그림,관련 계산
+여덟 기록의 두 격리안,Fig. 4.12,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.tables.eight_under_judgment,certificates/allocations/minimum.csv,python -m ccn check 4.29,표 4.29 관련 수치만 연결. 모군 내부 잔류. 그림 자체 미검증,그림,관련 계산
+조회 화면 예시,Fig. 4.13,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,webapp.build.build,tests/test_web_warnings.py | tests/test_webapp.py,python -m unittest tests.test_webapp tests.test_web_warnings,화면 자체는 미대조. 공개판 기능만 시험. 그림 자체 미검증,그림,관련 계산
+단계별 보류 조건,Fig. 4.14,—,—,—,—,—,절차도,그림,미검증
+비공개 검증 제외,Fig. 4.15,—,—,—,—,—,비공개 검증 제외,그림,비공개 검증 제외
+목록의 행,본문 3.2 / B01,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+95%를 처음 넘는 순위,본문 3.2 / B02,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+그때의 누적 합,본문 3.2 / B03,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+그 물질의 사업장 수,본문 3.2 / B04,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+후보의 수,본문 3.2 / B05,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+후보의 사업장 수 합,본문 3.2 / B06,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+후보의 비율,본문 3.2 / B07,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+1~100위에서 포함된 비율,본문 3.2 / B08,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+101~300위에서 포함된 비율,본문 3.2 / B09,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+301~600위에서 포함된 비율,본문 3.2 / B10,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+601~1010위에서 포함된 비율,본문 3.2 / B11,—,data/survey_counts.csv | data/survey_counts_small.csv | data/candidates.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개 순위와 집계로 선정 계산. 원조사 재수집 제외. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+기록,본문 4.1 / B12,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+쌍,본문 4.1 / B13,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+적합 쌍,본문 4.1 / B14,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+적합 쌍의 비율,본문 4.1 / B15,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+주의 쌍,본문 4.1 / B16,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+주의 쌍의 비율,본문 4.1 / B17,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+비적합 쌍,본문 4.1 / B18,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+비적합 쌍의 비율,본문 4.1 / B19,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,고정한 기록의 모든 서로 다른 두 기록 조합. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+그룹,본문 2.3 / B20,—,data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,자기 조합을 포함하는 그룹 쌍. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+그룹 쌍,본문 2.3 / B21,—,data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,자기 조합을 포함하는 그룹 쌍. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+적합한 그룹 쌍,본문 2.3 / B22,—,data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,자기 조합을 포함하는 그룹 쌍. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+주의가 필요한 그룹 쌍,본문 2.3 / B23,—,data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,자기 조합을 포함하는 그룹 쌍. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+비적합한 그룹 쌍,본문 2.3 / B24,—,data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,자기 조합을 포함하는 그룹 쌍. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+공식 근거,본문 3.3 / B25,—,data/materials.csv,ccn.facts.facts,expected/text.json,python -m ccn check,공개된 근거 분류의 개수. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+비적합 상대가 같은 부류,본문 3.6 / B26,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,비적합 이웃이 동일한 기록 분류. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+공식 근거의 기록만 쓴 최소 군 수,본문 4.1 / B27,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv | expected/text.json,python -m ccn check,근거별 부분집합의 클리크와 채색. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+정의 근거의 기록만 쓴 최소 군 수,본문 4.1 / B28,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv | expected/text.json,python -m ccn check,근거별 부분집합의 클리크와 채색. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+공식 근거의 기록만 쓴 비적합 쌍,본문 4.1 / B29,—,data/materials.csv | data/group_pairs.csv,ccn.facts.facts,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv | expected/text.json,python -m ccn check,근거별 부분집합의 클리크와 채색. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+정의 근거 13건의 카드를 바꿀 때의 최소 군 수,본문 4.1 / B30,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.facts.facts,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv | expected/text.json,python -m ccn check,저장된 양 끝 조합만 확인. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+판정 조합,본문 4.5 / B31,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.facts.facts,expected/text.json,python -m ccn check,두 선택이 독립적으로 가능한 조합 수. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+48군 배치의 최대 조합,본문 4.5 / B32,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.facts.facts,certificates/allocations/minimum.csv | expected/text.json,python -m ccn check,48군 기본 배치에서 조합별 최대 잔류. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+모의 재고의 비적합 쌍,본문 4.5 / B33,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,모의 재고에 한정한 저장 예측의 평가. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+모의 재고에서 모두 알 때 남는 쌍,본문 4.5 / B34,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,모의 재고에 한정한 저장 예측의 평가. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+모의 재고에서 문턱 조정 모형이 탐지한 쌍,본문 4.5 / B35,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,모의 재고에 한정한 저장 예측의 평가. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+모의 재고에서 결합 모형(확장)이 탐지한 쌍,본문 4.5 / B36,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.facts.facts,expected/text.json,python -m ccn check,모의 재고에 한정한 저장 예측의 평가. 한국어 제목은 계산판 본문 키,본문,계산판 대응
+최소 군 수 증명서 전수,추가 4.1 / A01,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.minimum.minimum_groups,certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv,python -m ccn.review,171개 명시 조건에서 클리크와 분리 배치의 크기 비교,추가,별도 검산
+두 판정의 최솟값 검산,추가 4.2 / A02,—,data/materials.csv | data/group_pairs.csv,ccn.bounds.lower_bounds,certificates/allocations/minimum.csv | certificates/allocations/minimum_without35.csv | certificates/bounds.json,python -m ccn prove,기준과 35쌍 제외의 1~49군 하한과 배치값. 전체 검사는 컴파일러 필요,추가,별도 검산
+감소 사건의 판본별 분류,추가 4.2 / A03,—,data/materials.csv | data/group_pairs.csv,ccn.rg48.audit | ccn.rg48_bounds.check | ccn.rg48_witnesses.check | ccn.rg48_covers.verify_prices,certificates/allocations/minimum.csv | certificates/rg48_events.csv | certificates/rg48_bounds.json | certificates/rg48_witnesses.csv | certificates/bounds.json,python -m ccn.edition5 --workers 8,"1,300건의 하한·회피 증거. 제5판 446·836·18과 후속 446·850·4는 별도 집계",추가,별도 검산
+32군 일곱 경고의 공동 하한,추가 4.2 / A04,—,data/materials.csv | data/group_pairs.csv,ccn.review_evidence._warnings,certificates/cliques48.json | certificates/allocations/warnings_K32.csv | certificates/allocations/minimum.csv | certificates/allocations/other.csv,python -m ccn.review,경고별 합계와 공동 최소 달성 배치를 구별,추가,별도 검산
+22~26군의 격리 목표 충돌,추가 4.3 / A05,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.review_evidence._isolation,certificates/allocations/minimum.csv | certificates/allocations/other.csv | certificates/conflict.json | certificates/bounds.json,python -m ccn.review,48구획 제약에서 초기 최소 초과량과 두 고정 배치 비교,추가,별도 검산
+모의담금질 단계와 온도,추가 3.6 / A06,—,data/search_audit.csv | data/materials.csv | data/group_pairs.csv,ccn.edition5_search._annealing,tests/test_edition5_search.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_search,"1,175회 시드·시작 및 종료 온도·시도 수. 저장 카운터 검산",추가,별도 검산
+교란 이동 횟수,추가 3.6 / A07,—,data/search_audit.csv,ccn.edition5_search._annealing,tests/test_edition5_search.py,python -m unittest tests.test_edition5_search,"4회 이동 1,133건, 미달 42건 중 0회 23건. 경로 재실행 제외",추가,별도 검산
+이론 확률과 관측 수용률,추가 3.6 / A08,—,data/search_audit.csv | data/materials.csv | data/group_pairs.csv,ccn.edition5_search._annealing,tests/test_edition5_search.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_search,시작 시점의 가정별 확률과 실행 전체의 악화 수용률을 분리,추가,별도 검산
+독립 시작에서 기준값 도달,추가 4.2 / A09,—,data/search_trials.csv | data/materials.csv | data/group_pairs.csv,ccn.edition5_search._independent,tests/test_edition5_search.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_search,43개 군 수 중 담금질 20개와 두 방법의 합집합 22개. 기록한 점수 대조,추가,별도 검산
+다섯 탐색 방법의 예산별 비교,추가 4.2 / A10,—,data/search_trials.csv | data/search_runs.csv | data/search_classes.csv | data/materials.csv | data/group_pairs.csv,ccn.edition5_search._comparison,tests/test_edition5_search.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_search,"2,400회 시작 점수와 공개 최종 배치를 채점. 실제 시간과 탐색 경로 제외",추가,별도 검산
+예측 정밀도와 한쪽 예측,추가 4.5 / A11,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.edition5_analysis._prediction,tests/test_edition5_analysis.py,python -m unittest tests.test_edition5_analysis,같은 평가 묶음 안에서 양쪽과 한쪽 예측의 분모를 구별,추가,별도 검산
+확장 결합과 기본 결합의 차이,추가 4.5 / A12,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.edition5_analysis._prediction,tests/test_edition5_analysis.py,python -m unittest tests.test_edition5_analysis,세 시드별 완전 일치와 탐지 차이. 공통 판정과 한 모형만 판정한 쌍을 구분,추가,별도 검산
+구조 묶음 재표집,추가 4.5 / A13,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.edition5_analysis._bootstrap,tests/test_edition5_analysis.py,python -m unittest tests.test_edition5_analysis,"1,000회 분위 구간과 같은 묶음 내부 쌍의 가중 방식별 민감도",추가,별도 검산
+등급 변동 순서와 무작위 확인,추가 4.5 / A14,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.edition5_analysis._information,tests/test_edition5_analysis.py,python -m unittest tests.test_edition5_analysis,25개 모의 재고에서 우위·동률·열위 20·4·1과 참조 최솟값 대비 초과량 감소 95.50%,추가,별도 검산
+가림 조건별 개선과 악화,추가 4.5 / A15,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.edition5_analysis._information,tests/test_edition5_analysis.py,python -m unittest tests.test_edition5_analysis,"12,375개 가림에서 확인 1~3건을 각각 확인 전과 비교. 독립 표본으로 세지 않음",추가,별도 검산
+동률 배치 선택의 민감도,추가 4.5 / A16,—,data/prediction/cards.csv | data/group_pairs.csv,ccn.edition5_analysis._information,tests/test_edition5_analysis.py,python -m unittest tests.test_edition5_analysis,모두 가린 경우 두 전략의 첫 해와 동률 평균 비교,추가,별도 검산
+모든 기본 배치의 대안 위험 관계,추가 4.5 / A17,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.edition5_analysis._alternatives,tests/test_edition5_analysis.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_analysis,"49개 배치와 8,192개 가정. 직접 경고와 전체 경고를 구별",추가,별도 검산
+여덟 기록의 방향 있는 분할,추가 4.5 / A18,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,ccn.edition5_analysis._isolation23,tests/test_edition5_analysis.py | certificates/allocations/minimum.csv,python -m unittest tests.test_edition5_analysis,254방향을 열거해 잔류·최악 직접 경고와 모군 및 전체에서의 무충돌 가정 수 대조,추가,별도 검산
+조회 도구의 대안 판정 보류,추가 4.6 / A19,—,data/materials.csv | data/group_pairs.csv | data/alternative_groups.csv,webapp.build.build,tests/test_web_warnings.py,python -m unittest tests.test_webapp tests.test_web_warnings,기준 및 대안 조합의 등급·직접 경고·부가 경고와 일부 표시 사례. Node.js 필요,추가,별도 검산

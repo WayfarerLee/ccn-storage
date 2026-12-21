@@ -43,7 +43,7 @@ class PublicReview(unittest.TestCase):
         self.evidence.assert_not_called()
         return result
 
-    def test_48_breakdown_is_unchecked_and_total_is_recomputed(self):
+    def test_48_breakdown_and_total_are_recomputed(self):
         # 4.8만 계산한 실행은 합계가 맞더라도 공개판 전체 검산을 통과할 수 없다.
         compare = check.compare
         with patch.object(check, "compare", side_effect=lambda **kw: compare(only={"4.8"}, **kw)):
@@ -51,7 +51,7 @@ class PublicReview(unittest.TestCase):
         coverage = result["coverage"]
         self.assertEqual((coverage["tables"], coverage["text"]), (1, 0))
         self.assertEqual((coverage["matched"], coverage["differences_or_errors"], coverage["not_checked"]),
-                         (1, 0, 11))
+                         (4, 0, 8))
         with (self.results / "cells.csv").open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 12)
@@ -59,9 +59,9 @@ class PublicReview(unittest.TestCase):
         counts = [(r["row_or_key"], r["status"], r["expected"], r["recomputed"])
                   for r in rows if r["column"] == "2"]
         self.assertEqual(counts, [
-            ("1", "not_checked", "446", ""),
-            ("2", "not_checked", "776", ""),
-            ("3", "not_checked", "78", ""),
+            ("1", "match", "446", "446"),
+            ("2", "match", "836", "836"),
+            ("3", "match", "18", "18"),
             ("4", "match", "1,300", "1,300"),
         ])
 
@@ -84,7 +84,7 @@ class PublicReview(unittest.TestCase):
         self.assertNotIn("coverage", result)
 
     def test_totals_without_cell_records_do_not_pass(self):
-        with patch.object(check, "compare", return_value=(7514, 0, 381)):
+        with patch.object(check, "compare", return_value=(7546, 0, 428)):
             result = self.failed_report()
         self.assertEqual(result["coverage"]["tables"], 0)
 

@@ -50,6 +50,32 @@ a{color:var(--accent);text-underline-offset:3px}
 #p4 p{max-width:78ch}
 #p4 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:14px;border-radius:6px}
 #review-result td:last-child{white-space:nowrap}
+.rg-explorer{border-top:1px solid var(--line);margin-top:22px;padding-bottom:12px}
+.rg-explorer h2{margin:22px 0 8px}
+.rg-overview{display:flex;flex-wrap:wrap;gap:6px 24px;margin:16px 0 8px}
+.rg-overview b{font-size:21px;font-variant-numeric:tabular-nums}
+.rg-F{color:var(--accent)}.rg-U{color:var(--warn)}.rg-W{color:var(--good)}
+.rg-filters{display:grid;grid-template-columns:minmax(200px,1fr) auto auto auto;align-items:end;gap:10px;background:var(--soft);border-radius:8px;padding:14px;margin:16px 0 12px}
+.rg-filters label{font-size:14px}.rg-filters select{width:100%}
+.rg-page{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.rg-page .act{font-size:14px;padding:5px 13px}
+#rg-grid{font-variant-numeric:tabular-nums}
+#rg-grid th,#rg-grid td{padding:10px 6px}
+#rg-grid small{display:block;color:var(--mute);font-size:13px}
+#rg-grid tr.changed{background:var(--soft)}
+#rg-grid code{white-space:nowrap}
+@media(max-width:770px){
+  .rg-filters{grid-template-columns:1fr 1fr}.rg-filters>div:first-child{grid-column:1/-1}
+  .rg-filters select,.rg-filters input,.rg-filters .act{font-size:14px;padding:8px 6px}
+  .rg-filters .act{grid-column:1/-1}
+  #rg-grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #rg-grid,#rg-grid tbody{display:block}
+  #rg-grid tbody tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:6px 3px}
+  #rg-grid tbody td{display:block;border:0;padding:4px 6px}
+  #rg-grid tbody td:last-child{grid-column:1/-1}
+  #rg-grid td:before{display:block;content:attr(data-title);font-size:12px;color:var(--mute)}
+  #rg-grid small{display:inline;margin-left:6px}
+}
 @media(max-width:560px){main{padding-top:16px}h1{font-size:20px}[role=tablist]{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;margin-top:14px}[role=tab]{font-size:14px;padding:9px 3px}.review-banner{gap:5px;font-size:13px;margin-bottom:15px}.review-banner a{margin:0 10px 0 0}.review-panel{padding:15px}.review-panel .act{font-size:14px;flex:1 1 auto;padding:10px 6px}.review-panel .bar{gap:8px}#p4 td{font-size:14px}}
 </style>
 </head>
@@ -102,13 +128,41 @@ a{color:var(--accent);text-underline-offset:3px}
 <p>저장소에서 내려받은 아래 파일을 선택하세요. 파일은 기기 안에서만 읽으며 줄바꿈을 LF로 맞춘 뒤 SHA256을 비교합니다. 같은 이름의 다른 파일과 구분하세요. 이 비교는 자료의 화학적 타당성이나 배포자의 신원을 인증하지 않습니다.</p>
 <label for="review-files">대조할 파일 선택</label><input type="file" id="review-files" multiple accept=".csv,.json">
 <div id="source-result" aria-live="polite"></div></details>
-<h2>전체 공개판을 검산하려면</h2>
+<section class="rg-explorer" aria-labelledby="rg-title">
+<h2 id="rg-title">Table 4.8 · 감소 사건 1,300건</h2>
+<p>군을 하나 줄였을 때 기본 배치에서 특정 반응성 그룹(RG) 조합의 잔류 쌍 수가 줄어든 경우를 한 사건으로 셌습니다. 전체 비적합 쌍 수가 최소인 다른 배치를 고르면 이 감소를 피할 수 있는지 살펴봅니다.</p>
+<div class="rg-overview" id="rg-overview" aria-label="제5판 판정별 사건 수"></div>
+<p id="rg-followup" class="mute"></p>
+<p class="mute">아래 표는 공개 프로그램이 계산한 결과입니다. 브라우저에서는 사건을 검색하고 비교할 수 있습니다. 위의 검산 버튼은 이 표의 증인과 하한을 다시 검사하지 않습니다.</p>
+<details><summary>판정과 근거를 읽는 법</summary>
+<p><b>필수 감소</b>는 군을 줄이기 전의 하한이 줄인 뒤의 상한보다 큰 경우입니다. 쌍 경계와 사영은 쌍별 필수·분리 조건을 전제로 하며, 이 전제의 증명 범위는 심사자 안내에서 확인할 수 있습니다.</p>
+<p><b>회피 가능</b>은 전후의 최소 배치에서 해당 조합의 잔류 쌍 수가 같거나 늘어난 사례가 있다는 뜻입니다. 근거 열에 전후 수치와 <code>rg48_witnesses.csv</code>의 배치 번호를 순서대로 표시합니다. W는 제5판, X는 후속 증인입니다.</p>
+<p><b>미확정</b>은 감소를 피하는 배치와 필수 감소를 보이는 경계 중 어느 쪽도 확인하지 못한 경우입니다. 한 쌍에 여러 RG 조합이 해당할 수 있습니다.</p>
+</details>
+<div class="rg-filters">
+<div><label for="rg-query">사건 번호 · RG 번호나 이름 · 증인 번호</label><input id="rg-query" type="search" placeholder="K46-1-69, 1~69, W0001" autocomplete="off"></div>
+<div><label for="rg-k">군 수 변화</label><select id="rg-k"><option value="">전체</option></select></div>
+<div><label for="rg-type">판정 유형</label><select id="rg-type">
+<option value="">전체</option><option value="F">제5판 필수 감소</option><option value="W">제5판 회피 가능</option><option value="U">제5판 미확정</option>
+<option value="new">제5판 추가 회피</option><option value="extra">후속 회피 확인</option><option value="open">후속 미확정</option>
+</select></div>
+<button type="button" class="act" id="rg-reset">초기화</button>
+</div>
+<div class="rg-page"><span id="rg-count" aria-live="polite" role="status"></span>
+<div><button type="button" class="act" id="rg-prev" aria-label="이전 사건 페이지">이전</button>
+<button type="button" class="act" id="rg-next" aria-label="다음 사건 페이지">다음</button></div></div>
+<table id="rg-grid" aria-labelledby="rg-title">
+<thead><tr><th scope="col">사건 번호</th><th scope="col">기본 잔류 쌍</th><th scope="col">제5판</th><th scope="col">후속 판정</th><th scope="col">근거</th></tr></thead>
+<tbody id="rg-rows"></tbody></table>
+</section>
+<h2>제5판 공개 결과를 검산하려면</h2>
+<p><a href="https://github.com/WayfarerLee/ccn-storage/blob/main/CLAIMS.csv" target="_blank" rel="noopener noreferrer">주장별 데이터와 코드 ↗</a> &nbsp; <a href="https://github.com/WayfarerLee/ccn-storage/blob/main/EDITION5.md" target="_blank" rel="noopener noreferrer">제5판 검산 안내 ↗</a></p>
 <p>코드와 데이터를 함께 내려받고 저장소 폴더에서 Python 3.13으로 실행하세요. 첫 명령은 패키지 설치를 위해 인터넷을 사용합니다.</p>
 <pre>python -m pip install -r requirements.txt
 python -m ccn.review
-python -m ccn prove</pre>
-<p>두 번째 명령은 공개 표와 본문 수치, 최소 군 수 증명서 171건, 32군의 경고 및 22~26군의 격리 결과를 검사합니다. 마지막 명령은 두 판정에서 1~49군 하한 98건을 확인하며 C++17 컴파일러가 필요합니다.</p>
-<p class="mute">공개판의 대조 기준은 expected/입니다. Table 4.8에서는 감소 합계만 재계산합니다. 세부 분류와 비공개 실험실 재고, 실제 제품의 적합 여부는 이 화면에서 검증할 수 없습니다.</p>
+python -m ccn.edition5 --workers 8</pre>
+<p>두 번째 명령은 공개 표와 본문 수치, 최소 군 수 증명서 171건, 32군의 경고 및 22~26군의 격리 결과를 검사합니다. 마지막 명령은 기본 검사에 더해 두 판정에서 1~49군 하한 98건과 표 4.8의 필수 감소 근거까지 확인하며 C++17 컴파일러가 필요합니다.</p>
+<p class="mute">제5판의 표와 본문 대조 기준은 <code>expected/</code>입니다. Python 검산에서 대조하는 7,546칸에는 목록 대조가 포함되며, 별도 검산 대상에서 제외한 428칸에는 설명과 일부 수치가 포함됩니다. 비공개 실험실 재고와 실제 제품의 적합 여부는 이 화면에서 검증할 수 없습니다.</p>
 </section>
 <footer class="mute">
 <p>등급은 CAMEO Chemicals 3.1.0의 반응성 그룹 규칙에 따릅니다. 양, 농도, 온도, 용기의 상태는 들어 있지 않습니다. 용액과 혼합물은 대표 형태와 다를 수 있습니다. 이 화면은 NOAA나 EPA가 만들거나 보증한 것이 아닙니다.</p>
