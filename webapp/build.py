@@ -3,6 +3,7 @@
     python webapp/build.py           다시 만든다
     python webapp/build.py --check   지금 있는 파일이 다시 만든 것과 같은지 확인한다
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,9 +24,18 @@ def build():
     rules = {f"{a}~{b}": [level, [h for h in ORDER if h in PAIR_HAZARDS[a, b]]] for (a, b), level in PAIR_LEVEL.items() if a <= b}
     paper = {t["table"]: t["rows"] for t in read_json(ROOT / "expected" / "tables.json")}
     values = {a[0]: [a[1], a[3], b[4], b[5]] for a, b in zip(paper["나.1"], paper["나.2"])}
+    clique = next(t["clique"] for t in read_json(ROOT / "certificates" / "minimum_groups.json")
+                  if t["name"] == "base")
+    sources = ["data/materials.csv", "data/group_pairs.csv", "data/alternative_groups.csv",
+               "certificates/minimum_groups.json", "certificates/allocations/minimum.csv",
+               "expected/tables.json"]
+    fingerprints = {path: hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+                    for path in sources}
     html = (HERE / "template.html").read_text(encoding="utf-8")
+    html = html.replace("__REVIEW_CODE__", (HERE / "review.js").read_text(encoding="utf-8"))
     parts = dict(__REC__=rows, __REL__=rules, __KO__={r["group"]: r["name_ko"] for r in groups}, __EN__={r["group"]: r["name_en"] for r in groups},
-                 __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values)
+                 __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values,
+                 __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints)
     for key, value in parts.items():
         if html.count(key) != 1:
             raise ValueError(key)

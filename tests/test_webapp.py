@@ -26,8 +26,31 @@ class Webapp(unittest.TestCase):
 
     def test_loads_nothing_from_outside(self):
         html = PAGE.read_text(encoding="utf-8")
+        # Only these two explicit navigation links may leave the self-contained page.
+        for suffix in ("", "/blob/main/REVIEW.md"):
+            anchor = '<a href="https://github.com/WayfarerLee/ccn-storage' + suffix + '" target="_blank" rel="noopener noreferrer">'
+            self.assertEqual(html.count(anchor), 1)
+            html = html.replace(anchor, "<a>")
         self.assertIsNone(re.search(r"https?://|<script[^>]+src|<link[^>]+stylesheet|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|document\.cookie", html))
         self.assertIn("default-src 'none'", html)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js 없음")
+    def test_browser_proof_rejects_invalid_clique_and_checks_source_hashes(self):
+        js = """
+        const script = require('fs').readFileSync(process.argv[1], 'utf8').split('<script>')[1].split('</script>')[0];
+        const result = require('vm').runInNewContext(script +
+          ';[reviewSnapshot(), reviewSnapshot(CLIQUE.map(()=>CLIQUE[0])).pass, reviewSnapshot(CLIQUE.slice(1)).pass]', {});
+        console.log(JSON.stringify(result));
+        """
+        r = subprocess.run(["node", "-e", js, str(PAGE)], capture_output=True, text=True,
+                           encoding="utf-8", check=True)
+        report, duplicate, short = json.loads(r.stdout)
+        self.assertTrue(report["pass"])
+        self.assertFalse(duplicate or short)
+        self.assertEqual(len(report["allocations"]), 49)
+        self.assertEqual(len(report["source_sha256_lf"]), 6)
+        for path, checksum in report["source_sha256_lf"].items():
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest(), checksum)
 
     @unittest.skipUnless(shutil.which("node"), "Node.js 없음")
     def test_same_answers(self):

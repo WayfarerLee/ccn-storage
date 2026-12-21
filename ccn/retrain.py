@@ -1,4 +1,4 @@
-"""예측 모형을 처음부터 다시 학습하여 저장된 예측과 견준다(scikit-learn 필요).
+"""저장된 특징과 규칙에서 모형을 다시 학습하여 저장된 예측과 견준다(scikit-learn 필요).
 
 1. 구조가 비슷한 물질(지문의 겹침 비율 0.70 이상)과 같은 물질을 한 덩어리로 묶고, 큰 덩어리부터 가장 작은 묶음에 넣어 다섯 묶음을 만든다.
 2. 묶음마다 나머지 네 묶음으로 랜덤 포리스트를 학습한다. 기본은 앞 2,208개, 확장은 2,614개 특징을 쓴다.
@@ -67,8 +67,11 @@ def found(predicted, truth, fold):
     return n
 
 
-def main(say, seed, workers):
+def main(say, seed, workers, strict=False):
     import sklearn
+    if strict and seed not in SEEDS:
+        say("이 난수에 대응하는 저장 예측이 없습니다.")
+        return 1
     start, x, rows = time.time(), features(), table(DATA / "prediction" / "cards.csv")
     y, fold, cluster, _ = cards()
     again = split(x, [r["identity_group"] for r in rows])
@@ -107,4 +110,9 @@ def main(say, seed, workers):
             f"탐지한 비적합 쌍 {found(a, y, fold):,} (저장 {found(b, y, fold):,})")
     if not compare:
         say(f"저장된 예측이 없는 난수입니다. 결합 모형: 그룹이 모두 일치 {[int(((result[n] >= .5) | rules == y).all(1).sum()) for n in result]}")
-    return 0
+    exact = bool(compare) and all(np.array_equal(new, _matrix(rows, column)) for _, new, column in compare)
+    if not exact:
+        say("저장된 예측과 완전히 일치하지 않거나 비교 대상이 없습니다.")
+    else:
+        say("이 난수에 대응하는 저장 예측과 모두 일치합니다.")
+    return 1 if strict and not exact else 0

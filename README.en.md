@@ -4,31 +4,37 @@ Data, programs, optimality proofs and web app for a doctoral dissertation on seg
 
 > Research use only. A "compatible" result is not permission to store two chemicals together.
 
-## Run
+## Review the public snapshot
 
-Python 3.12 or later (tested with 3.13 on Windows 11).
+[Open the browser verification tab](https://wayfarerlee.github.io/ccn-storage/#tab=4). The first button runs the checks locally. The second saves the results as JSON. The page checks 293,761 pair ratings, the 48-clique and a 48-group witness, then rescores all 49 stored assignments. The expandable file panel compares six optional local files with embedded SHA256 fingerprints after CRLF normalization. Selected files stay on the device. The report separates file comparisons from recomputation on embedded records.
 
-```
+Use Python 3.13 in a fresh environment. Record the reviewed Git commit and manuscript edition. The comparison target is the **public snapshot in `expected/`**, which can differ from a later manuscript.
+
+```sh
+git clone https://github.com/WayfarerLee/ccn-storage.git
+cd ccn-storage
+git rev-parse HEAD
 python -m pip install -r requirements.txt
-python -m ccn check             # recompute 49 tables and 36 numbers in the text, compare cell by cell (15 s)
-python -m ccn prove             # prove that no allocation has fewer incompatible pairs, 1 to 49 groups (C++17 compiler, 4.5 min on 14 cores)
-python -m ccn prove --python    # the same for 10 or more groups, no compiler needed (40 s)
-python -m ccn search            # rerun 1,200 deterministic search runs (C++17 compiler)
-python -m ccn retrain           # retrain the prediction models (scikit-learn, 3.5 min)
-python -m unittest              # tests
+python -m ccn.review
+python -m unittest -v
 ```
 
-`check` must end with 7,514 equal cells and 0 different cells. Another 381 cells hold text that cannot be computed. Of the equal cells, 4,874 list substances and their groups, so those confirm the data rather than a computation. Exit code 0 means that everything agreed.
+Read `results/review.json` first. Only use this run's listed outputs when status is `pass`. The report covers file integrity, 171 clique and coloring certificates, seven warning counts in two 32-group assignments and the 48-compartment constraint at 22–26 initial groups. The test suite needs Node.js and a C++17 compiler for all tests to run. Check the skipped count.
 
-Web app: https://wayfarerlee.github.io/ccn-storage/ (or open `docs/index.html`, which works offline): look up a pair, rescore the 49 allocations in the browser, or paste your own allocation.
+- `results/tables.csv` gives per-table totals. Of 7,514 matched cells and text values, 4,874 are list entries from two appendix tables. The 381 excluded cells include numerical claims. Filter `results/cells.csv` by `not_checked`. For Table 4.8, only the total of 1,300 is recomputed. Its three categories rely on other evidence.
+- `python -m ccn check` runs the 49 tables and 36 text values alone. Unknown table identifiers fail. The public snapshot is not an exhaustive audit of a dissertation.
+- `python -m ccn prove` requests 98 lower bounds across two graphs. A C++17 compiler is required for completion. Automatic fallback without a compiler exits 2 after the partial run. Explicit `python -m ccn prove --python` checks 82 cases (1 and 10–49 groups in each graph), omitting 16 cases. Inspect `results/bounds.csv`.
+- `python -m ccn search --strict` requires all 1,200 fixed-budget runs to match their stored assignments. Runs limited to 30 ms are rescored only.
+- Install `python -m pip install -r requirements-retrain.txt` before `python -m ccn retrain --strict`. This starts at stored features and rules and requires matching saved predictions for the requested seed. The default seed is 20261103. With scikit-learn 1.8.0 all 3,027 predictions matched for each of three models on Windows, Python 3.13.3. With 1.9.0 the corresponding counts were 2,820, 2,835 and 2,459. These are agreement counts, not measures of predictive accuracy.
+- Without `--strict`, search and retraining can report discrepancies and still exit successfully. Archive the console output with the commit, environment and results.
 
-## What is proved
+## Evidence and scope
 
 - 767 records form 293,761 pairs. A pair takes the strictest rating over all combinations of the two records' reactive groups (CAMEO Chemicals 3.1.0).
 - 48 groups are necessary and sufficient to separate every incompatible pair: 48 mutually incompatible records, and an allocation to 48 groups with no incompatible pair.
 - For every number of groups from 1 to 49, the stored allocation has the smallest possible number of incompatible pairs. Lower bounds come from mutually incompatible sets, from prices on records (a dual certificate, checked over all possible groups), and from exhaustive branching for 2, 3, 4 and the last three pairs of 15 groups.
 
-The search that found the allocations and certificates is not needed to check them.
+For initial groups 22–26, completing separation within 48 compartments while preserving parent groups costs 4, 4, 2, 2 and 2 additional initial incompatible pairs, respectively. In 32 groups with 16 incompatible pairs, seven warning codes have a joint minimum count of 54. The individual minima sum to 48 but cannot be attained simultaneously. These statements hold within the specified graph model.
 
 ## Modules
 

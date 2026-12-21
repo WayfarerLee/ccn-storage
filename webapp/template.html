@@ -35,14 +35,32 @@ th{font-weight:700;color:var(--mute);font-size:14px}td.n,th.n{white-space:nowrap
 .bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:12px}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:620px){.row{grid-template-columns:1fr}}
+a{color:var(--accent);text-underline-offset:3px}
+.review-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px;color:var(--mute);font-size:14px}
+.review-banner strong{color:var(--accent);letter-spacing:.06em}
+.review-banner a{margin-left:14px}
+.review-panel{padding:20px;border-radius:10px;background:var(--soft);margin-bottom:18px}
+.review-panel h2{margin-top:0}
+.review-panel .bar{margin-bottom:0}
+.primary{font-weight:700;background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.act:disabled{opacity:.55;cursor:default}
+#p4 code{font-size:.92em}
+#p4 summary{cursor:pointer;color:var(--accent);font-weight:600;padding:12px 0}
+#p4 td{min-width:65px}
+#p4 p{max-width:78ch}
+#p4 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:14px;border-radius:6px}
+#review-result td:last-child{white-space:nowrap}
+@media(max-width:560px){main{padding-top:16px}h1{font-size:20px}[role=tablist]{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;margin-top:14px}[role=tab]{font-size:14px;padding:9px 3px}.review-banner{gap:5px;font-size:13px;margin-bottom:15px}.review-banner a{margin:0 10px 0 0}.review-panel{padding:15px}.review-panel .act{font-size:14px;flex:1 1 auto;padding:10px 6px}.review-panel .bar{gap:8px}#p4 td{font-size:14px}}
 </style>
 </head>
 <body>
 <main>
+<div class="review-banner"><strong>CCN &nbsp; / &nbsp; 공개 연구자료</strong><div><a href="https://github.com/WayfarerLee/ccn-storage" target="_blank" rel="noopener noreferrer">코드와 데이터 ↗</a><a href="https://github.com/WayfarerLee/ccn-storage/blob/main/REVIEW.md" target="_blank" rel="noopener noreferrer">심사자 안내 ↗</a></div></div>
 <h1>분리보관 적합성 조회와 배치 검산</h1>
 <p class="mute">767개 기록의 쌍 등급을 찾고, 논문의 배치를 이 화면에서 다시 채점합니다. 입력한 내용은 밖으로 보내지 않습니다. 연구용 시제품이며 함께 보관해도 된다는 허가가 아닙니다.</p>
 <div role="tablist" aria-label="기능">
 <button role="tab" id="t1" aria-controls="p1">두 물질 조회</button><button role="tab" id="t2" aria-controls="p2">배치 검산</button><button role="tab" id="t3" aria-controls="p3">내 배치 채점</button>
+<button role="tab" id="t4" aria-controls="p4">공개자료 검증</button>
 </div>
 
 <section role="tabpanel" id="p1" aria-labelledby="t1">
@@ -52,7 +70,8 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line)}
 </div>
 <div id="grade" aria-live="polite"></div><div id="out"></div>
 <h2>첫째 물질의 상대</h2>
-<p><select id="f" aria-label="보여 줄 상대"><option value="2">비적합한 상대</option><option value="1">주의가 필요한 상대</option><option value="9">등급이 바뀔 수 있는 상대</option></select> <span id="n" class="mute"></span></p>
+<p><select id="f" aria-label="보여 줄 상대"><option value="2">기준 등급이 비적합인 상대</option><option value="1">기준 등급이 주의인 상대</option><option value="9">등급이 바뀔 수 있는 상대</option></select> <span id="n" class="mute"></span></p>
+<p class="mute">첫째 물질과 상대의 판정을 차례로 표시합니다. 등급이 달라지는 쌍은 판정을 보류합니다. 직접 경고는 최고 등급의 그룹 조합에서, 부가 경고는 그 밖의 조합에서만 나온 코드입니다. 대시는 해당 경고 코드가 없다는 뜻입니다.</p>
 <div id="list" class="sc"></div>
 </section>
 
@@ -70,6 +89,27 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line)}
 <div id="result" aria-live="polite"></div>
 </section>
 
+<section role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+<div class="review-panel">
+<h2>왜 기준 판정에서는 최소 48군일까요?</h2>
+<p>서로 모두 비적합한 48건에서 1,128쌍을 확인하면 최소 48군이 필요합니다. 이어서 전체 767건을 48군으로 나눈 배치에 비적합 쌍이 남지 않는지 확인합니다.</p>
+<p class="mute">내장된 그룹 규칙으로 모든 쌍과 49개 배치를 이 기기에서 계산합니다. 다른 군 수의 최적성은 별도의 하한 검산이 필요합니다.</p>
+<div class="bar"><button class="act primary" id="review-run">브라우저에서 검산 실행</button><button class="act" id="review-save" disabled>결과 저장 (JSON)</button></div>
+</div>
+<div id="review-result" aria-live="polite">아직 실행하지 않았습니다.</div>
+<details><summary>하한 증거에 사용한 48개 기록 번호</summary><p id="clique-list"></p></details>
+<details><summary>내려받은 공개 파일과 웹앱의 원본 대조</summary>
+<p>저장소에서 내려받은 아래 파일을 선택하세요. 파일은 기기 안에서만 읽으며 줄바꿈을 LF로 맞춘 뒤 SHA256을 비교합니다. 같은 이름의 다른 파일과 구분하세요. 이 비교는 자료의 화학적 타당성이나 배포자의 신원을 인증하지 않습니다.</p>
+<label for="review-files">대조할 파일 선택</label><input type="file" id="review-files" multiple accept=".csv,.json">
+<div id="source-result" aria-live="polite"></div></details>
+<h2>전체 공개판을 검산하려면</h2>
+<p>코드와 데이터를 함께 내려받고 저장소 폴더에서 Python 3.13으로 실행하세요. 첫 명령은 패키지 설치를 위해 인터넷을 사용합니다.</p>
+<pre>python -m pip install -r requirements.txt
+python -m ccn.review
+python -m ccn prove</pre>
+<p>두 번째 명령은 공개 표와 본문 수치, 최소 군 수 증명서 171건, 32군의 경고 및 22~26군의 격리 결과를 검사합니다. 마지막 명령은 두 판정에서 1~49군 하한 98건을 확인하며 C++17 컴파일러가 필요합니다.</p>
+<p class="mute">공개판의 대조 기준은 expected/입니다. Table 4.8에서는 감소 합계만 재계산합니다. 세부 분류와 비공개 실험실 재고, 실제 제품의 적합 여부는 이 화면에서 검증할 수 없습니다.</p>
+</section>
 <footer class="mute">
 <p>등급은 CAMEO Chemicals 3.1.0의 반응성 그룹 규칙에 따릅니다. 양, 농도, 온도, 용기의 상태는 들어 있지 않습니다. 용액과 혼합물은 대표 형태와 다를 수 있습니다. 이 화면은 NOAA나 EPA가 만들거나 보증한 것이 아닙니다.</p>
 <p>참조표에 없는 물질은 적합이 아니라 판정할 수 없음입니다. 실제 보관 전에 물질안전보건자료와 법령의 보관 기준을 확인하십시오. 한국어 그룹 이름은 이 연구에서 옮긴 것이며 괄호의 번호는 CAMEO의 그룹 번호입니다. 자료 확정일은 2026년 11월 16일입니다.</p>
@@ -94,18 +134,34 @@ function find(q){
 // 두 기록의 그룹을 모두 짝지어 가장 엄격한 등급과 그 이유를 찾는다.
 function cross(x,y){
   let top=0,why=[];
+  const all=new Set();
   for(const i of x)for(const j of y){
     const[g,h]=REL[Math.min(i,j)+'~'+Math.max(i,j)];
+    for(const code of h)all.add(code);
     if(g>top){top=g;why=[]}
     if(g===top&&g)why.push([i,j,h]);
   }
-  return{g:top,why};
+  const direct=[...new Set(why.flatMap(row=>row[2]))];
+  return{g:top,why,direct,extra:[...all].filter(code=>!direct.includes(code))};
+}
+// 두 기록의 대안은 서로 독립적으로 적용한다. 첫 행은 항상 기준 × 기준이다.
+function variants(a,b){
+  const rows=[];
+  for(const i of [2,3])if(a[i])for(const j of [2,3])if(b[j]){
+    const label=(i===2?'기준':'대안')+' × '+(j===2?'기준':'대안');
+    rows.push({label,...cross(a[i],b[j])});
+  }
+  return rows;
 }
 // 다른 판정까지 넣었을 때 나올 수 있는 등급
 function span(a,b){
-  const s=new Set();
-  for(const x of[a[2],a[3]])if(x)for(const y of[b[2],b[3]])if(y)s.add(cross(x,y).g);
-  return[...s].sort();
+  return [...new Set(variants(a,b).map(row=>row.g))].sort();
+}
+const deferred=rows=>rows.some(row=>row.g!==rows[0].g);
+const warnings=codes=>codes.map(c=>esc(c)+' '+esc(WN[c])).join(', ')||'—';
+const warningHead='<th>첫째 × 둘째</th><th>등급</th><th>직접 경고</th><th>부가 경고</th>';
+function warningRows(rows,record=''){
+  return rows.map((r,i)=>`<tr>${i===0?record:''}<td class="n">${r.label}</td><td class="n">${G[r.g]}</td><td>${warnings(r.direct)}</td><td>${warnings(r.extra)}</td></tr>`).join('');
 }
 let LEVEL=null;
 function levels(){                                        // 293,761쌍의 등급
@@ -128,6 +184,7 @@ function score(labels){
   return{blocks,groups:blocks.length,bad:sum(b=>b.bad),care:sum(b=>b.care),mean:use.length?sum(b=>b.index)/use.length:null,max:use.length?Math.max(...use.map(b=>b.index)):null};
 }
 const stored=k=>REC.map(r=>r[6][k-1]);
+__REVIEW_CODE__
 
 if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),gn=i=>`<span title="${esc(EN[i])}">${esc(KO[i])}&nbsp;(${i})</span>`,fix=x=>x===null?'':x.toFixed(2);
@@ -147,16 +204,28 @@ function show(){
   if(!a||!b||a===b){
     d.className='u';d.innerHTML='<b>판정할 수 없음</b>'+(a&&a===b?'같은 기록을 두 번 넣었습니다.':'서로 다른 두 기록이 정확히 정해져야 등급을 답합니다.');o.innerHTML='';
   }else{
-    const r=cross(a[2],b[2]),s=span(a,b);d.className=['g','c','x'][r.g];
-    d.innerHTML=`<b>${G[r.g]}</b>`+(s.length>1?`다른 판정이 맞으면 ${s.filter(x=>x!==r.g).map(x=>['적합으로','주의로','비적합으로'][x]).join(' 또는 ')} 바뀝니다. 그룹을 먼저 확인하십시오.`:r.g===2?'떼어 놓습니다.':r.g===1?'조건에 따라 위험할 수 있습니다. 함께 두려면 조건을 확인하십시오.':'규칙에서 알려진 위험한 반응이 없습니다. 양과 농도, 형태를 확인하십시오.');
-    o.innerHTML=(r.why.length?`<h2>등급을 정한 그룹의 조합</h2><div class="sc"><table><tr><th>첫째 물질의 그룹</th><th>둘째 물질의 그룹</th><th>경고</th></tr>${r.why.map(([i,j,h])=>`<tr><td>${gn(i)}</td><td>${gn(j)}</td><td>${h.map(x=>WN[x]).join(', ')||'없음'}</td></tr>`).join('')}</table></div>`:'')+
-      `<h2>두 기록의 근거</h2><div class="sc"><table><tr><th>물질</th><th class="n">기록 번호</th><th>그룹</th><th>근거</th><th>대표 형태</th></tr>${[a,b].map(x=>`<tr><td>${esc(head(x))}</td><td class="n">${x[0]}</td><td>${x[2].map(gn).join(', ')}${x[3]?`<br><span class="mute">다른 판정: ${x[3].map(gn).join(', ')}</span>`:''}</td><td class="n">${x[4]?'공식 근거':'정의 근거'}</td><td>${esc(x[5])}</td></tr>`).join('')}</table></div>`+
-      `<h2>767건의 기본 배치에서</h2><p><select id="m" aria-label="군 수">${Array.from({length:48},(_,i)=>`<option${48-i===memory?' selected':''}>${48-i}</option>`).join('')}</select> 개 군으로 나누면 두 기록은 <b>${a[6][memory-1]===b[6][memory-1]?'같은 군':'다른 군'}</b>에 있습니다. <span class="mute">사업장의 재고에서는 배치를 다시 구해야 합니다.</span></p>`;
+    const rows=variants(a,b),r=rows[0],hold=deferred(rows);
+    d.className=hold?'u':['g','c','x'][r.g];
+    d.innerHTML=hold?`<b>판정 보류</b>기준 등급은 ${G[r.g]}입니다. 대안에 따라 등급이 달라집니다.`:
+      `<b>${G[r.g]}</b>`+(rows.length>1?'검토한 판정 조합에서 등급이 같습니다.':'기준 판정으로 계산한 등급입니다.');
+    const why=rows.flatMap(row=>row.why.map(([i,j,h])=>`<tr><td class="n">${row.label}</td><td>${gn(i)}</td><td>${gn(j)}</td><td>${warnings(h)}</td></tr>`));
+    o.innerHTML=`<h2>판정별 등급과 경고</h2><p class="mute">직접 경고는 가장 높은 등급을 결정한 그룹 조합의 코드입니다. 그 밖의 조합에서만 나온 코드는 부가 경고로 표시합니다. 대시는 해당 경고 코드가 없다는 뜻입니다. 알려진 위험 반응이 없음을 뜻하는 NR은 경고에서 제외합니다.</p>`+
+      `<div class="sc"><table><tr>${warningHead}</tr>${warningRows(rows)}</table></div>`+
+      (why.length?`<h2>주의·비적합 등급을 정한 그룹 조합</h2><div class="sc"><table><tr><th>첫째 × 둘째</th><th>첫째 물질의 그룹</th><th>둘째 물질의 그룹</th><th>직접 경고</th></tr>${why.join('')}</table></div>`:'')+
+      `<h2>두 기록의 근거</h2><div class="sc"><table><tr><th>물질</th><th class="n">기록 번호</th><th>그룹</th><th>근거</th><th>대표 형태</th></tr>${[a,b].map(x=>`<tr><td>${esc(head(x))}</td><td class="n">${x[0]}</td><td>${x[2].map(gn).join(', ')}${x[3]?`<br><span class="mute">대안 ${x[3].map(gn).join(', ')}</span>`:''}</td><td class="n">${x[4]?'공식 근거':'정의 근거'}</td><td>${esc(x[5])}</td></tr>`).join('')}</table></div>`+
+      `<h2>767건의 기준 판정의 기본 배치에서</h2><p><select id="m" aria-label="군 수">${Array.from({length:49},(_,i)=>`<option${49-i===memory?' selected':''}>${49-i}</option>`).join('')}</select> 개 군으로 나누면 두 기록은 <b>${a[6][memory-1]===b[6][memory-1]?'같은 군':'다른 군'}</b>에 있습니다. <span class="mute">대안 판정의 배치는 반영하지 않습니다.</span></p>`;
     $('m').onchange=e=>{memory=+e.target.value;show()};
   }
-  const w=+$('f').value,l=a?REC.filter(x=>x!==a&&(w===9?span(a,x).length>1:cross(a[2],x[2]).g===w)):[];
-  $('n').textContent=a?`${head(a)}의 상대 766건 가운데 ${l.length}건`:'첫째 물질을 먼저 넣으십시오.';
-  $('list').innerHTML=l.length?`<table><tr><th>물질</th><th class="n">기록 번호</th><th>경고</th></tr>${l.map(x=>`<tr><td>${esc(head(x))}</td><td class="n">${x[0]}</td><td>${[...new Set(cross(a[2],x[2]).why.flatMap(y=>y[2]))].map(y=>WN[y]).join(', ')||'없음'}</td></tr>`).join('')}</table>`:'';
+  const w=+$('f').value,l=[];
+  if(a)for(const x of REC)if(x!==a){
+    const rows=variants(a,x),hold=deferred(rows);
+    if(w===9?hold:rows[0].g===w){
+      const record=`<td rowspan="${rows.length}">${esc(head(x))}<br>${x[0]}${hold?'<br><strong>판정 보류</strong>':''}</td>`;
+      l.push(warningRows(rows,record));
+    }
+  }
+  $('n').textContent=a?`${head(a)}의 상대 ${N-1}건 가운데 ${l.length}건`:'첫째 물질을 먼저 넣으십시오.';
+  $('list').innerHTML=l.length?`<table><tr><th>상대 물질</th>${warningHead}</tr>${l.join('')}</table>`:'';
 }
 const mark=ok=>ok?'<span class="ok">같음</span>':'<span class="no">다름</span>';
 function table(s){
@@ -187,8 +256,9 @@ function mine(){
   const k=id.size,p=PAPER[k],low=p&&+p[0].replace(/,/g,'');
   z.innerHTML=`<p>기록 ${num(labels.size)}건, 군 ${num(k)}개. 비적합 쌍 <b>${num(b)}</b>, 주의 쌍 <b>${num(c)}</b></p>`+(labels.size<N?`<p class="mute">767건 가운데 ${num(N-labels.size)}건이 빠져 있어 논문의 최솟값과 견주지 않습니다.</p>`:!p?`<p>군이 ${k>49?'49개보다 많아':'하나도 없어'} 견줄 값이 없습니다.</p>`:b<low?`<p class="no">논문의 최솟값 ${p[0]}쌍보다 적습니다. 배치를 저장소의 이슈로 알려 주십시오.</p>`:`<p>${k}군에서 논문의 최솟값은 ${p[0]}쌍입니다. ${b===low?'같은 값입니다.':`이 배치는 ${num(b-low)}쌍이 더 많습니다.`}</p>`);
 }
-function tab(i){for(const x of[1,2,3]){$('t'+x).setAttribute('aria-selected',x===i);$('t'+x).tabIndex=x===i?0:-1;$('p'+x).hidden=x!==i}if(i===2)verify()}
-for(const i of[1,2,3]){$('t'+i).onclick=()=>tab(i);$('t'+i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const j=(i-1+d)%3+1;tab(j);$('t'+j).focus()}}}
+initReview($);
+function tab(i){if(![1,2,3,4].includes(i))i=1;for(const x of[1,2,3,4]){$('t'+x).setAttribute('aria-selected',x===i);$('t'+x).tabIndex=x===i?0:-1;$('p'+x).hidden=x!==i}if(i===2)verify()}
+for(const i of[1,2,3,4]){$('t'+i).onclick=()=>tab(i);$('t'+i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:3}[e.key];if(d){const j=(i-1+d)%4+1;tab(j);$('t'+j).focus()}}}
 for(const i of['a','b','f'])$(i).oninput=show;
 $('k').innerHTML=Array.from({length:49},(_,i)=>`<option${49-i===23?' selected':''}>${49-i}</option>`).join('');
 $('k').onchange=verify;$('all').onclick=every;$('score').onclick=mine;$('fill').onclick=()=>{$('mine').value=stored(23).map((g,i)=>REC[i][0]+','+g).join('\n');mine()};

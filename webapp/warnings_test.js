@@ -1,0 +1,45 @@
+// tests/test_web_warnings.py가 메모리에서 만든 HTML을 표준 입력으로 받는다.
+const fs = require('fs'), vm = require('vm'), crypto = require('crypto');
+const html = fs.readFileSync(0, 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const hash = crypto.createHash('sha256');
+const stats = vm.runInNewContext(script + `
+(() => {
+  let pairs=0, variantsCount=0, holds=0, additional=0, changedToI=0;
+  for (let i=0; i<N; i++) for (let j=i+1; j<N; j++) {
+    const rows=variants(REC[i], REC[j]);
+    pairs++;
+    holds+=Number(deferred(rows));
+    additional+=Number(rows[0].extra.length>0);
+    changedToI+=Number(rows[0].g===0 && rows.some(r=>r.g===2));
+    for (const r of rows) {
+      variantsCount++;
+      write([r.g, r.direct.slice().sort().join(','), r.extra.slice().sort().join(',')].join('|')+'\\n');
+    }
+  }
+  return {pairs, variantsCount, holds, additional, changedToI};
+})()`, {write: s=>hash.update(s)});
+
+// 실제 조회 함수가 카드와 상대 표에 쓰는 문구를 최소한의 DOM으로 검사한다.
+const nodes = new Map();
+function el(id) {
+  if (!nodes.has(id)) nodes.set(id, {value:'', innerHTML:'', textContent:'', setAttribute(){}, append(){}});
+  return nodes.get(id);
+}
+el('f').value='9';
+vm.runInNewContext(script, {
+  document:{getElementById:el, createElement:()=>({})}, URLSearchParams,
+  location:{hash:'#a=T0112&b=T0394'}
+});
+const hold = el('grade').innerHTML, detail = el('out').innerHTML;
+const rows = el('list').innerHTML.split('<tr>'), index = rows.findIndex(x=>x.includes('T0394'));
+const listShowsChange = index>=0 && rows[index].includes('판정 보류') &&
+  /기준 × 기준.*>적합</.test(rows[index]) && /대안 × 기준.*>비적합</.test(rows[index+1]);
+el('a').value='T0001';
+el('b').value='T0108';
+el('a').oninput();
+const both = el('out').innerHTML;
+el('b').value='T0001';
+el('b').oninput();
+const same = el('grade').innerHTML;
+console.log(JSON.stringify({stats, hash:hash.digest('hex'), hold, detail, listShowsChange, both, same}));

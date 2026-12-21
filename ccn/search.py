@@ -15,7 +15,7 @@ def weights():
     return graph()[np.ix_(first, first)] * np.outer(size, size)
 
 
-def main(say, program, workers):
+def main(say, program, workers, strict=False):
     saved = {(int(r["groups"]), int(r["repeat"]), r["method"]): (int(r["incompatible"]), r["assignment"])
              for r in table(DATA / "search_runs.csv") if r["budget"] == "proposals_65536"}
     sizes, w = sorted({k for k, *_ in saved}), weights()
@@ -32,6 +32,10 @@ def main(say, program, workers):
             return [(k, *line.split()) for line in out.splitlines()]
         with ThreadPoolExecutor(workers) as pool:
             rows = [r for part in pool.map(run, sizes) for r in part]
+    keys = {(k, int(rep), method) for k, rep, _, method, _, _ in rows}
+    if len(rows) != 1200 or len(keys) != len(rows) or keys != saved.keys():
+        say("1,200개의 고유한 실행 키와 저장된 조건이 일치하지 않습니다.")
+        return 1
     same, value = Counter(), Counter()
     for k, rep, _, method, low, assignment in rows:
         a, b = saved[k, int(rep), method]
@@ -43,4 +47,4 @@ def main(say, program, workers):
         say("1,200회 모두 저장된 배치와 같습니다.")
         return 0
     say("SA와 TA는 지수 함수를 쓰므로 계산기나 컴파일러가 다르면 일부 실행이 달라질 수 있습니다. 나머지 세 방법은 같아야 합니다.")
-    return 0 if len(rows) == len(saved) and all(same[m] == 240 for m in ("TS", "ILS", "GLS")) else 1
+    return 0 if not strict and all(same[m] == 240 for m in ("TS", "ILS", "GLS")) else 1
