@@ -52,6 +52,10 @@ def execute(report, workers, all_checks):
         if set(report["branch_nodes"]) != {2, 3, 4}:
             raise ValueError("missing branch proofs")
     report["rg48"] = json.loads((RESULTS / "review.json").read_text(encoding="utf-8"))["rg48"]
+    run("-m", "ccn.followup", *(["--slow"] if all_checks else []))
+    report["followup"] = json.loads((RESULTS / "followup.json").read_text(encoding="utf-8"))
+    if report["followup"]["status"] != "pass":
+        raise ValueError("Supplementary proof checks failed")
     if all_checks:
         run("-m", "unittest", "-v")
         run("-m", "ccn", "search", "--strict", "--workers", str(workers))

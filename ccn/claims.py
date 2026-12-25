@@ -87,13 +87,13 @@ DIRECT = {
     "4.5": (DATA, BOUNDS, "두 판정의 달성값과 증감. 하한은 별도 prove 명령"),
     "4.6": (COMPARE, BASE, "공개 최종 배치의 도달 수와 초과량 중앙값. 탐색 경로·실측 시간 제외"),
     "4.7": (DATA, BASE, "저장된 기본 배치의 군별 잔류와 관련 기록 수"),
-    "4.8": (DATA, BASE + " | " + EVENTS + " | " + LOWER, "기본 검사도 감소 총수와 세 분류를 모두 검산. M/A 전제와 I* 하한 재증명은 전체 명령에서 수행"),
+    "4.8": (DATA, BASE + " | " + EVENTS + " | " + LOWER, "제5판 본표는 446·836·18. 후속 449·851·0과 기존 M/A 전제 및 I* 하한은 전체 명령으로 검증"),
     "4.9": (DATA, BASE + " | " + WARNING, "32군의 코드별 최솟값·최댓값과 경고 회피. 각 극값의 동시 달성은 별도"),
     "4.10": (DATA, BOTH, "고정한 두 배치에서 단독·묶음 격리 칸 수"),
     "4.11": (ALT, COLOR, "분리 조건별 클리크와 채색. 단독 분리 수 포함"),
     "4.12": (DATA, BASE, "기본 배치의 완전 격리에 드는 칸 수"),
     "4.13": (DATA, CONFLICT, "22~26군에서 48구획 조건 하한과 저장 배치의 일치"),
-    "4.14": (DATA, CONFLICT, "22~26군 충돌과 21군 하한 등 일부. 16~20군 충돌 증명과 21군 정확값은 제외"),
+    "4.14": (DATA, CONFLICT, "계산판은 22~26군과 21군의 하한을 확인. 후속 검산은 12~14군의 범위와 15~21군의 정확값을 확인"),
     "4.15": (DATA, BOTH, "23군 두 배치의 추가 칸 예산별 잔류. 정수계획 결과"),
     "4.16": (DATA, BOTH, "22~26군 고정 두 배치의 우선순위 전환점"),
     "4.17": (DATA, BASE, "한 칸·한 군 추가 시 선택과 배치 변화 비교"),
@@ -221,7 +221,11 @@ def _tables():
                     fn += " | ccn.price_trace.verify"
                     command += " && python -m ccn.price_trace"
                 elif n == "4.8":
-                    fn, command = fn + " | " + RG48, FULL
+                    fn, command = fn + " | " + RG48 + " | ccn.followup.event_rows", FULL
+                    evidence += " | followup/events/events.csv | followup/events/witnesses.csv"
+                elif n == "4.14":
+                    fn, command = fn + " | ccn.followup.isolation_rows", FULL
+                    evidence += " | followup/isolation/intervals.csv | followup/isolation/witnesses_16_21.csv | followup/isolation/prices.json"
                 elif n in ("4.5", "가.1", "가.2", "나.1"):
                     fn += " | ccn.bounds.lower_bounds"
                     command += " && " + PROVE
@@ -294,7 +298,7 @@ def _additional():
         ("4.2", "두 판정의 최솟값 검산", DATA, "ccn.bounds.lower_bounds", BOUNDS, PROVE,
          "기준과 35쌍 제외의 1~49군 하한과 배치값. 전체 검사는 컴파일러 필요"),
         ("4.2", "감소 사건의 판본별 분류", DATA, RG48, BASE + " | " + EVENTS + " | " + LOWER, FULL,
-         "1,300건의 하한·회피 증거. 제5판 446·836·18과 후속 446·850·4는 별도 집계"),
+         "1,300건의 하한·회피 증거. 제5판 446·836·18과 공개판 d13a043의 446·850·4는 별도 집계"),
         ("4.2", "32군 일곱 경고의 공동 하한", DATA, "ccn.review_evidence._warnings", WARNING + " | " + BOTH, REVIEW,
          "경고별 합계와 공동 최소 달성 배치를 구별"),
         ("4.3", "22~26군의 격리 목표 충돌", ALT, "ccn.review_evidence._isolation", CONFLICT + " | " + LOWER, REVIEW,
@@ -327,6 +331,19 @@ def _additional():
          "254방향을 열거해 잔류·최악 직접 경고와 모군 및 전체에서의 무충돌 가정 수 대조"),
         ("4.6", "조회 도구의 대안 판정 보류", ALT, "webapp.build.build", "tests/test_web_warnings.py", WEB,
          "기준 및 대안 조합의 등급·직접 경고·부가 경고와 일부 표시 사례. Node.js 필요"),
+        ("4.2", "표 4.8 최종 네 사건과 전체 분류", DATA, "ccn.followup.event_rows | followup.events.prove.score",
+         EVENTS + " | " + BASE + " | " + LOWER + " | followup/events/events.csv | followup/events/witnesses.csv",
+         "python -m ccn.followup --slow", "네 사건의 극값과 449·851·0을 검산. 기존 446건의 전제는 전체 명령"),
+        ("4.3", "표 4.14 최종 48구획 조건의 최소 초기 비용", DATA,
+         "followup.isolation.verify21.prove | followup.isolation.crosscheck.work | followup.isolation.verify_prices.check_price | followup.isolation.exclude.exclude",
+         CONFLICT + " | followup/isolation/intervals.csv | followup/isolation/prices.json | followup/isolation/witnesses_16_21.csv",
+         "python -m ccn.followup", "16~21군 195·162·135·111·92·77쌍. 초기 군을 유지하는 기준 판정에서 각 하한과 실제 배정 대조"),
+        ("4.3", "정의 근거 208건과 여섯 기록의 판정 대안", ALT + " | data/same_cas_cards.csv",
+         "followup.sensitivity.verify.verify", COLOR + " | " + BOTH + " | followup/sensitivity/cases.csv | followup/sensitivity/certificates.json",
+         "python -m ccn.followup", "공개 근거와 카드 연결, 64가지와 두 배치의 2,944개 군별 증명. 독립 화학 판정은 제외"),
+        ("4.3", "12~15군의 48구획 조건 추가 비용", DATA, "followup.isolation.small.verify | followup.isolation.verify15.audit15",
+         CONFLICT + " | followup/isolation/prices_small.json | followup/isolation/prices15.json | followup/isolation/witnesses_12_15.csv | followup/isolation/bounds_12_15.csv",
+         "python -m ccn.followup", "12~14군의 하한과 실제 배치를 대조. 15군은 241쌍 이하를 배제해 242쌍으로 확정"),
     ]
     for j, (section, title, *meta) in enumerate(claims, 1):
         yield _row(title, f"추가 {section} / A{j:02d}", DASH, *meta, "추가", "별도 검산")

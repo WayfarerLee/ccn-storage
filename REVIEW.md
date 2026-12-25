@@ -2,6 +2,8 @@
 
 논문의 주요 주장을 어떤 근거로, 어떤 명령으로 확인하는지 정리했습니다. 표 번호와 대조 기준은 이 커밋의 `expected/tables.json` 및 `expected/text.json`입니다. 심사자가 사용한 커밋과 원고 판본을 함께 기록합니다.
 
+**후속 검산**은 `python -m ccn.followup`으로 실행합니다. [Table 4.8의 네 사건](followup/events/README.md)을 더해 449·851·0건이 됐습니다. `results/rg48_latest.csv`의 세 판본을 나란히 비교합니다. [48구획 조건과 초기 12~21군](followup/isolation/README.md), [두 배치의 64개 판정 시나리오](followup/sensitivity/README.md)도 함께 확인합니다. 기존 전제까지 검산하려면 [전체 명령](EDITION5.md)을 사용합니다.
+
 표 번호를 지정할 수 있습니다. 예를 들어 다음 두 표를 대조합니다. `python -m ccn check 4.5 나.1`
 
 **증거를 확인하는 순서**

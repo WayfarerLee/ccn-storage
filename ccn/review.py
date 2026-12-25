@@ -119,7 +119,8 @@ def main():
     if report["status"] != "pass":
         return 1
     print("공개판 대조 통과 · 최소 군 수 증명서 171건 · 32군 경고 합계 · 22~26군 격리")
-    print("Table 4.8 제5판 446·836·18 / 후속 446·850·4 · results/rg48.csv")
+    print("Table 4.8 제5판 446·836·18 / d13a043 446·850·4 · results/rg48.csv")
+    print("최신 분류 449·851·0 및 16~21군 증명은 python -m ccn.followup 명령입니다.")
     print("제외한 428칸은 results/cells.csv의 not_checked를 확인하십시오.")
     print("98건 하한과 Table 4.8의 M/A 전제 재증명은 python -m ccn.edition5 명령입니다.")
     return 0

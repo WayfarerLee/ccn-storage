@@ -1,0 +1,5 @@
+k,a,b,base_before,base_after,before_key,after_key,before_min,after_max,status
+18,11,38,3,0,K18,K17_11,3,7,W
+11,1,44,22,6,K11_1,K10_1,9,8,F
+11,30,44,11,6,K11_30,K10_30,9,8,F
+11,40,44,19,9,K11_40,K10_40,15,13,F

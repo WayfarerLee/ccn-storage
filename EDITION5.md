@@ -15,8 +15,9 @@ python -m ccn.edition5 --all --workers 8
 | 범위 | 확인하는 일 | 기록 |
 |---|---|---|
 | `python -m ccn.review` | 파일 지문, 주장 색인, 49표와 본문 36개, 171개 최소 군 수, 사건 재구성과 증인, 저장한 M/A를 전제로 한 경계. 추가 분석과 탐색 기록을 산출한다. | [검산 코드](ccn/review.py)에서 `results/review.json`, `tables.csv`, `cells.csv`, `rg48.csv` 생성 |
-| `python -m ccn.edition5 --workers 8` | 위 검사, 웹 재빌드 대조, 98개 하한과 아래 M/A 전제까지 다시 증명 | [실행 코드](ccn/edition5.py)에서 `results/edition5.json`, `bounds.csv` 생성 |
-| 위 명령에 `--all` 추가 | 단위 시험과 추가 수치 대조, 횟수 고정 탐색 1,200회 및 세 시드의 저장 예측 엄격 대조 | 명령별 콘솔 기록과 `edition5.json`의 성공 명령 목록 |
+| `python -m ccn.followup` | 마지막 네 사건, 12~21군의 조건부 비용, 여섯 판정의 64가지 조합. 기존 하한·전제의 재증명은 아래 전체 명령에 포함 | `results/followup.json`, `results/rg48_latest.csv` 생성 |
+| `python -m ccn.edition5 --workers 8` | 위 두 검사, 웹 재빌드 대조, 98개 하한과 아래 M/A 전제까지 다시 증명 | [실행 코드](ccn/edition5.py)에서 `results/edition5.json`, `bounds.csv` 생성 |
+| 위 명령에 `--all` 추가 | 네 사건의 별도 열거, 단위 시험과 추가 수치 대조, 횟수 고정 탐색 1,200회 및 세 시드의 저장 예측 엄격 대조 | 명령별 콘솔 기록과 `edition5.json`의 성공 명령 목록 |
 
 최종 파일의 `status`가 `pass`인지 확인한다. 입력과 실행 범위가 다르면 이전 결과를 재사용하지 않는다. 검산은 실행 중 외부 서비스에 의존하지 않는다. 데이터의 최초 수집, 화학적 타당성, 보관 승인 및 비공개 사례는 대상에서 제외한다. 공개 자료와 예측 특징의 출처는 [자료 설명](data/README.md)과 [권리 안내](LICENSE-DATA.md)를 참조한다.
 
@@ -52,7 +53,8 @@ python -m ccn.price_trace
 |---|---:|---:|---:|
 | 직전 공개 분류 | 446 | 776 | 78 |
 | **제5판** | **446** | **836** | **18** |
-| 후속 증인 포함 | 446 | 850 | 4 |
+| d13a043의 후속 증인 포함 | 446 | 850 | 4 |
+| **추가 증명 반영** | **449** | **851** | **0** |
 
 [사건 원장](certificates/rg48_events.csv)의 `old`와 `v5`는 시점별 분류 기록이다. [검사기](ccn/rg48.py)는 [기본 배치](certificates/allocations/minimum.csv)와 [그룹 구성](data/materials.csv), [판정 규칙](data/group_pairs.csv)에서 사건을 재구성하고 증인 및 경계로 제5판 분류를 다시 정한다. 누락·중복·상충은 오류다. `results/rg48.csv`를 다음처럼 읽는다.
 
@@ -64,6 +66,10 @@ python -m ccn.price_trace
 ### 다른 구현으로 확인하기
 
 `python tools/public_recount.py . --summary`는 외부 패키지 설치 없이 실행할 수 있다. [독립 계수기](tools/public_recount.py)는 ccn 모듈을 불러오지 않고 공개 CSV에서 등급, 감소 사건, 배치 282개와 잔류 1,700개를 다시 센다. `results/rg48.csv`가 있으면 내보낸 값까지 대조한다. F 라벨과 이전 판정은 원장을 읽으며 이 명령 자체로 하한을 증명하지 않는다.
+
+### 추가 증명으로 해결한 네 사건
+
+[검산법과 실제 배치](followup/events/README.md)를 함께 제공한다. K11에서 RG 1·44와 30·44는 각각 전환 전 최솟값 9가 전환 후 최댓값 8보다 크다. RG 40·44에서는 15가 13보다 크다. K18에서 RG 11·38은 3에서 7로 바뀌는 최소 배치 조합으로 감소를 피할 수 있다. `results/rg48_latest.csv`의 `latest`가 이 증명까지 반영한 분류다. 기존 두 시점의 열과 원고의 표는 유지한다. 851건을 한 배치에서 모두 피할 수 있다는 결론은 따르지 않는다.
 
 ## 446건의 경계를 검산하는 방법
 
@@ -78,3 +84,8 @@ python -m ccn.price_trace
 `results/cells.csv`에서 `table`은 계산판 번호이고 `edition5_table`은 제5판 번호다. 계산판 2.5와 3.11은 각각 제5판 2.6과 3.15에 대응한다. 본문 행은 제목행을 빼고 1부터 센다. 다.2의 원문 제3열은 비공개로 빼고 뒤 열은 `edition5_column`에 원래 위치를 표시한다. 가.1은 24행의 값·한도·벌점 43칸을 검산한다. 각주 및 검증 수준은 별개다. 본문 36개는 공개 키 단위 대조다. 색인에 있다는 이유만으로 문장 전체나 그림이 검증된다고 해석할 수 없다.
 
 [추가 분석](ccn/edition5_analysis.py)은 예측과 재표집, 25개 모의 재고별 가림 495개, 대안 8,192개와 23군 특정 모군의 방향 있는 254개 분할을 계산한다. [수치 대조 시험](tests/test_edition5_analysis.py)에는 불리한 결과와 동률 민감도도 포함된다. [탐색 기록 검사](ccn/edition5_search.py)는 저장 로그와 배치를 다룬다. [기대값 시험](tests/test_edition5_search.py)에서 교란 4회 미만인 42건과 이동하지 않은 23건도 확인한다. 실제 실행 시간과 과거의 모든 중간 경로는 재현 대상에서 제외한다.
+
+
+## Table 4.14와 판정 민감도의 추가 검산
+
+[48구획 조건의 결과와 증명](followup/isolation/README.md)에서 자유 최솟값과 조건부 비용을 대조한다. 15~21군은 비용이 더 낮은 모든 가능성을 배제하고 같은 값의 배치까지 확인했다. 12~14군은 확인된 하한만으로도 두 목표가 충돌한다. [23군의 두 배치 비교](followup/sensitivity/README.md)는 판정을 여섯 곳에서 바꿨을 때 고정한 두 배치의 필요 구획 수를 검산한다. 다른 판정에서 23군의 최적 배치를 다시 찾은 결과로 해석하지 않는다.

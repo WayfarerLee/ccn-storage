@@ -19,7 +19,7 @@ class ClaimIndex(unittest.TestCase):
     def test_edition_inventory(self):
         self.assertEqual(self.data[0], list(claims.HEADER))
         self.assertEqual(claims.check(), {"tables": 87, "figures": 21, "calculation_tables": 49,
-                                         "text": 36, "additional": 19, "rows": 163})
+                                         "text": 36, "additional": 23, "rows": 167})
         self.assertEqual(len(self.items), len(self.by_id))
         for kind, prefix, sizes in [
             ("표", "Table", zip("12345가나다라마", (5, 7, 21, 39, 1, 3, 2, 3, 3, 3))),

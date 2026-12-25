@@ -1,4 +1,4 @@
-"""docs/index.html을 만든다. 자료는 저장소의 data/ 와 certificates/ 에서 읽고, 견줄 값은 expected/ 의 논문 표에서 읽는다.
+"""docs/index.html을 만든다. 공개 입력과 증명서, expected/의 논문 표, followup/의 후속 검산 결과를 담는다.
 
     python webapp/build.py           다시 만든다
     python webapp/build.py --check   지금 있는 파일이 다시 만든 것과 같은지 확인한다
@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from ccn.data import ALTERNATIVE, DATA, GROUPS, MATERIALS, OFFICIAL, PAIR_HAZARDS, PAIR_LEVEL, ROOT, minimum, read_json, table  # noqa: E402
-from ccn.rg48 import audit  # noqa: E402
+from ccn.followup import event_rows, isolation_rows  # noqa: E402
 
 ORDER = ["R1", "G", "R3", "F", "T", "E", "C", "R4", "R2", "UR"]
 
@@ -34,13 +34,21 @@ def build():
                     for path in sources}
     html = (HERE / "template.html").read_text(encoding="utf-8")
     html = html.replace("__REVIEW_CODE__", (HERE / "review.js").read_text(encoding="utf-8"))
-    # Include only the public per-event results. Proofs run in Python, not in the browser.
+    # These tables show public results. Replaying their proofs requires Python.
     fields = ("event_id", "k", "a", "b", "base_before", "base_after", "old", "v5", "followup",
-              "method", "lower", "upper", "before_id", "after_id", "before", "after")
-    events = [{key: row[key] for key in fields} for row in audit()]
+              "method", "lower", "upper", "before_id", "after_id", "before", "after",
+              "latest", "before_min", "after_max", "before_key", "after_key")
+    events = [{key: row[key] for key in fields} for row in event_rows()]
+    isolation = isolation_rows()
+    cases = table(ROOT / "followup" / "sensitivity" / "cases.csv")
+    if [r["k"] for r in isolation] != list(range(12, 22)) or [int(r["mask"]) for r in cases] != list(range(64)):
+        raise ValueError("incomplete follow-up results")
+    metrics = ("changed", "added", "incompatible", "min_groups", "A_initial", "A_cells", "B_initial", "B_cells")
+    scenarios = [dict(ids=r["ids"], **{key: int(r[key]) for key in metrics}) for r in cases]
     parts = dict(__REC__=rows, __REL__=rules, __KO__={r["group"]: r["name_ko"] for r in groups}, __EN__={r["group"]: r["name_en"] for r in groups},
                  __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values,
-                 __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints, __RG_EVENTS__=events)
+                 __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints, __RG_EVENTS__=events,
+                 __ISO_ROWS__=isolation, __SIX_CASES__=scenarios)
     for key, value in parts.items():
         if html.count(key) != 1:
             raise ValueError(key)
