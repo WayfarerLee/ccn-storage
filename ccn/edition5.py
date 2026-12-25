@@ -25,6 +25,7 @@ def execute(report, workers, all_checks):
     if not __debug__:
         raise ValueError("Disable PYTHONOPTIMIZE")
     run("-m", "ccn.review")
+    run("-m", "ccn.price_trace")
     report["manifest_sha256"] = hashlib.sha256((ROOT / "SHA256SUMS.txt").read_bytes()).hexdigest()
     run("webapp/build.py", "--check")
     run("tools/public_recount.py", ".", "--summary")

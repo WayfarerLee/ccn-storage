@@ -79,7 +79,8 @@ DIRECT = {
     "3.6": (DATA + " | data/groups.csv", "", "예시의 조합별 등급과 대표 등급 대조"),
     "3.7": (ALT, COLOR, "각 판정 조건의 대상 수와 조합 수"),
     "3.9": (RULE, "", "비적합 그룹 쌍의 코드별 횟수. 한 쌍에 여러 코드 허용"),
-    "3.15": (DATA, BASE + " | " + LOWER, "30~34군의 두 하한 식과 기본 배치 잔류량"),
+    "3.15": (ALT, BASE + " | " + LOWER + " | certificates/price_records.json",
+             "30~34군의 두 하한과 기본 배치. 27~31군 원고 135건과 공개 134건의 가중치·최댓값 대조"),
     "4.1": (DATA + " | data/groups.csv", "", "같은 그룹 구성 안의 비적합 쌍 집계"),
     "4.2": (ALT, COLOR, "개별 변경의 증감과 색수. 전체 조합에서 48·49군 구분 조건도 검사"),
     "4.3": (ALT, COLOR, "명시된 카드·그룹 변경 시나리오의 색수"),
@@ -216,7 +217,10 @@ def _tables():
                 title = titles[k] if n != "4.20" else "비적합 최소 배치와 평균 최소화안의 비교"
                 source, evidence, scope = DIRECT[n]
                 fn, command = funcs[k], CHECK + " " + k
-                if n == "4.8":
+                if n == "3.15":
+                    fn += " | ccn.price_trace.verify"
+                    command += " && python -m ccn.price_trace"
+                elif n == "4.8":
                     fn, command = fn + " | " + RG48, FULL
                 elif n in ("4.5", "가.1", "가.2", "나.1"):
                     fn += " | ccn.bounds.lower_bounds"
