@@ -22,7 +22,7 @@ class Followup(TestCase):
     def test_limits_and_attainability(self):
         rows = followup.isolation_rows()
         self.assertEqual([r["k"] for r in rows if r["lower"] < r["upper"]], [12, 13, 14])
-        self.assertEqual([r["lower"] for r in rows], [412,335,277,242,195,162,135,111,92,77])
+        self.assertEqual([r["lower"] for r in rows], [452,366,296,242,195,162,135,111,92,77])
         self.assertEqual([r["upper"] for r in rows[:3]], [469,374,302])
 
     def test_event_evidence(self):

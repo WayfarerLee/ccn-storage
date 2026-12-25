@@ -41,9 +41,13 @@ def verify(root):
     require(set(grid) == {(b,k) for b in found for k in range(12,16)}, "incomplete prices")
     rows = read("witnesses_12_15.csv")
     require([r["target_id"] for r in rows] == list(IDS), "record ids")
+    from small_tight import audit12_14
+    extra = audit12_14(root)
     for row in claims:
         k = int(row["k"])
         lower = min(grid[b,k] for b in found)
+        if k in extra:
+            lower = max(lower, extra[k])
         if k == 15:
             from verify15 import audit15
             lower = max(lower, audit15(root))

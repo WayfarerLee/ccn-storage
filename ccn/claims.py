@@ -224,8 +224,8 @@ def _tables():
                     fn, command = fn + " | " + RG48 + " | ccn.followup.event_rows", FULL
                     evidence += " | followup/events/events.csv | followup/events/witnesses.csv"
                 elif n == "4.14":
-                    fn, command = fn + " | ccn.followup.isolation_rows", FULL
-                    evidence += " | followup/isolation/intervals.csv | followup/isolation/witnesses_16_21.csv | followup/isolation/prices.json"
+                    fn, command = fn + " | ccn.followup.isolation_rows | followup.isolation.small.verify | followup.isolation.small_tight.audit12_14 | followup.isolation.verify15.audit15", FULL
+                    evidence += " | followup/isolation/bounds_12_15.csv | followup/isolation/prices_small.json | followup/isolation/prices12_14.json | followup/isolation/prices15.json | followup/isolation/witnesses_12_15.csv | followup/isolation/intervals.csv | followup/isolation/witnesses_16_21.csv | followup/isolation/prices.json"
                 elif n in ("4.5", "가.1", "가.2", "나.1"):
                     fn += " | ccn.bounds.lower_bounds"
                     command += " && " + PROVE
@@ -341,9 +341,9 @@ def _additional():
         ("4.3", "정의 근거 208건과 여섯 기록의 판정 대안", ALT + " | data/same_cas_cards.csv",
          "followup.sensitivity.verify.verify", COLOR + " | " + BOTH + " | followup/sensitivity/cases.csv | followup/sensitivity/certificates.json",
          "python -m ccn.followup", "공개 근거와 카드 연결, 64가지와 두 배치의 2,944개 군별 증명. 독립 화학 판정은 제외"),
-        ("4.3", "12~15군의 48구획 조건 추가 비용", DATA, "followup.isolation.small.verify | followup.isolation.verify15.audit15",
-         CONFLICT + " | followup/isolation/prices_small.json | followup/isolation/prices15.json | followup/isolation/witnesses_12_15.csv | followup/isolation/bounds_12_15.csv",
-         "python -m ccn.followup", "12~14군의 하한과 실제 배치를 대조. 15군은 241쌍 이하를 배제해 242쌍으로 확정"),
+        ("4.3", "12~15군의 48구획 조건 추가 비용", DATA, "followup.isolation.small.verify | followup.isolation.small_tight.audit12_14 | followup.isolation.verify15.audit15",
+         CONFLICT + " | followup/isolation/prices12_14.json | followup/isolation/prices_small.json | followup/isolation/prices15.json | followup/isolation/witnesses_12_15.csv | followup/isolation/bounds_12_15.csv",
+         "python -m ccn.followup", "12~14군은 452~469, 366~374, 296~302쌍. 15군은 241쌍 이하를 배제해 242쌍으로 확정"),
     ]
     for j, (section, title, *meta) in enumerate(claims, 1):
         yield _row(title, f"추가 {section} / A{j:02d}", DASH, *meta, "추가", "별도 검산")

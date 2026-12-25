@@ -1,4 +1,4 @@
-"""Supplementary K=15 lower bound. Uses the standalone graph, domain and assignment routines in independent.py."""
+"""Shared integer upper-score check for K=12..15 and K=15 lower bound. Uses the standalone graph, domain and assignment routines in independent.py."""
 import itertools
 import json
 import sys
@@ -37,7 +37,7 @@ def check(c, names, graph, domains, target):
     require(not any(penalty[x][x] for x in batches), "internal cost")
     base_total = sum(prices.values()) + 32 * r - k * cap
     budget = unit * target - base_total
-    minimum = cap - max(0, budget)
+    minimum = cap + 1 if budget < 0 else cap - budget
     pure = [cap - t * r + unit * t * (t - 1) // 2 for t in range(33)]
     require(min(pure) >= 0, "pure core cap")
     counts = Counter()
@@ -70,6 +70,11 @@ def check(c, names, graph, domains, target):
 
                 def subsets(taken, gain, left):
                     if gain + sum(max(0, w) for _, w in left) < minimum:
+                        return
+                    # In a cap-only check, every violation must also fit in this
+                    # superset of the available cells. Adding classes cannot fix it.
+                    if budget < 0 and taken and not can_fit(
+                            {u: domains[u] & (pool if t else set(S)) for u in taken}, graph):
                         return
                     if gain >= minimum and (S or taken):
                         counts["tested"] += 1
@@ -105,6 +110,10 @@ def check(c, names, graph, domains, target):
                                 row = frozenset(S + taken)
                                 patterns[row, t] = (max(0,cap - score), max(raw-cap,least), list(charges.values()))
                     for j, (v, w) in enumerate(left):
+                        # If even its best marginal gain is nonpositive, deletion
+                        # preserves a violation. Keep all classes for cover proofs.
+                        if budget < 0 and w <= 0:
+                            continue
                         later = [(u, val - penalty[v][u]) for u, val in left[j + 1:]]
                         subsets(taken + (v,), gain + w, later)
 
