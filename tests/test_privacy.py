@@ -1,4 +1,5 @@
 """공개하면 안 되는 내용이 저장소에 들어오지 않았는지 확인한다."""
+import json
 import re
 import subprocess
 import unittest
@@ -40,8 +41,36 @@ class Privacy(unittest.TestCase):
     def test_only_known_kinds_of_files(self):
         kinds = {".py", ".csv", ".json", ".cpp", ".md", ".html", ".js", ".txt", ".yml", ".cff", ".npz", ""}
         for f in files():
-            self.assertIn(f.suffix, kinds, f)
+            if f.suffix == ".jsonl":
+                self.assertIn(f.relative_to(ROOT).as_posix(), {
+                    "followup/random/examples.jsonl",
+                    "followup/random/noncolor.jsonl",
+                    "followup/random/refined.jsonl",
+                })
+            else:
+                self.assertIn(f.suffix, kinds, f)
             self.assertLess(f.stat().st_size, 5_000_000, f)
+
+    def test_simulation_witnesses(self):
+        # Only the sampling frame is text. Witnesses use numeric positions and counts.
+        fields = {
+            "examples": (15, "scope n rep I C U L K G post_C base_C profiles M light light_I light_C light_peak "
+                             "hub hub_I hub_C hub_peak plan plan_I plan_C plan_peak cap4 cap4_I cap4_C cap4_peak "
+                             "sample clique colors base"),
+            "noncolor": (180, "scope n rep k core nodes clique"),
+            "refined": (249, "scope n rep clique colors L U"),
+        }
+        for name, (count, keys) in fields.items():
+            f = ROOT / "followup" / "random" / (name + ".jsonl")
+            lines = f.read_text(encoding="utf-8-sig").splitlines()
+            self.assertEqual(len(lines), count, f)
+            for line in lines:
+                row = json.loads(line)
+                self.assertEqual(set(row), set(keys.split()), f)
+                self.assertIn(row.pop("scope"), ("all", "strict", "novel", "holdout"))
+                for value in row.values():
+                    self.assertTrue(type(value) is int or
+                                    (isinstance(value, list) and all(type(n) is int for n in value)), f)
 
     def test_arrays_hold_numbers_only(self):
         for f in files():
