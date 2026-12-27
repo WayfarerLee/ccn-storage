@@ -1,0 +1,9 @@
+PASS 767 records, 100662 edges, free=7328, conditional=7560, 48 cells, final=0
+PASS T0752 blocks=153 valid implications=13
+PASS T0798/T0681 blocks=153 valid implications=19
+PASS T0798/T0738 blocks=147 valid implications=6
+PASS T0752 pieces=127 frontier=10998 nodes=116504951 lower=7560
+PASS T0798/T0681 pieces=127 frontier=10998 nodes=73348838 lower=7560
+PASS T0798/T0738 pieces=127 frontier=4150 nodes=23790262 lower=7560
+PASS K=4 conditional optimum=7560. Difference from free witness=232.
+Run ccn prove separately for the unrestricted lower bound.

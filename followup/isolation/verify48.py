@@ -95,7 +95,7 @@ def recount(root, table):
         require((count(first), count(parent)) == (f, upper), ("witness costs", k))
         require(f <= lower <= upper and (a, b) == (lower - f, upper - f), ("interval", k))
         require((a > 0) == (2 <= k <= 26), ("conflict", k))
-        require((lower < upper) == (4 <= k <= 11), ("unresolved range", k))
+        require(lower == upper, ("conditional optimum not closed", k))
         if k == 1 or k >= 27:
             require(lower == upper == f, ("equal optima", k))
     print("PASS 48 unrestricted costs and 48 upper witnesses, 767 records, 48 nested cells, "
@@ -104,9 +104,11 @@ def recount(root, table):
 
 def compare_published(table):
     from verify2_4 import FREE, LOW, HIGH
-    for k in range(2, 5):
+    from verify4 import COST, FREE as FREE4
+    require(table[4][:3] == (FREE4, COST, COST), "K=4 exact bound")
+    for k in (2, 3):
         require(table[k][:3] == (FREE[k], LOW[k], HIGH[k]), ("2..4 certificate", k))
-    for filename, keys in (("bounds_5_11.csv", range(5, 12)), ("intervals.csv", range(16, 22))):
+    for filename, keys in (("bounds_exact5_11.csv", range(5, 12)), ("intervals.csv", range(16, 22))):
         rows = read(HERE / filename)
         require([int(r["k"]) for r in rows] == list(keys), filename)
         for k, row in zip(keys, rows):
@@ -159,8 +161,11 @@ def main():
     recount(root, table)
     compare_published(table)
     fast_bounds(root, table)
-    script("verify2_4.py", "--workers", workers)
-    script("verify5_11.py")
+    for k in (2, 3):
+        script("verify2_4.py", "--only", str(k), "--workers", workers)
+    script("verify4.py", "--workers", workers)
+    script("verify_exact5_11.py", "--workers", workers)
+    script("cross5_11.py", "--workers", workers)
     script("verify12_14.py")
     if args.full:
         script("verify15.py")
@@ -179,7 +184,7 @@ def main():
         print("Partial proof replay. K=15..21 conditional and K=2..26 unrestricted lower "
               "bounds require --full. Witness costs were recounted for every K.")
     require(table == results(), "results48.csv changed during audit")
-    print("PASS results48.csv: 48 rows, 25 conflicts, 40 exact conditional costs, 8 intervals")
+    print("PASS results48.csv: 48 rows, 25 conflicts, 48 exact conditional costs, 0 intervals")
 
 
 if __name__ == "__main__":

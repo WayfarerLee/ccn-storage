@@ -92,4 +92,4 @@ python -m ccn.price_trace
 
 ## Table 4.14와 판정 민감도의 추가 검산
 
-[48구획 조건의 결과와 증명](followup/isolation/README.md)에서 자유 최솟값과 조건부 비용을 대조한다. 2~26군의 충돌을 확인했다. 2·3군과 12~26군의 하한은 실제 배치와 같다. [12~14군 증명](followup/isolation/EXACT12_14.md)에서 465·370·302쌍을 확정했다. 4~11군은 구간으로 제시한다. Table 4.14만 전수 검산하려면 `python -B followup/isolation/verify48.py . --workers 7 --full`을 실행한다. [23군의 두 배치 비교](followup/sensitivity/README.md)는 판정을 여섯 곳에서 바꿨을 때 고정한 두 배치의 필요 구획 수를 검산한다. 다른 판정에서 23군의 최적 배치를 다시 찾은 결과로 해석하지 않는다.
+[48구획 조건의 결과와 증명](followup/isolation/README.md)에서 자유 최솟값과 조건부 비용을 대조한다. 2~26군의 충돌을 확인했다. 1~48군의 조건부 하한은 모두 실제 배치와 같다. [12~14군 증명](followup/isolation/EXACT12_14.md)에서 465·370·302쌍을 확정했다. [4군](followup/isolation/EXACT4.md)과 [5~11군](followup/isolation/PROOF_EXACT5_11.md)도 같은 수준으로 확정했다. Table 4.14만 전수 검산하려면 `python -B followup/isolation/verify48.py . --workers 7 --full`을 실행한다. [23군의 두 배치 비교](followup/sensitivity/README.md)는 판정을 여섯 곳에서 바꿨을 때 고정한 두 배치의 필요 구획 수를 검산한다. 다른 판정에서 23군의 최적 배치를 다시 찾은 결과로 해석하지 않는다.

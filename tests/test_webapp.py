@@ -31,12 +31,28 @@ class Webapp(unittest.TestCase):
             rows = [{k: int(v) for k, v in row.items()} for row in csv.DictReader(fp)]
         self.assertEqual(json.loads(re.search(r"const ISO48=(\[.*?\]);", html)[1]), rows)
         self.assertEqual([r["k"] for r in rows], list(range(1, 49)))
-        self.assertEqual([r["k"] for r in rows if r["lower"] != r["upper"]], list(range(4, 12)))
+        self.assertTrue(all(r["lower"] == r["upper"] and r["extra_min"] == r["extra_max"] for r in rows))
+        self.assertIn("조건부 최솟값 48건 확정", html)
+        self.assertNotIn('<option value="range">', html)
         self.assertEqual([r["k"] for r in rows if r["extra_min"] > 0], list(range(2, 27)))
         self.assertEqual([r["lower"] for r in rows[1:3]], [28871, 13146])
         self.assertEqual([r["extra_min"] for r in rows[1:3]], [66, 149])
+        prior = json.loads(re.search(r"const ISO_PRIOR=(\{.*?\});", html)[1])
+        self.assertEqual([prior[str(k)] for k in range(4, 12)], [
+            [7396, 7560], [4512, 4623], [2931, 2992], [1932, 2042],
+            [1408, 1474], [1031, 1103], [751, 804], [545, 599],
+        ])
+        for r in rows[3:11]:
+            prev_lo, prev_hi = prior[str(r["k"])]
+            self.assertLessEqual(prev_lo, r["lower"])
+            self.assertLessEqual(r["lower"], r["upper"])
+            self.assertEqual(r["upper"], prev_hi)
+            self.assertEqual((r["extra_min"], r["extra_max"]), (r["lower"] - r["free"], r["upper"] - r["free"]))
         self.assertEqual([r["lower"] for r in rows[11:14]], [465, 370, 302])
-        self.assertIn("python -B followup/isolation/verify48.py . --workers 7", html)
+        self.assertIn("python -B followup/isolation/verify48.py . --workers 7</pre>", html)
+        self.assertIn("python -B followup/isolation/verify48.py . --workers 7 --full</pre>", html)
+        self.assertIn("12~21군의 하한과 상한 대조", html)
+        self.assertNotIn("4~11군은 최솟값의 범위만", html)
 
     @unittest.skipUnless(shutil.which("node"), "Node.js 없음")
     def test_conditional_selector(self):
@@ -50,20 +66,30 @@ class Webapp(unittest.TestCase):
         };
         require('vm').runInNewContext(script + ';initIsolation48(el)', {el});
         const choose = el('iso-k'), slider = el('iso-slider'), filter = el('iso-filter');
+        assert.equal(choose.value, '4');
+        assert.equal(el('iso-cost').textContent, '7,560쌍');
+        assert.equal(el('iso-extra').textContent, '+232쌍');
+        const history = () => el('iso-history-rows').innerHTML;
+        const historyText = () => history().replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+        assert.equal((history().match(/<tr\b/g)||[]).length, 8);
+        assert.match(historyText(), /4군 7,396~7,560 7,560 \+164 7,328 \+232/);
+        assert.match(historyText(), /5군 4,512~4,623 4,623 \+111 4,501 \+122/);
+        assert.match(historyText(), /11군 545~599 599 \+54 523 \+76/);
+        choose.value = '5'; choose.onchange();
+        assert.equal(el('iso-cost').textContent, '4,623쌍');
+        assert.equal(el('iso-extra').textContent, '+122쌍');
+        assert.match(history(), /aria-current="true"><th[^>]*>5군/);
+        slider.value = '12'; slider.oninput();
         assert.equal(choose.value, '12');
         assert.equal(el('iso-extra').textContent, '+58쌍');
-        slider.value = '4'; slider.oninput();
-        assert.equal(choose.value, '4');
-        assert.equal(el('iso-cost').textContent, '7,396~7,560쌍');
-        assert.equal(el('iso-extra').textContent, '+68~232쌍');
-        assert.match(el('iso-reading').textContent, /164쌍/);
         choose.value = '27'; choose.onchange();
         assert.equal(slider.value, '27');
         assert.equal(el('iso-extra').textContent, '0쌍');
-        for (const [key, count] of [['all',48],['range',8],['conflict',25],['same',23]]) {
+        for (const [key, count] of [['all',48],['conflict',25],['same',23]]) {
           filter.value = key; filter.onchange();
           assert.equal((el('iso-all-rows').innerHTML.match(/<tr\b/g)||[]).length, count);
         }
+        assert.doesNotMatch(el('iso-all-rows').innerHTML, /~/);
         """
         subprocess.run(["node", "-e", js, str(PAGE)], capture_output=True, text=True,
                        encoding="utf-8", check=True)

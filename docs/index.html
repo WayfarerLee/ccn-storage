@@ -68,13 +68,12 @@ a{color:var(--accent);text-underline-offset:3px}
 .iso-stats dt{color:var(--mute);font-size:14px}
 .iso-stats dd{font-size:clamp(18px,3vw,25px);font-variant-numeric:tabular-nums;font-weight:700;margin:1px 0 0;line-height:1.35}
 .iso-stats div:last-child dd{color:var(--accent)}
-#iso-reading{margin:0}
-#iso-complete{max-width:100%;margin:8px 0 12px}
-#iso-complete tr.selected>*{background:var(--soft);color:var(--accent);font-weight:700}
+#iso-reading{margin:0;color:var(--accent)}
+#iso-complete,#iso-history{max-width:100%;margin:8px 0 12px}
+#iso-complete tr.selected>*,#iso-history tr.selected>*{background:var(--soft);color:var(--accent);font-weight:700}
 #iso-complete td:last-child{text-align:center}
-#iso-complete .interval{color:var(--warn);font-weight:600}
-.iso-compare .range{color:var(--warn)}
-.iso-compare .exact{color:var(--accent)}
+#iso-history th[scope=col]{vertical-align:bottom}
+#iso-history td:nth-child(3){font-weight:700}
 @media(max-width:520px){
  .iso-compare{padding:14px}.iso-pick{gap:8px}.iso-pick input{flex-basis:100%}
  .iso-stats{grid-template-columns:1fr;gap:5px;margin:12px 0}
@@ -207,10 +206,11 @@ a{color:var(--accent);text-underline-offset:3px}
 <h2 id="iso-title" tabindex="-1">표 4.14 후속 검산 · 초기 군을 유지하며 48구획으로 나누기</h2>
 <p>767건을 먼저 K개 군으로 나눕니다. 이후 군 간 이동 없이 각 군 안에만 칸을 더해 총 48구획을 만듭니다. 모든 구획 안의 비적합을 0쌍으로 만들려면 처음부터 어떤 배치를 골라야 할까요?</p>
 <p><strong>2~26군에서는 두 목표가 충돌합니다.</strong> 처음에 비적합 쌍을 최소로 남기면 48구획으로 완전히 분리할 수 없습니다. 1군과 27~48군에서는 두 목표를 함께 달성할 수 있습니다.</p>
+<p><strong>1~48군의 조건부 최솟값을 모두 확정했습니다.</strong> 이전에 범위만 확인한 4~11군에서도 하한이 기존 배치의 비적합 쌍 수와 일치했습니다.</p>
 <div class="iso-compare">
 <div class="iso-pick">
 <label for="iso-k">초기 군 수</label><select id="iso-k" aria-controls="iso-card"></select>
-<input id="iso-slider" aria-label="초기 군 수 조절" aria-controls="iso-card" type="range" min="1" max="48" value="12" step="1">
+<input id="iso-slider" aria-label="초기 군 수 조절" aria-controls="iso-card" type="range" min="1" max="48" value="4" step="1">
 </div>
 <div id="iso-card" aria-live="polite" aria-atomic="true">
 <dl class="iso-stats">
@@ -221,21 +221,29 @@ a{color:var(--accent);text-underline-offset:3px}
 <p id="iso-reading"></p>
 </div>
 </div>
-<p>2·3군의 조건부 최솟값은 각각 28,871쌍과 13,146쌍으로, 제약 전보다 66쌍과 149쌍 많습니다. 12·13·14군은 각각 465·370·302쌍으로 확정했습니다.</p>
-<p><strong>4~11군은 최솟값의 범위만 확인했습니다.</strong> 하한은 어떤 배치에서도 이보다 적을 수 없다고 증명한 값이고, 상한은 실제로 구성한 배치의 비용입니다. 하한부터 제약 전 최솟값보다 크므로 두 목표가 충돌한다는 결론은 확정됩니다.</p>
 <p class="mute">표시한 수는 격리 전 같은 군에 남는 비적합 쌍입니다. 모든 상한 배치에서 최종 구획 안의 비적합은 0쌍입니다. 각 군 수의 배치는 독립적으로 구했으며, 한 군씩 닫는 이동 경로는 아래에서 따로 다룹니다.</p>
+<details open>
+<summary>4~11군의 증명 결과 · 이전 범위와 현재 하한 비교</summary>
+<p>하한은 어떤 배치도 그보다 적은 쌍을 남길 수 없다고 증명한 값입니다. 상한은 실제 배치로 달성한 값입니다. 하한이 상한에 도달하면 그 배치가 최적임을 알 수 있습니다.</p>
+<div class="sc" tabindex="0" role="region" aria-label="4~11군 조건부 최솟값의 증명 변화">
+<table class="study-table" id="iso-history" aria-label="이전 범위, 현재 하한과 상한, 48구획 조건에 따른 추가 쌍 수">
+<thead><tr><th scope="col" class="n">초기 군</th><th scope="col" class="r">이전 범위</th><th scope="col" class="r">현재 하한 = 상한</th><th scope="col" class="r">하한 상승폭</th><th scope="col" class="r">제약 전</th><th scope="col" class="r">추가 쌍</th></tr></thead>
+<tbody id="iso-history-rows"></tbody></table></div>
+<p><strong>4군에서 하한은 164쌍 높아졌고, 48구획 조건에 따른 추가 쌍은 232쌍입니다.</strong> 이전 하한 7,396쌍에서 실제 배치의 7,560쌍까지 증명했습니다. 추가 쌍 수는 이 값에서 제약 전 최솟값 7,328쌍을 뺀 결과입니다.</p>
+<p class="mute">단위는 쌍입니다. 이전 범위는 공개 저장소의 <code>605e4e0</code> 판본을 기준으로 합니다. 기존 배치의 쌍 수는 그대로이고, 이번 증명으로 그보다 적은 쌍을 남기는 배치가 없음을 확인했습니다.</p>
+</details>
 <details>
-<summary>1~48군 전체 비교 · 최솟값 확정 40건, 범위 확인 8건</summary>
+<summary>1~48군 전체 비교 · 조건부 최솟값 48건 확정</summary>
 <div class="bar"><div><label for="iso-filter">표에 표시할 군 수</label>
 <select id="iso-filter" aria-controls="iso-all-rows">
 <option value="all">전체 48건</option><option value="conflict">두 목표 충돌 · 2~26군</option>
-<option value="range">범위만 확인 · 4~11군</option><option value="same">동시 달성 · 1군 및 27~48군</option>
+<option value="same">동시 달성 · 1군 및 27~48군</option>
 </select></div><span id="iso-count" class="mute" aria-live="polite"></span></div>
 <div class="sc" tabindex="0" role="region" aria-label="군 수별 비용 비교표">
 <table class="study-table" id="iso-complete" aria-label="초기 군 수별 격리 전 비적합 쌍 수와 48구획 제약에 따른 추가 쌍 수">
 <thead><tr><th scope="col">초기 군</th><th scope="col" class="r">제약 전</th><th scope="col" class="r">48구획 조건</th><th scope="col" class="r">추가 쌍</th><th scope="col">판정</th></tr></thead>
 <tbody id="iso-all-rows"></tbody></table></div>
-<p class="mute">단위는 쌍입니다. 두 수 사이의 물결표는 최솟값이 하한과 상한 사이에 있음을 뜻합니다. 그 사이의 모든 값이 가능하다는 뜻은 아닙니다.</p>
+<p class="mute">단위는 쌍입니다. 추가 쌍 수는 48구획 조건부 최솟값에서 제약 전 최솟값을 뺀 값입니다. 2·3군의 조건부 최솟값은 각각 28,871쌍과 13,146쌍으로 제약 전보다 66쌍과 149쌍 많습니다.</p>
 </details>
 <details>
 <summary>12~21군의 하한과 상한 대조 · 21군 증명 예시</summary>
@@ -245,8 +253,11 @@ a{color:var(--accent);text-underline-offset:3px}
 <tbody id="iso-rows"></tbody></table></div>
 <p class="mute">이 표의 차이는 상한에서 하한을 뺀 값입니다. 차이가 0이면 최솟값이 확정됩니다. 위 비교표의 추가 쌍은 48구획 조건이 있을 때와 없을 때의 최솟값 차이입니다.</p>
 </details>
-<p class="mute">공개 저장소의 <code>followup/isolation/results48.csv</code>에 48개 결과를 수록했습니다. 하한과 실제 배치는 저장소에서 아래 명령으로 검산할 수 있습니다.</p>
+<p><b>48구획 결과 검산</b> · 공개 저장소의 <code>followup/isolation/results48.csv</code>에 48개 결과를 수록했습니다. 아래 명령 중 하나를 저장소 폴더에서 실행하세요. 두 명령 모두 C++17 컴파일러가 필요합니다.</p>
+<p><b>기본 검산</b>은 1~48군의 제약 전 배치와 조건부 배치 총 96개의 쌍 수를 다시 세고, 각 조건부 배치의 최종 48구획을 검사합니다. 4~11군의 새 증명을 포함해 1~14군과 22~48군의 조건부 하한을 검산합니다. 15~21군의 조건부 하한은 공개된 값과 대조합니다.</p>
 <pre>python -B followup/isolation/verify48.py . --workers 7</pre>
+<p><b>전체 검산</b>은 기본 검산에 더해 15~21군의 조건부 하한과 제약 전 최솟값의 증명까지 다시 검사합니다. 제약 전 결과는 <code>results/bounds.csv</code>에 저장됩니다.</p>
+<pre>python -B followup/isolation/verify48.py . --workers 7 --full</pre>
 </section>
 <section class="rg-explorer" aria-labelledby="six-title">
 <h2 id="six-title" tabindex="-1">여섯 기록의 판정을 바꾼 64가지 경우</h2>
@@ -353,7 +364,7 @@ python -m ccn.edition5 --workers 8
 python -m ccn.followup</pre>
 <p>두 번째 명령은 공개 표와 본문 수치, 최소 군 수 증명서 171건, 32군의 경고 및 22~26군의 격리 결과를 검사합니다. 세 번째 명령은 두 판정에서 1~49군 하한 98건과 표 4.8의 기존 필수 감소 446건의 전제를 확인하며 C++17 컴파일러가 필요합니다.</p>
 <p>네 번째 명령은 추가 네 사건과 기존 48구획 연구, 여섯 기록의 64가지 판정을 검산합니다. <code>results/followup.json</code>에서 <code>status</code>가 <code>pass</code>인지 확인하세요. <code>results/rg48_latest.csv</code>의 v5, followup, latest 열은 순서대로 제5판, d13a043, 최신 판정입니다.</p>
-<p>1~48군 전체의 후속 검산에는 위 48구획 조건 항목의 <code>verify48.py</code> 명령을 별도로 실행하세요.</p>
+<p>1~48군 전체의 하한과 배치를 검산하려면 위 48구획 조건 항목의 <code>verify48.py</code> 명령에 <code>--full</code>을 붙여 별도로 실행하세요.</p>
 <p class="mute">제5판의 표와 본문 대조 기준은 <code>expected/</code>입니다. Python 검산에서 대조하는 7,546칸에는 목록 대조가 포함되며, 별도 검산 대상에서 제외한 428칸에는 설명과 일부 수치가 포함됩니다. 비공개 실험실 재고와 실제 제품의 적합 여부는 이 화면에서 검증할 수 없습니다.</p>
 </section>
 <footer class="mute">
@@ -650,42 +661,42 @@ function initReview($){
 
 
 // The browser presents the saved bounds. verify48.py checks the certificates.
-const ISO48=[{"k":1,"free":100662,"lower":100662,"upper":100662,"extra_min":0,"extra_max":0},{"k":2,"free":28805,"lower":28871,"upper":28871,"extra_min":66,"extra_max":66},{"k":3,"free":12997,"lower":13146,"upper":13146,"extra_min":149,"extra_max":149},{"k":4,"free":7328,"lower":7396,"upper":7560,"extra_min":68,"extra_max":232},{"k":5,"free":4501,"lower":4512,"upper":4623,"extra_min":11,"extra_max":122},{"k":6,"free":2867,"lower":2931,"upper":2992,"extra_min":64,"extra_max":125},{"k":7,"free":1889,"lower":1932,"upper":2042,"extra_min":43,"extra_max":153},{"k":8,"free":1359,"lower":1408,"upper":1474,"extra_min":49,"extra_max":115},{"k":9,"free":992,"lower":1031,"upper":1103,"extra_min":39,"extra_max":111},{"k":10,"free":714,"lower":751,"upper":804,"extra_min":37,"extra_max":90},{"k":11,"free":523,"lower":545,"upper":599,"extra_min":22,"extra_max":76},{"k":12,"free":407,"lower":465,"upper":465,"extra_min":58,"extra_max":58},{"k":13,"free":327,"lower":370,"upper":370,"extra_min":43,"extra_max":43},{"k":14,"free":265,"lower":302,"upper":302,"extra_min":37,"extra_max":37},{"k":15,"free":219,"lower":242,"upper":242,"extra_min":23,"extra_max":23},{"k":16,"free":178,"lower":195,"upper":195,"extra_min":17,"extra_max":17},{"k":17,"free":147,"lower":162,"upper":162,"extra_min":15,"extra_max":15},{"k":18,"free":123,"lower":135,"upper":135,"extra_min":12,"extra_max":12},{"k":19,"free":102,"lower":111,"upper":111,"extra_min":9,"extra_max":9},{"k":20,"free":87,"lower":92,"upper":92,"extra_min":5,"extra_max":5},{"k":21,"free":73,"lower":77,"upper":77,"extra_min":4,"extra_max":4},{"k":22,"free":62,"lower":66,"upper":66,"extra_min":4,"extra_max":4},{"k":23,"free":52,"lower":56,"upper":56,"extra_min":4,"extra_max":4},{"k":24,"free":46,"lower":48,"upper":48,"extra_min":2,"extra_max":2},{"k":25,"free":40,"lower":42,"upper":42,"extra_min":2,"extra_max":2},{"k":26,"free":34,"lower":36,"upper":36,"extra_min":2,"extra_max":2},{"k":27,"free":31,"lower":31,"upper":31,"extra_min":0,"extra_max":0},{"k":28,"free":28,"lower":28,"upper":28,"extra_min":0,"extra_max":0},{"k":29,"free":25,"lower":25,"upper":25,"extra_min":0,"extra_max":0},{"k":30,"free":22,"lower":22,"upper":22,"extra_min":0,"extra_max":0},{"k":31,"free":19,"lower":19,"upper":19,"extra_min":0,"extra_max":0},{"k":32,"free":16,"lower":16,"upper":16,"extra_min":0,"extra_max":0},{"k":33,"free":15,"lower":15,"upper":15,"extra_min":0,"extra_max":0},{"k":34,"free":14,"lower":14,"upper":14,"extra_min":0,"extra_max":0},{"k":35,"free":13,"lower":13,"upper":13,"extra_min":0,"extra_max":0},{"k":36,"free":12,"lower":12,"upper":12,"extra_min":0,"extra_max":0},{"k":37,"free":11,"lower":11,"upper":11,"extra_min":0,"extra_max":0},{"k":38,"free":10,"lower":10,"upper":10,"extra_min":0,"extra_max":0},{"k":39,"free":9,"lower":9,"upper":9,"extra_min":0,"extra_max":0},{"k":40,"free":8,"lower":8,"upper":8,"extra_min":0,"extra_max":0},{"k":41,"free":7,"lower":7,"upper":7,"extra_min":0,"extra_max":0},{"k":42,"free":6,"lower":6,"upper":6,"extra_min":0,"extra_max":0},{"k":43,"free":5,"lower":5,"upper":5,"extra_min":0,"extra_max":0},{"k":44,"free":4,"lower":4,"upper":4,"extra_min":0,"extra_max":0},{"k":45,"free":3,"lower":3,"upper":3,"extra_min":0,"extra_max":0},{"k":46,"free":2,"lower":2,"upper":2,"extra_min":0,"extra_max":0},{"k":47,"free":1,"lower":1,"upper":1,"extra_min":0,"extra_max":0},{"k":48,"free":0,"lower":0,"upper":0,"extra_min":0,"extra_max":0}];
-function isoSpan(lo,hi){
-  return num(lo)+(lo===hi?'':'~'+num(hi));
-}
+const ISO48=[{"k":1,"free":100662,"lower":100662,"upper":100662,"extra_min":0,"extra_max":0},{"k":2,"free":28805,"lower":28871,"upper":28871,"extra_min":66,"extra_max":66},{"k":3,"free":12997,"lower":13146,"upper":13146,"extra_min":149,"extra_max":149},{"k":4,"free":7328,"lower":7560,"upper":7560,"extra_min":232,"extra_max":232},{"k":5,"free":4501,"lower":4623,"upper":4623,"extra_min":122,"extra_max":122},{"k":6,"free":2867,"lower":2992,"upper":2992,"extra_min":125,"extra_max":125},{"k":7,"free":1889,"lower":2042,"upper":2042,"extra_min":153,"extra_max":153},{"k":8,"free":1359,"lower":1474,"upper":1474,"extra_min":115,"extra_max":115},{"k":9,"free":992,"lower":1103,"upper":1103,"extra_min":111,"extra_max":111},{"k":10,"free":714,"lower":804,"upper":804,"extra_min":90,"extra_max":90},{"k":11,"free":523,"lower":599,"upper":599,"extra_min":76,"extra_max":76},{"k":12,"free":407,"lower":465,"upper":465,"extra_min":58,"extra_max":58},{"k":13,"free":327,"lower":370,"upper":370,"extra_min":43,"extra_max":43},{"k":14,"free":265,"lower":302,"upper":302,"extra_min":37,"extra_max":37},{"k":15,"free":219,"lower":242,"upper":242,"extra_min":23,"extra_max":23},{"k":16,"free":178,"lower":195,"upper":195,"extra_min":17,"extra_max":17},{"k":17,"free":147,"lower":162,"upper":162,"extra_min":15,"extra_max":15},{"k":18,"free":123,"lower":135,"upper":135,"extra_min":12,"extra_max":12},{"k":19,"free":102,"lower":111,"upper":111,"extra_min":9,"extra_max":9},{"k":20,"free":87,"lower":92,"upper":92,"extra_min":5,"extra_max":5},{"k":21,"free":73,"lower":77,"upper":77,"extra_min":4,"extra_max":4},{"k":22,"free":62,"lower":66,"upper":66,"extra_min":4,"extra_max":4},{"k":23,"free":52,"lower":56,"upper":56,"extra_min":4,"extra_max":4},{"k":24,"free":46,"lower":48,"upper":48,"extra_min":2,"extra_max":2},{"k":25,"free":40,"lower":42,"upper":42,"extra_min":2,"extra_max":2},{"k":26,"free":34,"lower":36,"upper":36,"extra_min":2,"extra_max":2},{"k":27,"free":31,"lower":31,"upper":31,"extra_min":0,"extra_max":0},{"k":28,"free":28,"lower":28,"upper":28,"extra_min":0,"extra_max":0},{"k":29,"free":25,"lower":25,"upper":25,"extra_min":0,"extra_max":0},{"k":30,"free":22,"lower":22,"upper":22,"extra_min":0,"extra_max":0},{"k":31,"free":19,"lower":19,"upper":19,"extra_min":0,"extra_max":0},{"k":32,"free":16,"lower":16,"upper":16,"extra_min":0,"extra_max":0},{"k":33,"free":15,"lower":15,"upper":15,"extra_min":0,"extra_max":0},{"k":34,"free":14,"lower":14,"upper":14,"extra_min":0,"extra_max":0},{"k":35,"free":13,"lower":13,"upper":13,"extra_min":0,"extra_max":0},{"k":36,"free":12,"lower":12,"upper":12,"extra_min":0,"extra_max":0},{"k":37,"free":11,"lower":11,"upper":11,"extra_min":0,"extra_max":0},{"k":38,"free":10,"lower":10,"upper":10,"extra_min":0,"extra_max":0},{"k":39,"free":9,"lower":9,"upper":9,"extra_min":0,"extra_max":0},{"k":40,"free":8,"lower":8,"upper":8,"extra_min":0,"extra_max":0},{"k":41,"free":7,"lower":7,"upper":7,"extra_min":0,"extra_max":0},{"k":42,"free":6,"lower":6,"upper":6,"extra_min":0,"extra_max":0},{"k":43,"free":5,"lower":5,"upper":5,"extra_min":0,"extra_max":0},{"k":44,"free":4,"lower":4,"upper":4,"extra_min":0,"extra_max":0},{"k":45,"free":3,"lower":3,"upper":3,"extra_min":0,"extra_max":0},{"k":46,"free":2,"lower":2,"upper":2,"extra_min":0,"extra_max":0},{"k":47,"free":1,"lower":1,"upper":1,"extra_min":0,"extra_max":0},{"k":48,"free":0,"lower":0,"upper":0,"extra_min":0,"extra_max":0}];
+const ISO_PRIOR={"4":[7396,7560],"5":[4512,4623],"6":[2931,2992],"7":[1932,2042],"8":[1408,1474],"9":[1031,1103],"10":[751,804],"11":[545,599]};
 function initIsolation48($){
   const picker=$('iso-k'),slider=$('iso-slider'),filter=$('iso-filter');
   picker.innerHTML=ISO48.map(r=>'<option value="'+r.k+'">'+r.k+'군</option>').join('');
+  function firstCell(r){
+    return '<tr'+(r.k===Number(picker.value)?' class="selected" aria-current="true"':'')+'><th scope="row" class="n">'+r.k+'군</th>';
+  }
+  const plus=n=>(n>0?'+':'')+num(n);
   function table(){
     const rows=ISO48.filter(r=>{
-      if(filter.value==='range')return r.lower!==r.upper;
       if(filter.value==='conflict')return r.extra_min>0;
       if(filter.value==='same')return r.extra_max===0;
       return true;
     });
-    $('iso-all-rows').innerHTML=rows.map(r=>{
-      const selected=r.k===Number(picker.value),exact=r.lower===r.upper;
-      return '<tr'+(selected?' class="selected" aria-current="true"':'')+'><th scope="row" class="n">'+r.k+'군</th>'+
-        '<td class="r">'+num(r.free)+'</td><td class="r">'+isoSpan(r.lower,r.upper)+'</td>'+
-        '<td class="r">'+(r.extra_min>0?'+':'')+isoSpan(r.extra_min,r.extra_max)+'</td>'+
-        (exact?'<td class="n">확정</td>':'<td class="n interval">범위</td>')+'</tr>';
-    }).join('');
+    $('iso-all-rows').innerHTML=rows.map(r=>firstCell(r)+
+      '<td class="r">'+num(r.free)+'</td><td class="r">'+num(r.lower)+'</td>'+
+      '<td class="r">'+plus(r.extra_min)+'</td><td class="n">'+(r.extra_min>0?'충돌':'동시 달성')+'</td></tr>').join('');
     $('iso-count').textContent=rows.length+'건 표시';
   }
   function show(value){
-    const r=ISO48[Number(value)-1],exact=r.lower===r.upper;
+    const r=ISO48[Number(value)-1];
     picker.value=slider.value=String(r.k);
+    $('iso-history-rows').innerHTML=ISO48.filter(row=>ISO_PRIOR[row.k]).map(row=>{
+      const [oldLower,oldUpper]=ISO_PRIOR[row.k];
+      return firstCell(row)+'<td class="r">'+num(oldLower)+'~'+num(oldUpper)+'</td><td class="r">'+num(row.lower)+'</td>'+
+        '<td class="r">'+plus(row.lower-oldLower)+'</td><td class="r">'+num(row.free)+'</td>'+
+        '<td class="r">'+plus(row.extra_min)+'</td></tr>';
+    }).join('');
     slider.setAttribute('aria-valuetext',r.k+'군');
     $('iso-free').textContent=num(r.free)+'쌍';
-    $('iso-cost').textContent=isoSpan(r.lower,r.upper)+'쌍';
-    $('iso-extra').textContent=(r.extra_min>0?'+':'')+isoSpan(r.extra_min,r.extra_max)+'쌍';
+    $('iso-cost').textContent=num(r.lower)+'쌍';
+    $('iso-extra').textContent=plus(r.extra_min)+'쌍';
     const prefix=r.k+'군 · ',extra=num(r.extra_min)+'쌍';
     const reading=$('iso-reading');
-    reading.className=exact?'exact':'range';
-    if(!exact){
-      reading.textContent=prefix+'적어도 '+extra+'을 더 남겨야 합니다. '+num(r.upper)+'쌍인 배치를 확인했고, 하한과 상한의 차이는 '+num(r.upper-r.lower)+'쌍입니다.';
-    }else if(r.extra_min>0){
+    if(r.extra_min>0){
       reading.textContent=prefix+'초기에 '+extra+'을 더 남기는 배치로 48구획에서 완전히 분리할 수 있습니다. 이보다 적게 남기는 배치로는 불가능합니다.';
     }else{
       reading.textContent=prefix+'초기 비적합을 최소화하면서 48구획에서 완전히 분리할 수 있습니다.';
@@ -695,7 +706,7 @@ function initIsolation48($){
   picker.onchange=()=>show(picker.value);
   slider.oninput=()=>show(slider.value);
   filter.onchange=table;
-  show(12);
+  show(4);
 }
 
 if(typeof document!=='undefined'){

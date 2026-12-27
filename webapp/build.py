@@ -17,6 +17,13 @@ from ccn.followup import event_rows  # noqa: E402
 
 ORDER = ["R1", "G", "R3", "F", "T", "E", "C", "R4", "R2", "UR"]
 
+# Immutable historical intervals, followup/isolation/results48.csv at 605e4e0.
+# Current bounds always come from the CSV in the working tree.
+ISO_PRIOR = {
+    4: (7396, 7560), 5: (4512, 4623), 6: (2931, 2992), 7: (1932, 2042),
+    8: (1408, 1474), 9: (1031, 1103), 10: (751, 804), 11: (545, 599),
+}
+
 
 def isolation_results(paper):
     """Validate the new table against the unrestricted values in Appendix B."""
@@ -32,9 +39,13 @@ def isolation_results(paper):
         if not (int(paper[str(k)][0].replace(",", "")) == free <= lower <= upper
                 and (a, b) == (lower - free, upper - free)):
             raise ValueError(f"Inconsistent costs in results48.csv, K={k}")
-    # The interpretation in the page must be revised when either set changes.
+        if k in ISO_PRIOR:
+            old_lower, old_upper = ISO_PRIOR[k]
+            if lower < old_lower or upper != old_upper:
+                raise ValueError(f"Review the historical comparison, K={k}")
+    # All conditional optima are now proved. Do not silently publish an older CSV.
     if ([r["k"] for r in rows if r["extra_min"] > 0] != list(range(2, 27)) or
-            [r["k"] for r in rows if r["lower"] != r["upper"]] != list(range(4, 12))):
+            any(r["lower"] != r["upper"] for r in rows)):
         raise ValueError("Update the interpretation of the 48-compartment results")
     return rows
 
@@ -86,7 +97,7 @@ def build():
                  __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values,
                  __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints, __RG_EVENTS__=events,
                  __ISO_ROWS__=[r for r in isolation if 12 <= r["k"] <= 21],
-                 __ISO48__=isolation, __SIX_CASES__=scenarios)
+                 __ISO48__=isolation, __ISO_PRIOR__=ISO_PRIOR, __SIX_CASES__=scenarios)
     for key, value in parts.items():
         if html.count(key) != 1:
             raise ValueError(key)
