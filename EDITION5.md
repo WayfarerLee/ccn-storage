@@ -1,5 +1,9 @@
 # 제5판 공개 검산 안내
 
+**[연속 축소와 2차 격리, CAMEO 5,500회 재현](followup/README_KO.md)** · [Table 4.40~4.48](followup/manuscript/index.csv)
+
+설치 후 저장소 루트에서 `python -B followup/reproduce.py`를 실행합니다. 공개 입력으로 두 연구를 다시 계산하고 추가한 표 9개를 대조합니다. 저장된 표만 확인하려면 `--tables-only`를 붙입니다. 아래의 이전 연구 검산과 별도입니다.
+
 [주장별 색인](CLAIMS.csv) · [사건 검색](https://wayfarerlee.github.io/ccn-storage/#tab=4) · [기존 증명 안내](REVIEW.md)
 
 ## 실행

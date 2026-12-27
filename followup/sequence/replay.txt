@@ -1,0 +1,184 @@
+PASS source fingerprints 9
+PASS -c
+  PASS 48-cell comparison bounds [66, 56, 48, 42, 36]
+Checking archived results
+PASS 48 movement minima. K23 fixed transfers: 41 moves, 151 pre-isolation pairs, 48 cells, 0 final pairs.
+PASS alternate_proof.py
+  PASS independent source reconstruction, 767 records, 100662 edges, 17 unmergeable singleton groups
+  PASS k=32..48: singleton argument excludes L
+  PASS all 48 endpoints, one path, M=L+1 at k=18..48 and M=L+2 at k=1..17
+PASS check_paths.py
+  PASS public ratings: 767 records, 100662 I and 69169 C pairs
+    tie diagnostic free 43 -> 42 parent first 2 inner range 0 1 total-only optimum 2 delta 0
+    tie diagnostic free 41 -> 40 parent first 261 inner range 0 1 total-only optimum 261 delta 0
+    tie diagnostic free 38 -> 37 parent first 297 inner range 0 1 total-only optimum 297 delta 0
+    tie diagnostic free 33 -> 32 parent first 301 inner range 0 1 total-only optimum 301 delta 0
+    tie diagnostic free 31 -> 30 parent first 232 inner range 2 3 total-only optimum 234 delta 0
+    tie diagnostic free 30 -> 29 parent first 275 inner range 0 2 total-only optimum 275 delta 0
+    tie diagnostic free 29 -> 28 parent first 229 inner range 2 2 total-only optimum 230 delta 1
+    tie diagnostic free 28 -> 27 parent first 265 inner range 0 2 total-only optimum 265 delta 0
+    tie diagnostic free 21 -> 20 parent first 83 inner range 1 4 total-only optimum 84 delta 0
+  PASS free rows 49 parent 9169 inner 1167 total 10336
+    sum of optimal inner moves over tied parent choices ranges from 1167 to 1179 total-first optimum 10335 lower by 1
+    tie diagnostic cert48 43 -> 42 parent first 2 inner range 0 1 total-only optimum 2 delta 0
+    tie diagnostic cert48 41 -> 40 parent first 261 inner range 0 1 total-only optimum 261 delta 0
+    tie diagnostic cert48 38 -> 37 parent first 297 inner range 0 1 total-only optimum 297 delta 0
+    tie diagnostic cert48 33 -> 32 parent first 301 inner range 0 1 total-only optimum 301 delta 0
+    tie diagnostic cert48 31 -> 30 parent first 232 inner range 2 3 total-only optimum 234 delta 0
+    tie diagnostic cert48 30 -> 29 parent first 275 inner range 0 2 total-only optimum 275 delta 0
+    tie diagnostic cert48 29 -> 28 parent first 229 inner range 2 2 total-only optimum 230 delta 1
+    tie diagnostic cert48 28 -> 27 parent first 265 inner range 0 2 total-only optimum 265 delta 0
+    tie diagnostic cert48 19 -> 18 parent first 426 inner range 8 9 total-only optimum 434 delta 0
+    tie diagnostic cert48 13 -> 12 parent first 302 inner range 49 49 total-only optimum 346 delta 5
+  PASS cert48 rows 38 parent 7273 inner 268 total 7541
+    sum of optimal inner moves over tied parent choices ranges from 268 to 278 total-first optimum 7535 lower by 6
+  PASS hub rows 49 parent 634 inner 0 total 634
+  PASS small rows 49 parent 1563 inner 0 total 1563
+  PASS edge rows 49 parent 1506 inner 0 total 1506
+  PASS stop40 rows 10 parent 10 inner 0 total 10
+  PASS stop32 rows 18 parent 18 inner 0 total 18
+  PASS stop27 rows 23 parent 28 inner 0 total 28
+  PASS stop26 rows 24 parent 30 inner 0 total 30
+  PASS stop24 rows 26 parent 34 inner 0 total 34
+  PASS stop23 rows 27 parent 41 inner 0 total 41
+  PASS stop20 rows 30 parent 75 inner 0 total 75
+  PASS stop16 rows 34 parent 148 inner 0 total 148
+  PASS stop15 rows 35 parent 170 inner 0 total 170
+  PASS stop12 rows 38 parent 240 inner 0 total 240
+  PASS stop10 rows 40 parent 290 inner 0 total 290
+  PASS stop7 rows 43 parent 377 inner 0 total 377
+  PASS stop5 rows 45 parent 442 inner 0 total 442
+  PASS stop3 rows 47 parent 521 inner 0 total 521
+  PASS stop2 rows 48 parent 572 inner 0 total 572
+  PASS all 722 saved path rows, 48 destinations and 2304 cell plans
+  PASS 1128 closure states after common K49 and K48 starts, 1536 candidate replays
+  PASS 26198 assignment calls including singleton blocks, exact integer dual check for nontrivial assignments
+PASS verify_baseline.py
+  PASS 46 fixed denominator decreases and K=3 CHI counterexample
+  PASS 767 records, 49 layouts, 1225 groups, 1222 clique and 3 odd-cycle bounds, 0 incompatible pairs in final cells
+  PASS 19600 direct merges, 5 exact next layouts, 16 matching next costs, 32 strictly higher costs
+  PASS 46 one-cell comparisons, incompatible count fell in all 46 cases, 12 higher mean CHI, 3 higher maximum CHI
+PASS check_cap23.py
+  PASS cap 3 lower = feasible I 347 distinct subset tests 629 moves 41 post I 0
+  PASS cap 4 lower = feasible I 274 distinct subset tests 1363 moves 41 post I 0
+  PASS cap 5 lower = feasible I 224 distinct subset tests 2967 moves 41 post I 0
+  PASS cap 6 lower = feasible I 186 distinct subset tests 4374 moves 41 post I 0
+  PASS cap 7 lower = feasible I 170 distinct subset tests 2995 moves 41 post I 0
+  PASS cap 8 lower = feasible I 158 distinct subset tests 5947 moves 41 post I 0
+  PASS cap 9 lower = feasible I 151 distinct subset tests 635 moves 41 post I 0
+  PASS 7 conditional bounds, 182 transitions, fixed 48-cell partition and fixed 23 recipients
+PASS trace.py
+  PASS 2120 record changes, 260 steps, 880 single pair tests at K23
+PASS check_target.py
+  PASS 23 destinations and 304704 integer dual constraints, lower 151
+  PASS direct56 moves 478 I 56 C before 6052 C after 5736
+  PASS align56 moves 215 I 56 C before 10054 C after 9827
+  PASS pair56 moves 223 I 56 C before 10054 C after 9827
+  PASS low_move moves 215 I 56 C before 8859 C after 8637
+  PASS no_more_C moves 282 I 56 C before 5305 C after 4951
+  PASS low_C moves 436 I 56 C before 3158 C after 3087
+  PASS options 24
+  PASS all 183 fixed-cell choices and 287 optimal conditional scores
+Regenerating from root inputs
+Generated regenerate.py
+Generated lower.py
+  PASS 48 lower bounds, based on initial K49, at most 48 total final cells from K48, 0 final incompatible edges.
+Generated paths.py
+Generated align23.py
+  PASS start -> cells 186 cells -> final 29 final I 0
+Generated target23.py
+  PASS slot lower bound 151, 23 destinations with integral dual certificates; W fixed, 25 lightest labels closed, indivisible, no repeat moves.
+Generated trade.py
+  PASS candidates 71 nondominated within search 24
+Generated cap23.py
+Generated trace.py
+  PASS 2120 record changes, 260 steps, 880 single pair tests at K23
+Generated check_target.py
+  PASS 23 destinations and 304704 integer dual constraints, lower 151
+  PASS direct56 moves 478 I 56 C before 6052 C after 5736
+  PASS align56 moves 215 I 56 C before 10054 C after 9827
+  PASS pair56 moves 223 I 56 C before 10054 C after 9827
+  PASS low_move moves 215 I 56 C before 8859 C after 8637
+  PASS no_more_C moves 282 I 56 C before 5305 C after 4951
+  PASS low_C moves 436 I 56 C before 3158 C after 3087
+  PASS options 24
+  PASS all 183 fixed-cell choices and 287 optimal conditional scores
+PASS 48 movement minima. K23 fixed transfers: 41 moves, 151 pre-isolation pairs, 48 cells, 0 final pairs.
+PASS alternate_proof.py
+  PASS independent source reconstruction, 767 records, 100662 edges, 17 unmergeable singleton groups
+  PASS k=32..48: singleton argument excludes L
+  PASS all 48 endpoints, one path, M=L+1 at k=18..48 and M=L+2 at k=1..17
+PASS verify_baseline.py
+  PASS 46 fixed denominator decreases and K=3 CHI counterexample
+  PASS 767 records, 49 layouts, 1225 groups, 1222 clique and 3 odd-cycle bounds, 0 incompatible pairs in final cells
+  PASS 19600 direct merges, 5 exact next layouts, 16 matching next costs, 32 strictly higher costs
+  PASS 46 one-cell comparisons, incompatible count fell in all 46 cases, 12 higher mean CHI, 3 higher maximum CHI
+PASS check_paths.py
+  PASS public ratings: 767 records, 100662 I and 69169 C pairs
+    tie diagnostic free 43 -> 42 parent first 2 inner range 0 1 total-only optimum 2 delta 0
+    tie diagnostic free 41 -> 40 parent first 261 inner range 0 1 total-only optimum 261 delta 0
+    tie diagnostic free 38 -> 37 parent first 297 inner range 0 1 total-only optimum 297 delta 0
+    tie diagnostic free 33 -> 32 parent first 301 inner range 0 1 total-only optimum 301 delta 0
+    tie diagnostic free 31 -> 30 parent first 232 inner range 2 3 total-only optimum 234 delta 0
+    tie diagnostic free 30 -> 29 parent first 275 inner range 0 2 total-only optimum 275 delta 0
+    tie diagnostic free 29 -> 28 parent first 229 inner range 2 2 total-only optimum 230 delta 1
+    tie diagnostic free 28 -> 27 parent first 265 inner range 0 2 total-only optimum 265 delta 0
+    tie diagnostic free 21 -> 20 parent first 83 inner range 1 4 total-only optimum 84 delta 0
+  PASS free rows 49 parent 9169 inner 1167 total 10336
+    sum of optimal inner moves over tied parent choices ranges from 1167 to 1179 total-first optimum 10335 lower by 1
+    tie diagnostic cert48 43 -> 42 parent first 2 inner range 0 1 total-only optimum 2 delta 0
+    tie diagnostic cert48 41 -> 40 parent first 261 inner range 0 1 total-only optimum 261 delta 0
+    tie diagnostic cert48 38 -> 37 parent first 297 inner range 0 1 total-only optimum 297 delta 0
+    tie diagnostic cert48 33 -> 32 parent first 301 inner range 0 1 total-only optimum 301 delta 0
+    tie diagnostic cert48 31 -> 30 parent first 232 inner range 2 3 total-only optimum 234 delta 0
+    tie diagnostic cert48 30 -> 29 parent first 275 inner range 0 2 total-only optimum 275 delta 0
+    tie diagnostic cert48 29 -> 28 parent first 229 inner range 2 2 total-only optimum 230 delta 1
+    tie diagnostic cert48 28 -> 27 parent first 265 inner range 0 2 total-only optimum 265 delta 0
+    tie diagnostic cert48 19 -> 18 parent first 426 inner range 8 9 total-only optimum 434 delta 0
+    tie diagnostic cert48 13 -> 12 parent first 302 inner range 49 49 total-only optimum 346 delta 5
+  PASS cert48 rows 38 parent 7273 inner 268 total 7541
+    sum of optimal inner moves over tied parent choices ranges from 268 to 278 total-first optimum 7535 lower by 6
+  PASS hub rows 49 parent 634 inner 0 total 634
+  PASS small rows 49 parent 1563 inner 0 total 1563
+  PASS edge rows 49 parent 1506 inner 0 total 1506
+  PASS stop40 rows 10 parent 10 inner 0 total 10
+  PASS stop32 rows 18 parent 18 inner 0 total 18
+  PASS stop27 rows 23 parent 28 inner 0 total 28
+  PASS stop26 rows 24 parent 30 inner 0 total 30
+  PASS stop24 rows 26 parent 34 inner 0 total 34
+  PASS stop23 rows 27 parent 41 inner 0 total 41
+  PASS stop20 rows 30 parent 75 inner 0 total 75
+  PASS stop16 rows 34 parent 148 inner 0 total 148
+  PASS stop15 rows 35 parent 170 inner 0 total 170
+  PASS stop12 rows 38 parent 240 inner 0 total 240
+  PASS stop10 rows 40 parent 290 inner 0 total 290
+  PASS stop7 rows 43 parent 377 inner 0 total 377
+  PASS stop5 rows 45 parent 442 inner 0 total 442
+  PASS stop3 rows 47 parent 521 inner 0 total 521
+  PASS stop2 rows 48 parent 572 inner 0 total 572
+  PASS all 722 saved path rows, 48 destinations and 2304 cell plans
+  PASS 1128 closure states after common K49 and K48 starts, 1536 candidate replays
+  PASS 26198 assignment calls including singleton blocks, exact integer dual check for nontrivial assignments
+PASS check_cap23.py
+  PASS cap 3 lower = feasible I 347 distinct subset tests 629 moves 41 post I 0
+  PASS cap 4 lower = feasible I 274 distinct subset tests 1363 moves 41 post I 0
+  PASS cap 5 lower = feasible I 224 distinct subset tests 2967 moves 41 post I 0
+  PASS cap 6 lower = feasible I 186 distinct subset tests 4374 moves 41 post I 0
+  PASS cap 7 lower = feasible I 170 distinct subset tests 2995 moves 41 post I 0
+  PASS cap 8 lower = feasible I 158 distinct subset tests 5947 moves 41 post I 0
+  PASS cap 9 lower = feasible I 151 distinct subset tests 635 moves 41 post I 0
+  PASS 7 conditional bounds, 182 transitions, fixed 48-cell partition and fixed 23 recipients
+PASS trace.py
+  PASS 2120 record changes, 260 steps, 880 single pair tests at K23
+PASS check_target.py
+  PASS 23 destinations and 304704 integer dual constraints, lower 151
+  PASS direct56 moves 478 I 56 C before 6052 C after 5736
+  PASS align56 moves 215 I 56 C before 10054 C after 9827
+  PASS pair56 moves 223 I 56 C before 10054 C after 9827
+  PASS low_move moves 215 I 56 C before 8859 C after 8637
+  PASS no_more_C moves 282 I 56 C before 5305 C after 4951
+  PASS low_C moves 436 I 56 C before 3158 C after 3087
+  PASS options 24
+  PASS all 183 fixed-cell choices and 287 optimal conditional scores
+Comparison after LF normalization: 26 of 26 identical. Differences: []
+PASS public sequential study. Model comparison only. No physical storage approval.

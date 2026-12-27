@@ -1,0 +1,8 @@
+﻿scope,n,repeats,rep,metric,reference,observed,comparison,K0
+all,100,500,66,plan_I,fixed_I,49.0,48.0,21
+all,100,500,117,plan_I,fixed_I,37.0,35.0,19
+all,100,500,132,plan_I,fixed_I,30.0,28.0,23
+all,100,500,167,plan_I,fixed_I,41.0,39.0,20
+all,100,500,259,plan_I,fixed_I,41.0,40.0,21
+all,100,500,117,plan_I,expected_I,37.0,36.5,19
+novel,300,500,370,U,G,42.0,41.0,41

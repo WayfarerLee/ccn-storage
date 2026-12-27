@@ -1,0 +1,31 @@
+{
+  "source": {
+    "design.json": "604493e144421e4aab62d29b12c401a462aabe579bcc03b39a2b329d62c34d2b",
+    "population.csv": "8fd3cdfbf1836986707be64ff72b735b8659d9b8f57e389fc7487894c2a8e45b",
+    "rules.csv": "fe76d3f5879d3e27d87701ea0378f216143778a956e51f711c60fa9f92bdcc94",
+    "simulate.py": "b98601ac2ab6ccb726cad2babb5b0e91de75419461b4b767022bd580abfc9536",
+    "check_trials.py": "f7bd587ba6fb0ebb5c255ceddddc0eaf483c894534d37cfe6d99bff6b0a2e67e",
+    "refine.py": "6eaf6a8d081410cc588a3d89265e31ab9d7cea9dc2a4f509259e7aa17c457a57",
+    "check_minimum.py": "0e6679ee326be2202c4edcd8091a107106b3e4ef408b7d776fcecac1a9af3800",
+    "matched.py": "3cef1aae9ca63e08fecf1504489f8f7504b15a04c3eb57d74e3565ec12a36fdd",
+    "sensitivity.py": "9e5688193086341f997402a2969c0b47b6d91cdfeb7846212c204e703f06de21",
+    "summarize.py": "0141469ca6f57cb41e296d35099f0f2b1f5b82016f69aa3d631666fe18269d62"
+  },
+  "results": {
+    "trials.jsonl": "ba1df0199349ec7350d8c64c48490a01bf0aee23ccef4363644ea94482b71921",
+    "metrics.csv": "bceab7439c53a02e9b2ce6685dfff0341a734047ee5fa00cfd6fc8dc67d67c76",
+    "refined.jsonl": "35229638cc7ff9b6c46a6e7fe0e41b2154511362b7929db27507a615af916fdd",
+    "noncolor.jsonl": "4e758b4f9517304c603eda1294486918519a90bf2aea0218476fcf433919aacf",
+    "minimum.csv": "c9df39f19f1320d7c0a92d0bb17bec411c9d694c32c3123df372a0e51a85d818",
+    "matched.csv": "9fe9bf59aac5030d81bd5b5f5aa8e2a7619a99f4fe325f99211b416a1ed95b3a",
+    "minimum_start.csv": "68c1405087da7abd18ac830021000216f902265b8a216701854218babe66babb",
+    "summary.csv": "1ffc1cfb9e5fcbc3930ab20f0cce33c242d6d803c883a8f72aaf62d3d53e7130",
+    "statistics.csv": "58d051361036cc6b5616d8d4e43742dea48613a6342d889e45eabd8319971ff7",
+    "rates.csv": "d5b58268a8c6fe4715e127f2517a4e65c3d59a7c6b7dee1fe90bd35840ca8746",
+    "exceptions.csv": "313bf4ac04ed13bdb9a4a31d3211e084ab995cacec0c3542350fe090b36f2a1c",
+    "populations.csv": "dc2f742d181ca11c93d0df2fc47649738d286716c8cfd1b70ea1e8dcfb08c78b",
+    "K0_histogram.csv": "a9a1c7118ae2d17367393994cd21c75fa62f0cb998cdd34761f5fe54fd387bf3",
+    "convergence.csv": "1d2de5b4074b0df3231457bc3489b114e29f705293519079a3b42b24e5120a37",
+    "examples.jsonl": "21e62c757732d3cf997b491a897aad8217660b0bde779372c6153200085b7f71"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": "ccn-local-v1",
+  "sampling": "iid repeated SRSWOR of card positions sorted by RG profile. one-based rep. No profile or pair as independent unit.",
+  "arms": [
+    [
+      "all",
+      300,
+      2500
+    ],
+    [
+      "all",
+      100,
+      500
+    ],
+    [
+      "all",
+      500,
+      500
+    ],
+    [
+      "all",
+      767,
+      500
+    ],
+    [
+      "strict",
+      300,
+      500
+    ],
+    [
+      "novel",
+      300,
+      500
+    ],
+    [
+      "holdout",
+      300,
+      500
+    ]
+  ],
+  "primary": "all/300: share of samples where a CCN recipient plan has lower pre-isolation I than filling the smallest current surviving parent, same number of moves and cells.",
+  "secondary": [
+    "clique and coloring agreement",
+    "zero-I cell count compared with random-order first fit",
+    "post-C",
+    "hub contrast",
+    "movement and pre-I at half the starting cells rounded up",
+    "survivor load and child concentration",
+    "cap4 constrained CCN contrast"
+  ],
+  "limit": "No tuning of sample size after results. K bound equality certified by witnesses only. These are generated inventories, not sites."
+}

@@ -1,6 +1,10 @@
 # 주장마다 확인하는 방법
 
-논문의 주요 주장을 어떤 근거로, 어떤 명령으로 확인하는지 정리했습니다. 표 번호와 대조 기준은 이 커밋의 `expected/tables.json` 및 `expected/text.json`입니다. 심사자가 사용한 커밋과 원고 판본을 함께 기록합니다.
+**[연속 축소와 2차 격리, CAMEO 5,500회 재현](followup/README_KO.md)** · [Table 4.40~4.48](followup/manuscript/index.csv)
+
+설치 후 저장소 루트에서 `python -B followup/reproduce.py`를 실행합니다. 공개 입력으로 두 연구를 다시 계산하고 추가한 표 9개를 대조합니다. 저장된 표만 확인하려면 `--tables-only`를 붙입니다. 아래의 이전 연구 검산과 별도입니다.
+
+논문의 주요 주장을 어떤 근거로, 어떤 명령으로 확인하는지 정리했습니다. 이전 판의 표 번호와 대조 기준은 이 커밋의 `expected/tables.json` 및 `expected/text.json`입니다. 심사자가 사용한 커밋과 원고 판본을 함께 기록합니다.
 
 **후속 검산**은 `python -m ccn.followup`으로 실행합니다. [Table 4.8의 네 사건](followup/events/README.md)을 더해 449·851·0건이 됐습니다. `results/rg48_latest.csv`의 세 판본을 나란히 비교합니다. [48구획 조건과 초기 12~21군](followup/isolation/README.md), [두 배치의 64개 판정 시나리오](followup/sensitivity/README.md)도 함께 확인합니다. 기존 전제까지 검산하려면 [전체 명령](EDITION5.md)을 사용합니다.
 

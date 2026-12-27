@@ -1,0 +1,10 @@
+﻿table,title,source,csv
+Table 4.40,23군까지의 연속 축소와 내부 구획의 유지,followup/sequence/01_paths/steps23.csv | followup/sequence/01_paths/movement_bounds.csv,followup/manuscript/4.40.csv
+Table 4.41,동일한 48구획 조건에서 23군에 도달하는 경로의 비교,followup/sequence/01_paths/steps23.csv | followup/sequence/01_paths/moves23.csv,followup/manuscript/4.41.csv
+Table 4.42,누적 이동 41건의 고정 배치에서 군별 칸 수 한도와 비적합 쌍,followup/sequence/01_paths/cap23.json | followup/sequence/01_paths/cap23_paths.csv,followup/manuscript/4.42.csv
+Table 4.43,23군에서 추가 칸 수에 따른 잔류 비적합 쌍,followup/sequence/01_paths/all_budgets23.csv | followup/sequence/01_paths/budget23.csv,followup/manuscript/4.43.csv
+Table 4.44,CAMEO 카드의 표집 범위와 비적합 관계,followup/random/population.csv | followup/random/populations.csv,followup/manuscript/4.44.csv
+Table 4.45,재고 구성과 표본 크기에 따른 최소 독립 구획 수,followup/random/summary.csv | followup/random/minimum.csv | followup/random/K0_histogram.csv,followup/manuscript/4.45.csv
+Table 4.46,동일한 이동량에서 도착군 선택에 따른 격리 전 관계의 비교,followup/random/summary.csv | followup/random/metrics.csv,followup/manuscript/4.46.csv
+Table 4.47,주 비교와 군별 구성을 맞춘 사후 대조의 회차별 결과,followup/random/rates.csv | followup/random/matched.csv | followup/random/exceptions.csv,followup/manuscript/4.47.csv
+Table 4.48,최소 구획 수의 증명 방법과 첫 탐색 배치의 수정,followup/random/minimum.csv | followup/random/refined.jsonl | followup/random/noncolor.jsonl,followup/manuscript/4.48.csv

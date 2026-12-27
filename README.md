@@ -1,6 +1,10 @@
 # 화학물질 적합성 네트워크와 분리보관 배치: 자료와 계산
 
-박사학위논문 「불완전한 반응성 정보와 공간 제약하에서 화학물질 적합성 네트워크를 활용한 분리보관 의사결정 연구」의 자료, 계산 프로그램, 최솟값의 증명, 웹앱입니다. 검증 기준은 이 저장소의 `expected/`에 수록한 공개판입니다. 심사 원고와 대조할 때는 원고의 판본과 Git 커밋을 함께 기록해 주십시오.
+**[연속 축소와 2차 격리, CAMEO 5,500회 재현](followup/README_KO.md)** · [Table 4.40~4.48](followup/manuscript/index.csv)
+
+설치 후 저장소 루트에서 `python -B followup/reproduce.py`를 실행합니다. 공개 입력으로 두 연구를 다시 계산하고 추가한 표 9개를 대조합니다. 저장된 표만 확인하려면 `--tables-only`를 붙입니다. 아래의 이전 연구 검산과 별도입니다.
+
+박사학위논문 「불완전한 반응성 정보와 공간 제약하에서 화학물질 적합성 네트워크를 활용한 분리보관 의사결정 연구」의 자료, 계산 프로그램, 최솟값의 증명, 웹앱입니다. 기존 표의 검증 기준은 `expected/`에, 후속 정정과 추가 표의 근거는 `followup/`에 두었습니다. 심사 원고와 대조할 때는 원고의 판본과 Git 커밋을 함께 기록해 주십시오.
 
 **[브라우저에서 바로 검산](https://wayfarerlee.github.io/ccn-storage/#tab=4)** · [물질 조회](https://wayfarerlee.github.io/ccn-storage/) · [English summary](README.en.md) · [주장마다 확인하는 방법](REVIEW.md) · [자료 설명](data/README.md) · [자료의 권리](LICENSE-DATA.md)
 

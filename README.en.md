@@ -1,5 +1,9 @@
 # Chemical compatibility network and segregated storage: data and computations
 
+**[Sequential consolidation, secondary isolation and 5,500 simulated inventories](followup/README_KO.md)** · [Tables 4.40–4.48](followup/manuscript/index.csv)
+
+After installing the pinned requirements, run `python -B followup/reproduce.py` from the repository root. This rebuilds both studies, including all 5,500 simulations from anonymized profile frequencies, and checks nine new tables. Add `--tables-only` for a quick comparison using saved results. The earlier checks below are separate. These simulations evaluate model performance and do not establish physical safety.
+
 Data, programs, optimality proofs and web app for a doctoral dissertation on segregated storage of chemicals under incomplete reactivity information and limited space. The comments, command output and table titles are in Korean; this page explains how to run and read them.
 
 > Research use only. A "compatible" result is not permission to store two chemicals together.

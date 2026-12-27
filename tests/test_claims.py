@@ -18,11 +18,11 @@ class ClaimIndex(unittest.TestCase):
 
     def test_edition_inventory(self):
         self.assertEqual(self.data[0], list(claims.HEADER))
-        self.assertEqual(claims.check(), {"tables": 87, "figures": 21, "calculation_tables": 49,
-                                         "text": 36, "additional": 23, "rows": 167})
+        self.assertEqual(claims.check(), {"tables": 96, "figures": 21, "calculation_tables": 49,
+                                         "text": 36, "additional": 23, "rows": 176})
         self.assertEqual(len(self.items), len(self.by_id))
         for kind, prefix, sizes in [
-            ("표", "Table", zip("12345가나다라마", (5, 7, 21, 39, 1, 3, 2, 3, 3, 3))),
+            ("표", "Table", zip("12345가나다라마", (5, 7, 21, 48, 1, 3, 2, 3, 3, 3))),
             ("그림", "Fig.", zip("1234", (3, 1, 2, 15))),
         ]:
             ids = {f"{prefix} {ch}.{i}" for ch, count in sizes for i in range(1, count + 1)}
@@ -59,6 +59,17 @@ class ClaimIndex(unittest.TestCase):
         self.assertIn("certificates/bounds.json", event[5])
         self.assertEqual(event[6], "python -m ccn.edition5 --workers 8")
         self.assertFalse(any(row[9] == "계산판 대응" for row in self.items if row[8] == "그림"))
+
+    def test_supplement(self):
+        from followup.tables import tables, render
+        data = list(tables())
+        self.assertEqual([i for i, *_ in data], list(range(40, 49)))
+        for i, title, _, body in data:
+            row = self.by_id[f"Table 4.{i}"]
+            self.assertEqual(row[0], title)
+            self.assertEqual(row[9], "통합판 재현")
+            self.assertEqual(render(body), (claims.ROOT / "followup" / "manuscript" / f"4.{i}.csv").read_text(encoding="utf-8-sig"))
+        self.assertEqual(sum(len(line) for *_, body in data for line in body[1:]), 321)
 
     def test_excluded_rows(self):
         ids = {"Table 4.35", "Table 4.36", "Table 4.37", "Fig. 4.15"}

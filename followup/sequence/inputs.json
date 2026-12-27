@@ -1,0 +1,11 @@
+{
+  "data/materials.csv": "d122522e5f3196e018cf2196caf4e0023ce0b24315f5c87f9c070564d9ec02bf",
+  "data/group_pairs.csv": "174920f296348ae8bba0dd801e1f2790cf266559d1bbe18f033e0f3a3a3fcb03",
+  "certificates/allocations/minimum.csv": "bc2e9a847f141f30e3c38716646674c083abc7077c73b97eca4376a18a36629c",
+  "certificates/allocations/one_cell.csv": "fd8a92bd9334c46eb69081da42a20230cae2a4d78ba52b57b829e1311f896034",
+  "certificates/allocations/other.csv": "08da48776347eba612103c15271179ed16748eeb0e51106132987289a87c633e",
+  "certificates/minimum_groups.json": "47a75e1ec73ceb7bd55d015ec545a244117b48a516fa1f4e703ecdfdaebec6e3",
+  "expected/tables.json": "792753f2da7d2b608aafa65551f9b59c9bef94608519522deaa6646e40c90e13",
+  "followup/isolation/witnesses_12_15.csv": "886895aa1aed28e5d3f2fd1e54f286ecf3b40efae1101214c101b6cfcf0a040e",
+  "followup/isolation/witnesses_16_21.csv": "15c9cf9cebe2a54b286cfc8bbde268c030637f396acb0fcfe333891b3b9f82cd"
+}

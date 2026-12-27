@@ -41,7 +41,7 @@ RULE = "data/group_pairs.csv"
 REF = "data/reference_schemes.csv"
 AUX = "tests/test_edition5_analysis.py"
 LOG = "tests/test_edition5_search.py"
-COUNTS = {"1": 5, "2": 7, "3": 21, "4": 39, "5": 1, "가": 3, "나": 2, "다": 3, "라": 3, "마": 3}
+COUNTS = {"1": 5, "2": 7, "3": 21, "4": 48, "5": 1, "가": 3, "나": 2, "다": 3, "라": 3, "마": 3}
 RENUMBER = {"2.5": "2.6", "3.11": "3.15"}
 
 
@@ -206,11 +206,32 @@ def _tables():
     mapping = {RENUMBER.get(k, k): k for k in titles}
     _ensure(len(expected) == len(mapping) == 49 and mapping.keys() == DIRECT.keys()
             and titles.keys() == funcs.keys(), "Public table IDs differ from the edition map")
+    with (ROOT / "followup/manuscript/index.csv").open(encoding="utf-8-sig", newline="") as fp:
+        integrated = {x["table"]: x for x in csv.DictReader(fp)}
+    _ensure(set(integrated) == {f"Table 4.{n}" for n in range(40, 49)}, "Missing supplemental table")
     for chapter, count in COUNTS.items():
         for sequence in range(1, count + 1):
             n = f"{chapter}.{sequence}"
             key = "Table " + n
-            if n in ("4.35", "4.36", "4.37"):
+            if key in integrated:
+                x = integrated[key]
+                scope = {
+                    40: "지정한 49군 출발점과 48구획 조건의 연속 경로",
+                    41: "이동 최소와 격리 전 비적합 최소를 구분. 56쌍 경로의 이동량은 실현값",
+                    42: "첫 48칸, 25개 폐쇄군, 잔류 23군, 묶음 단위 직접 이동에 한정",
+                    43: "모군과 내부 묶음 고정. 각 예산별로 다시 선택",
+                    44: "익명 카드 빈도에서 등급 재계산. 등록번호 원천 대조 제외",
+                    45: "7조건 5500회. 최소 구획의 하한과 실제 배치 대조",
+                    46: "동일 이동량, 격리 전 I와 C. 각 열은 개별 중앙값",
+                    47: "원 실험과 사후 교환. 100장 조건의 반례 포함",
+                    48: "추가 249회는 기존 표본. 75회 배치 수정은 중복",
+                }[sequence]
+                source = DATA if sequence <= 43 else "followup/random/population.csv | followup/random/rules.csv | followup/random/design.json"
+                fn = "followup.sequence.review.main" if sequence <= 43 else "followup.random.review.main"
+                yield _row(x["title"], key, DASH, source, fn + " | followup.tables.tables",
+                           x["source"] + " | " + x["csv"], "python -B followup/reproduce.py",
+                           scope, "표", "통합판 재현")
+            elif n in ("4.35", "4.36", "4.37"):
                 yield _omit(key, "표")
             elif n in DIRECT:
                 k = mapping[n]
@@ -352,7 +373,7 @@ def _additional():
 def rows():
     tables = list(_tables())
     items = [*tables, *_figures(tables), *_facts(), *_additional()]
-    _ensure(len(tables) == 87 and len(FIGURES) == 21, "Edition inventory incomplete")
+    _ensure(len(tables) == 96 and len(FIGURES) == 21, "Edition inventory incomplete")
     _ensure(len({r[1] for r in items}) == len(items), "Duplicate edition locator")
     _ensure(all(len(r) == len(HEADER) and all(r) for r in items), "Incomplete row")
     return items

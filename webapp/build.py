@@ -4,6 +4,8 @@
     python webapp/build.py --check   지금 있는 파일이 다시 만든 것과 같은지 확인한다
 """
 import hashlib
+import csv
+from html import escape
 import json
 import sys
 from pathlib import Path
@@ -14,6 +16,20 @@ from ccn.data import ALTERNATIVE, DATA, GROUPS, MATERIALS, OFFICIAL, PAIR_HAZARD
 from ccn.followup import event_rows, isolation_rows  # noqa: E402
 
 ORDER = ["R1", "G", "R3", "F", "T", "E", "C", "R4", "R2", "UR"]
+
+
+def integrated_tables():
+    output = []
+    for item in table(ROOT / "followup/manuscript/index.csv"):
+        title = escape(item["table"] + " " + item["title"])
+        with (ROOT / item["csv"]).open(encoding="utf-8-sig", newline="") as fp:
+            rows = list(csv.reader(fp))
+        output.append(f'<details><summary>{title}</summary><div style="overflow-x:auto"><table aria-label="{title}">')
+        for i, row in enumerate(rows):
+            tag = "th" if i == 0 else "td"
+            output.append("<tr>" + "".join(f"<{tag}>{escape(value)}</{tag}>" for value in row) + "</tr>")
+        output.append("</table></div></details>")
+    return "\n".join(output)
 
 
 def build():
@@ -53,7 +69,7 @@ def build():
         if html.count(key) != 1:
             raise ValueError(key)
         html = html.replace(key, json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-    return html
+    return html.replace("__INTEGRATED_TABLES__", integrated_tables())
 
 
 if __name__ == "__main__":
