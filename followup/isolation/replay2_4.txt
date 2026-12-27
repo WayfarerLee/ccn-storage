@@ -1,0 +1,16 @@
+PASS witness K=2 free=28805 conditional=28871 cells=48 final=0
+PASS witness K=3 free=12997 conditional=13146 cells=48 final=0
+PASS witness K=4 free=7328 conditional=7560 cells=48 final=0
+PASS K=2 branch=T0752 blocks=153 rules=0 lower=28871 nodes=25570 frontier=1
+PASS K=2 branch=T0798/T0681 blocks=153 rules=7 lower=28871 nodes=22092 frontier=1
+PASS K=2 branch=T0798/T0738 blocks=147 rules=13 lower=28871 nodes=16744 frontier=1
+PASS K=2 conditional=[28871,28871] extra=[66,66]
+PASS K=3 branch=T0752 blocks=153 rules=9 lower=13146 nodes=592507 frontier=1
+PASS K=3 branch=T0798/T0681 blocks=153 rules=3 lower=13146 nodes=410694 frontier=1
+PASS K=3 branch=T0798/T0738 blocks=147 rules=0 lower=13146 nodes=344780 frontier=1
+PASS K=3 conditional=[13146,13146] extra=[149,149]
+PASS K=4 branch=T0752 blocks=153 rules=0 lower=7396 nodes=42604330 frontier=10986
+PASS K=4 branch=T0798/T0681 blocks=153 rules=0 lower=7396 nodes=19657860 frontier=10986
+PASS K=4 branch=T0798/T0738 blocks=147 rules=0 lower=7396 nodes=11836414 frontier=4150
+PASS K=4 conditional=[7396,7560] extra=[68,232]
+PASS original graph only. Unconstrained optimality is checked separately by ccn prove.

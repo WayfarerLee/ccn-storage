@@ -56,6 +56,9 @@ def execute(report, workers, all_checks):
     report["followup"] = json.loads((RESULTS / "followup.json").read_text(encoding="utf-8"))
     if report["followup"]["status"] != "pass":
         raise ValueError("Supplementary proof checks failed")
+    run("followup/isolation/verify48.py", ".", "--workers", str(workers))
+    with (ROOT / "followup/isolation/results48.csv").open(encoding="utf-8-sig") as f:
+        report["isolation48"] = [dict((k, int(v)) for k, v in r.items()) for r in csv.DictReader(f)]
     if all_checks:
         run("-m", "unittest", "-v")
         run("-m", "ccn", "search", "--strict", "--workers", str(workers))

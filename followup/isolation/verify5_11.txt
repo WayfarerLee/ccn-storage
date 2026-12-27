@@ -1,0 +1,29 @@
+CERT 5 T0752 blocks 153 visits 130117 numerator 4588007179 denominator 1000000 ceiling 4589
+CERT 5 T0798,T0681 blocks 153 visits 1337402 numerator 4511905028 denominator 1000000 ceiling 4512
+CERT 5 T0798,T0738 blocks 147 visits 41401 numerator 4596384280 denominator 1000000 ceiling 4597
+CERT 6 T0752 blocks 153 visits 28641 numerator 2946134566 denominator 1000000 ceiling 2947
+CERT 6 T0798,T0681 blocks 153 visits 9598 numerator 2930158339 denominator 1000000 ceiling 2931
+CERT 6 T0798,T0738 blocks 147 visits 5769 numerator 2974684840 denominator 1000000 ceiling 2975
+CERT 7 T0752 blocks 153 visits 7791 numerator 1945329424 denominator 1000000 ceiling 1946
+CERT 7 T0798,T0681 blocks 153 visits 7096 numerator 1931994783 denominator 1000000 ceiling 1932
+CERT 7 T0798,T0738 blocks 147 visits 2566 numerator 1961606148 denominator 1000000 ceiling 1962
+CERT 8 T0752 blocks 153 visits 26683 numerator 1413329308 denominator 1000000 ceiling 1414
+CERT 8 T0798,T0681 blocks 153 visits 29985 numerator 1407833261 denominator 1000000 ceiling 1408
+CERT 8 T0798,T0738 blocks 147 visits 3668 numerator 1418711784 denominator 1000000 ceiling 1419
+CERT 9 T0752 blocks 153 visits 5777 numerator 1046156260 denominator 1000000 ceiling 1047
+CERT 9 T0798,T0681 blocks 153 visits 11775 numerator 1030499918 denominator 1000000 ceiling 1031
+CERT 9 T0798,T0738 blocks 147 visits 3406 numerator 1047393397 denominator 1000000 ceiling 1048
+CERT 10 T0752 blocks 153 visits 4580 numerator 773889345 denominator 1000000 ceiling 774
+CERT 10 T0798,T0681 blocks 153 visits 1409 numerator 750571369 denominator 1000000 ceiling 751
+CERT 10 T0798,T0738 blocks 147 visits 946 numerator 791227561 denominator 1000000 ceiling 792
+CERT 11 T0752 blocks 153 visits 1267 numerator 578454532 denominator 1000000 ceiling 579
+CERT 11 T0798,T0681 blocks 153 visits 1268 numerator 544999942 denominator 1000000 ceiling 545
+CERT 11 T0798,T0738 blocks 147 visits 719 numerator 585647030 denominator 1000000 ceiling 586
+PASS K 5 unrestricted witness 4501 conditional 4512 4623 gap 11 122 final I 0
+PASS K 6 unrestricted witness 2867 conditional 2931 2992 gap 64 125 final I 0
+PASS K 7 unrestricted witness 1889 conditional 1932 2042 gap 43 153 final I 0
+PASS K 8 unrestricted witness 1359 conditional 1408 1474 gap 49 115 final I 0
+PASS K 9 unrestricted witness 992 conditional 1031 1103 gap 39 111 final I 0
+PASS K 10 unrestricted witness 714 conditional 751 804 gap 37 90 final I 0
+PASS K 11 unrestricted witness 523 conditional 545 599 gap 22 76 final I 0
+PASS 21 branch certificates, 7 unrestricted witnesses and 7 refinements into 48 cells

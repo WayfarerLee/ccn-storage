@@ -33,6 +33,15 @@ BOTH = BASE + " | " + OTHER
 LOWER = "certificates/bounds.json"
 BOUNDS = BASE + " | certificates/allocations/minimum_without35.csv | " + LOWER
 CONFLICT = BOTH + " | certificates/conflict.json"
+CHECK48 = "python -B followup/isolation/verify48.py . --workers 7 --full"
+CODE48 = ("followup.isolation.verify48.main | followup.isolation.verify2_4.main | "
+          "followup.isolation.verify5_11.check | followup.isolation.verify12_14.verify | "
+          "followup.isolation.verify15.audit15")
+FILES48 = " | ".join("followup/isolation/" + path for path in (
+    "results48.csv", "cuts2_4.json", "witnesses_2_4.csv", "partition24.cpp", "bounds_5_11.csv",
+    "prices5_11.json", "witnesses_5_11.csv", "exact12_14.json", "exact12_14.cpp",
+    "search/witnesses_12_15.csv", "prices15.json", "prices.json", "intervals.csv",
+    "witnesses_16_21.csv")) + " | followup/sequence/00_source/refinements.csv | certificates/bounds.json"
 COLOR = "certificates/minimum_groups.json | certificates/allocations/minimum_groups.csv"
 WARNING = "certificates/cliques48.json | certificates/allocations/warnings_K32.csv"
 EVENTS = "certificates/rg48_events.csv | certificates/rg48_bounds.json | certificates/rg48_witnesses.csv"
@@ -93,7 +102,7 @@ DIRECT = {
     "4.11": (ALT, COLOR, "분리 조건별 클리크와 채색. 단독 분리 수 포함"),
     "4.12": (DATA, BASE, "기본 배치의 완전 격리에 드는 칸 수"),
     "4.13": (DATA, CONFLICT, "22~26군에서 48구획 조건 하한과 저장 배치의 일치"),
-    "4.14": (DATA, CONFLICT, "계산판은 22~26군과 21군의 하한을 확인. 후속 검산은 12~14군의 범위와 15~21군의 정확값을 확인"),
+    "4.14": (DATA, CONFLICT, "1군과 27~48군에서 동시 달성. 2~26군에서 충돌. 4~11군만 조건부 최솟값이 구간"),
     "4.15": (DATA, BOTH, "23군 두 배치의 추가 칸 예산별 잔류. 정수계획 결과"),
     "4.16": (DATA, BOTH, "22~26군 고정 두 배치의 우선순위 전환점"),
     "4.17": (DATA, BASE, "한 칸·한 군 추가 시 선택과 배치 변화 비교"),
@@ -245,8 +254,8 @@ def _tables():
                     fn, command = fn + " | " + RG48 + " | ccn.followup.event_rows", FULL
                     evidence += " | followup/events/events.csv | followup/events/witnesses.csv"
                 elif n == "4.14":
-                    fn, command = fn + " | ccn.followup.isolation_rows | followup.isolation.small.verify | followup.isolation.small_tight.audit12_14 | followup.isolation.verify15.audit15", FULL
-                    evidence += " | followup/isolation/bounds_12_15.csv | followup/isolation/prices_small.json | followup/isolation/prices12_14.json | followup/isolation/prices15.json | followup/isolation/witnesses_12_15.csv | followup/isolation/intervals.csv | followup/isolation/witnesses_16_21.csv | followup/isolation/prices.json"
+                    fn, command = fn + " | " + CODE48, CHECK48
+                    evidence += " | " + FILES48
                 elif n in ("4.5", "가.1", "가.2", "나.1"):
                     fn += " | ccn.bounds.lower_bounds"
                     command += " && " + PROVE
@@ -362,9 +371,9 @@ def _additional():
         ("4.3", "정의 근거 208건과 여섯 기록의 판정 대안", ALT + " | data/same_cas_cards.csv",
          "followup.sensitivity.verify.verify", COLOR + " | " + BOTH + " | followup/sensitivity/cases.csv | followup/sensitivity/certificates.json",
          "python -m ccn.followup", "공개 근거와 카드 연결, 64가지와 두 배치의 2,944개 군별 증명. 독립 화학 판정은 제외"),
-        ("4.3", "12~15군의 48구획 조건 추가 비용", DATA, "followup.isolation.small.verify | followup.isolation.small_tight.audit12_14 | followup.isolation.verify15.audit15",
-         CONFLICT + " | followup/isolation/prices12_14.json | followup/isolation/prices_small.json | followup/isolation/prices15.json | followup/isolation/witnesses_12_15.csv | followup/isolation/bounds_12_15.csv",
-         "python -m ccn.followup", "12~14군은 452~469, 366~374, 296~302쌍. 15군은 241쌍 이하를 배제해 242쌍으로 확정"),
+        ("4.3", "1~48군에서 모군을 유지한 완전 분리와 초기 비용", DATA, CODE48,
+         CONFLICT + " | " + FILES48, CHECK48,
+         "2·3군은 28,871·13,146쌍, 12~14군은 465·370·302쌍. 4~11군은 하한이 자유 최솟값을 초과"),
     ]
     for j, (section, title, *meta) in enumerate(claims, 1):
         yield _row(title, f"추가 {section} / A{j:02d}", DASH, *meta, "추가", "별도 검산")

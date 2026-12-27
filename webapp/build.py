@@ -13,9 +13,30 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from ccn.data import ALTERNATIVE, DATA, GROUPS, MATERIALS, OFFICIAL, PAIR_HAZARDS, PAIR_LEVEL, ROOT, minimum, read_json, table  # noqa: E402
-from ccn.followup import event_rows, isolation_rows  # noqa: E402
+from ccn.followup import event_rows  # noqa: E402
 
 ORDER = ["R1", "G", "R3", "F", "T", "E", "C", "R4", "R2", "UR"]
+
+
+def isolation_results(paper):
+    """Validate the new table against the unrestricted values in Appendix B."""
+    fields = ("k", "free", "lower", "upper", "extra_min", "extra_max")
+    source = table(ROOT / "followup" / "isolation" / "results48.csv")
+    if len(source) != 48 or any(tuple(row) != fields for row in source):
+        raise ValueError("Expected 48 rows and six columns in results48.csv")
+    rows = [{key: int(row[key]) for key in fields} for row in source]
+    if [row["k"] for row in rows] != list(range(1, 49)):
+        raise ValueError("Unexpected K ordering in results48.csv")
+    for row in rows:
+        k, free, lower, upper, a, b = (row[key] for key in fields)
+        if not (int(paper[str(k)][0].replace(",", "")) == free <= lower <= upper
+                and (a, b) == (lower - free, upper - free)):
+            raise ValueError(f"Inconsistent costs in results48.csv, K={k}")
+    # The interpretation in the page must be revised when either set changes.
+    if ([r["k"] for r in rows if r["extra_min"] > 0] != list(range(2, 27)) or
+            [r["k"] for r in rows if r["lower"] != r["upper"]] != list(range(4, 12))):
+        raise ValueError("Update the interpretation of the 48-compartment results")
+    return rows
 
 
 def integrated_tables():
@@ -55,16 +76,17 @@ def build():
               "method", "lower", "upper", "before_id", "after_id", "before", "after",
               "latest", "before_min", "after_max", "before_key", "after_key")
     events = [{key: row[key] for key in fields} for row in event_rows()]
-    isolation = isolation_rows()
+    isolation = isolation_results(values)
     cases = table(ROOT / "followup" / "sensitivity" / "cases.csv")
-    if [r["k"] for r in isolation] != list(range(12, 22)) or [int(r["mask"]) for r in cases] != list(range(64)):
+    if [int(r["mask"]) for r in cases] != list(range(64)):
         raise ValueError("incomplete follow-up results")
     metrics = ("changed", "added", "incompatible", "min_groups", "A_initial", "A_cells", "B_initial", "B_cells")
     scenarios = [dict(ids=r["ids"], **{key: int(r[key]) for key in metrics}) for r in cases]
     parts = dict(__REC__=rows, __REL__=rules, __KO__={r["group"]: r["name_ko"] for r in groups}, __EN__={r["group"]: r["name_en"] for r in groups},
                  __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values,
                  __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints, __RG_EVENTS__=events,
-                 __ISO_ROWS__=isolation, __SIX_CASES__=scenarios)
+                 __ISO_ROWS__=[r for r in isolation if 12 <= r["k"] <= 21],
+                 __ISO48__=isolation, __SIX_CASES__=scenarios)
     for key, value in parts.items():
         if html.count(key) != 1:
             raise ValueError(key)

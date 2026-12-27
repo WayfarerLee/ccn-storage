@@ -1,0 +1,17 @@
+Full census 767 records 293761 pairs 100662 incompatible
+SHA256 materials.csv d122522e5f3196e018cf2196caf4e0023ce0b24315f5c87f9c070564d9ec02bf
+SHA256 group_pairs.csv 174920f296348ae8bba0dd801e1f2790cf266559d1bbe18f033e0f3a3a3fcb03
+SHA256 witnesses_12_15.csv 483f06fcec8fb28219d7f2d896aa15b0926d17bd7213d2282cc57d02bd8c1689
+PASS K 12 free 407 old 469 current 465 improvement 4 n 767 parents 12 cells 48 final 0 branch T0798,T0681
+PASS K 13 free 327 old 374 current 370 improvement 4 n 767 parents 13 cells 48 final 0 branch T0798,T0681
+PASS K 14 free 265 old 302 current 302 improvement 0 n 767 parents 14 cells 48 final 0 branch T0798,T0738
+PASS K 15 free 219 old 242 current 242 improvement 0 n 767 parents 15 cells 48 final 0 branch T0798,T0738
+SHA256 witnesses_5_11.csv c7ec79189e4e121e7dc0dd39598c1e3d9cbc1afcc4db3a804d86cf49e6015662
+PASS K 5 free 4501 old n/a current 4623 improvement n/a n 767 parents 5 cells 48 final 0 branch T0798,T0681
+PASS K 6 free 2867 old n/a current 2992 improvement n/a n 767 parents 6 cells 48 final 0 branch T0798,T0681
+PASS K 7 free 1889 old n/a current 2042 improvement n/a n 767 parents 7 cells 48 final 0 branch T0798,T0738
+PASS K 8 free 1359 old n/a current 1474 improvement n/a n 767 parents 8 cells 48 final 0 branch T0798,T0738
+PASS K 9 free 992 old n/a current 1103 improvement n/a n 767 parents 9 cells 48 final 0 branch T0798,T0738
+PASS K 10 free 714 old n/a current 804 improvement n/a n 767 parents 10 cells 48 final 0 branch T0798,T0681
+PASS K 11 free 523 old n/a current 599 improvement n/a n 767 parents 11 cells 48 final 0 branch T0798,T0681
+PASS nested allocation costs only. No proof of lower bounds or global optimality.

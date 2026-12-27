@@ -19,7 +19,7 @@ python -m ccn.edition5 --all --workers 8
 | 범위 | 확인하는 일 | 기록 |
 |---|---|---|
 | `python -m ccn.review` | 파일 지문, 주장 색인, 49표와 본문 36개, 171개 최소 군 수, 사건 재구성과 증인, 저장한 M/A를 전제로 한 경계. 추가 분석과 탐색 기록을 산출한다. | [검산 코드](ccn/review.py)에서 `results/review.json`, `tables.csv`, `cells.csv`, `rg48.csv` 생성 |
-| `python -m ccn.followup` | 마지막 네 사건, 12~21군의 조건부 비용, 여섯 판정의 64가지 조합. 기존 하한·전제의 재증명은 아래 전체 명령에 포함 | `results/followup.json`, `results/rg48_latest.csv` 생성 |
+| `python -m ccn.followup` | 마지막 네 사건, 이전 12~14군 범위와 15~21군의 조건부 비용, 여섯 판정의 64가지 조합. 기존 하한·전제의 재증명은 아래 전체 명령에 포함 | `results/followup.json`, `results/rg48_latest.csv` 생성 |
 | `python -m ccn.edition5 --workers 8` | 위 두 검사, 웹 재빌드 대조, 98개 하한과 아래 M/A 전제까지 다시 증명 | [실행 코드](ccn/edition5.py)에서 `results/edition5.json`, `bounds.csv` 생성 |
 | 위 명령에 `--all` 추가 | 네 사건의 별도 열거, 단위 시험과 추가 수치 대조, 횟수 고정 탐색 1,200회 및 세 시드의 저장 예측 엄격 대조 | 명령별 콘솔 기록과 `edition5.json`의 성공 명령 목록 |
 
@@ -92,4 +92,4 @@ python -m ccn.price_trace
 
 ## Table 4.14와 판정 민감도의 추가 검산
 
-[48구획 조건의 결과와 증명](followup/isolation/README.md)에서 자유 최솟값과 조건부 비용을 대조한다. 15~21군은 비용이 더 낮은 모든 가능성을 배제하고 같은 값의 배치까지 확인했다. 12~14군은 [추가 증명](followup/isolation/PROOF12_14.md)으로 하한과 실제 배치의 차이를 각각 17·8·6쌍까지 줄였다. 세 하한 모두 자유 최솟값보다 커서 두 목표가 충돌한다. [23군의 두 배치 비교](followup/sensitivity/README.md)는 판정을 여섯 곳에서 바꿨을 때 고정한 두 배치의 필요 구획 수를 검산한다. 다른 판정에서 23군의 최적 배치를 다시 찾은 결과로 해석하지 않는다.
+[48구획 조건의 결과와 증명](followup/isolation/README.md)에서 자유 최솟값과 조건부 비용을 대조한다. 2~26군의 충돌을 확인했다. 2·3군과 12~26군의 하한은 실제 배치와 같다. [12~14군 증명](followup/isolation/EXACT12_14.md)에서 465·370·302쌍을 확정했다. 4~11군은 구간으로 제시한다. Table 4.14만 전수 검산하려면 `python -B followup/isolation/verify48.py . --workers 7 --full`을 실행한다. [23군의 두 배치 비교](followup/sensitivity/README.md)는 판정을 여섯 곳에서 바꿨을 때 고정한 두 배치의 필요 구획 수를 검산한다. 다른 판정에서 23군의 최적 배치를 다시 찾은 결과로 해석하지 않는다.

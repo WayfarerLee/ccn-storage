@@ -1,4 +1,5 @@
 """웹앱이 최신 자료로 만들어졌고 파이썬과 같은 답을 내는지 확인한다."""
+import csv
 import hashlib
 import json
 import re
@@ -23,6 +24,49 @@ class Webapp(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "webapp"))
         import build
         self.assertEqual(PAGE.read_text(encoding="utf-8"), build.build())
+
+    def test_conditional_table(self):
+        html = PAGE.read_text(encoding="utf-8")
+        with (ROOT / "followup" / "isolation" / "results48.csv").open(encoding="utf-8-sig", newline="") as fp:
+            rows = [{k: int(v) for k, v in row.items()} for row in csv.DictReader(fp)]
+        self.assertEqual(json.loads(re.search(r"const ISO48=(\[.*?\]);", html)[1]), rows)
+        self.assertEqual([r["k"] for r in rows], list(range(1, 49)))
+        self.assertEqual([r["k"] for r in rows if r["lower"] != r["upper"]], list(range(4, 12)))
+        self.assertEqual([r["k"] for r in rows if r["extra_min"] > 0], list(range(2, 27)))
+        self.assertEqual([r["lower"] for r in rows[1:3]], [28871, 13146])
+        self.assertEqual([r["extra_min"] for r in rows[1:3]], [66, 149])
+        self.assertEqual([r["lower"] for r in rows[11:14]], [465, 370, 302])
+        self.assertIn("python -B followup/isolation/verify48.py . --workers 7", html)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js 없음")
+    def test_conditional_selector(self):
+        js = r"""
+        const html = require('fs').readFileSync(process.argv[1], 'utf8');
+        const script = html.split('<script>')[1].split('</script>')[0];
+        const assert = require('assert').strict, nodes = new Map();
+        const el = id => {
+          if (!nodes.has(id)) nodes.set(id, {value:'', setAttribute(k, v){this[k] = v;}});
+          return nodes.get(id);
+        };
+        require('vm').runInNewContext(script + ';initIsolation48(el)', {el});
+        const choose = el('iso-k'), slider = el('iso-slider'), filter = el('iso-filter');
+        assert.equal(choose.value, '12');
+        assert.equal(el('iso-extra').textContent, '+58쌍');
+        slider.value = '4'; slider.oninput();
+        assert.equal(choose.value, '4');
+        assert.equal(el('iso-cost').textContent, '7,396~7,560쌍');
+        assert.equal(el('iso-extra').textContent, '+68~232쌍');
+        assert.match(el('iso-reading').textContent, /164쌍/);
+        choose.value = '27'; choose.onchange();
+        assert.equal(slider.value, '27');
+        assert.equal(el('iso-extra').textContent, '0쌍');
+        for (const [key, count] of [['all',48],['range',8],['conflict',25],['same',23]]) {
+          filter.value = key; filter.onchange();
+          assert.equal((el('iso-all-rows').innerHTML.match(/<tr\b/g)||[]).length, count);
+        }
+        """
+        subprocess.run(["node", "-e", js, str(PAGE)], capture_output=True, text=True,
+                       encoding="utf-8", check=True)
 
     def test_loads_nothing_from_outside(self):
         html = PAGE.read_text(encoding="utf-8")

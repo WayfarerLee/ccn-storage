@@ -89,6 +89,8 @@ def verify(slow=False):
         run("followup/isolation/independent.py", ".")
         run("followup/isolation/small.py", ".")
         report["isolation"] = isolation_rows()
+        report["isolation_scope"] = ("Historical K=12..14 intervals and K=15..21 proofs. "
+                                     "Use followup/isolation/verify48.py . --full for the current table.")
         run("followup/sensitivity/verify.py", ".")
         cases = read(SUP / "sensitivity/cases.csv")
         report["six"] = {name: dict(Counter(r[name] for r in cases))
