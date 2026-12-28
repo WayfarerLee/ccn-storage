@@ -36,7 +36,8 @@ const rows = el('list').innerHTML.split('<tr>'), index = rows.findIndex(x=>x.inc
 const listShowsChange = index>=0 && rows[index].includes('판정 보류') &&
   /기준 × 기준.*>적합</.test(rows[index]) && /대안 × 기준.*>비적합</.test(rows[index+1]);
 const assert = require('assert').strict;
-for(const query of ['64-17-5','CAS 64-17-5','98-07-7',' 64‑17‑5 ']){
+// Only test input shape. Deliberately invalid check digits, no real identifiers.
+for(const query of ['00-00-1','CAS 00-00-1','0000000-00-2',' 00‑00‑1 ']){
   el('a').value=query;
   el('a').oninput();
   assert.match(el('ca').textContent,/CAS 등록번호 검색을 지원하지/);
