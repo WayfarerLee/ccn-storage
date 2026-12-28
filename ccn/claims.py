@@ -98,7 +98,7 @@ DIRECT = {
     "4.5": (DATA, BOUNDS, "두 판정의 달성값과 증감. 하한은 별도 prove 명령"),
     "4.6": (COMPARE, BASE, "공개 최종 배치의 도달 수와 초과량 중앙값. 탐색 경로·실측 시간 제외"),
     "4.7": (DATA, BASE, "저장된 기본 배치의 군별 잔류와 관련 기록 수"),
-    "4.8": (DATA, BASE + " | " + EVENTS + " | " + LOWER, "제5판 본표는 446·836·18. 후속 449·851·0과 기존 M/A 전제 및 I* 하한은 전체 명령으로 검증"),
+    "4.8": (DATA, BASE + " | " + EVENTS + " | " + LOWER, "개정 본표 449·851·0. 최초 446·836·18은 이력. 전체 검산은 기존 M/A 전제 및 I* 하한 포함"),
     "4.9": (DATA, BASE + " | " + WARNING, "32군의 코드별 최솟값·최댓값과 경고 회피. 각 극값의 동시 달성은 별도"),
     "4.10": (DATA, BOTH, "고정한 두 배치에서 단독·묶음 격리 칸 수"),
     "4.11": (ALT, COLOR, "분리 조건별 클리크와 채색. 단독 분리 수 포함"),
@@ -110,12 +110,12 @@ DIRECT = {
     "4.17": (DATA, BASE, "한 칸·한 군 추가 시 선택과 배치 변화 비교"),
     "4.18": (ALT, BOTH, "기본·48구획안의 기준 및 합집합 그래프별 구획 수"),
     "4.19": (DATA, BOTH, "두 3군 배치의 구성·등급·군별 지수"),
-    "4.20": (DATA, BOTH, "3~8군의 두 배치 지수와 잔류. 평균 지수의 전역 최소성은 제외"),
+    "4.20": (DATA, BOTH, "3~8군의 두 배치 지수와 잔류. 3군 평균 최솟값은 추가 검산. 4~8군의 전역 최소성은 제외"),
     "4.21": (REF, "", "공개된 일곱 방식의 군별 집계값으로 지수와 순위 대조"),
     "4.22": (DATA, BASE + " | certificates/allocations/one_cell.csv", "추가 칸으로 이동한 뒤의 등급과 지수"),
     "4.24": (MODEL, "", "저장 예측의 물질·쌍 분류. 외부 평가와 재학습 제외"),
     "4.25": (MODEL, "", "오류 유형별 가상 정정 후 모의 재고 잔류"),
-    "4.26": (MODEL, "", "확인 전략별 모의 재고 잔류. 사후 최선은 비교 기준"),
+    "4.26": (MODEL, "", "확인 전에 고정한 순서별 잔류. 사후 최선은 비교 기준"),
     "4.27": (ALT, BASE, "기본 배치의 조합별 최악 잔류와 변화량"),
     "4.28": (ALT, BOTH + " | " + COLOR, "40군 배치의 조합별 잔류와 최선값 초과"),
     "4.29": (ALT, BASE, "여덟 기록의 변경 수·이동안별 모군 내부 잔류"),
@@ -254,7 +254,7 @@ def _tables():
                     command += " && python -m ccn.price_trace"
                 elif n == "4.8":
                     fn, command = fn + " | " + RG48 + " | ccn.followup.event_rows", FULL
-                    evidence += " | followup/events/events.csv | followup/events/witnesses.csv"
+                    evidence += " | followup/events/events.csv | followup/events/witnesses.csv | followup/adjudication/table4_8.csv"
                 elif n == "4.14":
                     fn, command = fn + " | " + CODE48, CHECK48
                     evidence += " | " + FILES48
@@ -386,6 +386,27 @@ def _additional():
          "followup/route/README_KO.md | followup/isolation/results48.csv",
          "python -B followup/route/verify.py --workers 6 --full",
          "27~48군의 22개 종료점별 최소 이동 확정. 1군까지 1,613~1,804건. 내부 칸 변경 별도"),
+        ("3.3", "근거별 기록과 비적합 쌍, 두 가지 13건", DATA + " | data/same_cas_cards.csv | data/alternative_groups.csv",
+         "followup.adjudication.check.inputs", COLOR + " | certificates/allocations/minimum_groups.csv",
+         "python -B followup/adjudication/check.py", "판정의 검토 범위와 카드 비교. 화학적 정확도는 미측정"),
+        ("4.2", "개정 Table 4.8과 사건의 판본별 변화", DATA + " | " + EVENTS, "followup.adjudication.check.current_table",
+         "followup/adjudication/table4_8.csv | followup/events/events.csv",
+         "python -B followup/adjudication/check.py", "사건별 상태 변화와 개정 본표. 증명 전제는 전체 검산 참조"),
+        ("4.2", "5·6군 자유 하한의 원 그래프 재검산", DATA, "followup.free56.verify.main",
+         "followup/free56/check.cpp | certificates/bounds.json | " + BASE,
+         "python -B followup/free56/verify.py --workers 4 --test", "기존 가중치 사용. 다른 탐색으로 상한 부등식과 배치 대조"),
+        ("4.4", "3군 평균 혼재위험지수의 하한과 달성 배치", DATA, "followup.mean.verify.run",
+         "followup/mean/mean3.npz | " + BOTH, "python -B followup/mean/verify.py .",
+         "고정 판정 3군의 평균 최솟값. 4·5군 배치는 비용만 대조"),
+        ("4.8.4", "모군 축소 경로의 주의 쌍과 비교 기준", DATA + " | followup/route/route.csv",
+         "followup.tradeoff.verify.routes", "followup/tradeoff/stages.csv | followup/tradeoff/comparators.csv",
+         "python -B followup/tradeoff/verify.py", "격리 전후 주의 쌍과 선택된 연결의 이동. 의무 증가량은 아님"),
+        ("4.9.3", "7장 모의 재고의 사후 반례", "followup/random/population.csv | followup/random/rules.csv",
+         "followup.tradeoff.verify.experiment", "followup/tradeoff/README_KO.md",
+         "python -B followup/tradeoff/verify.py", "기존 5,500회와 별도. 유리한 방향이 매번 보장되지 않음"),
+        ("4.2", "2·3군 자유 하한 보충 검산", DATA, "followup.free24.replay.main",
+         "followup/free24/check.cpp | " + BASE, "python -B followup/free24/replay.py --workers 4 --max-k 3 .",
+         "복수 클리크를 이용한 재구현. 기존 프로그램과 일부 원리를 공유"),
     ]
     for j, (section, title, *meta) in enumerate(claims, 1):
         yield _row(title, f"추가 {section} / A{j:02d}", DASH, *meta, "추가", "별도 검산")

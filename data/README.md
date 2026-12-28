@@ -74,7 +74,7 @@
 |---|---|
 | `allocations/minimum.csv` | 1~49군의 기본 배치 |
 | `allocations/minimum_without35.csv` | 35쌍을 제외한 판정의 10~47군 배치. 나머지 군 수는 기본 배치로 충분함 |
-| `allocations/other.csv` | 48구획으로 끝나는 배치와 그 칸(`final48_…`), 같은 최솟값의 다른 배치(`robust_…`), 평균 최소 배치(`mean_…`), 40군 배치 가와 나(`planA_…`, `planB_…`) |
+| `allocations/other.csv` | 48구획으로 끝나는 배치와 그 칸(`final48_…`), 같은 최솟값의 다른 배치(`robust_…`), 평균 최소화안(공개 전역 증명은 3군)(`mean_…`), 40군 배치 가와 나(`planA_…`, `planB_…`) |
 | `allocations/one_cell.csv` | 칸 하나를 더할 때 옮길 기록 |
 | `allocations/warnings_K32.csv` | 경고마다 최소, 최대, 회피를 이루는 배치와 32건의 모든 쌍을 보이는 배치 |
 | `allocations/minimum_groups.csv` | 판정마다 비적합 쌍이 없는 배치 |

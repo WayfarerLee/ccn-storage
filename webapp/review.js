@@ -72,8 +72,8 @@ function initEvents($){
   const count=t=>rgFilter('','',t).length;
   const byStage=(key,title)=>'<tr><th scope="row">'+title+'</th>'+
     ['F','W','U'].map(t=>'<td class="r rg-'+t+'">'+num(RG_EVENTS.filter(r=>r[key]===t).length)+'</td>').join('')+'</tr>';
-  $('rg-overview').innerHTML=byStage('v5','제5판 본표')+byStage('followup','d13a043')+byStage('latest','최신 검산');
-  $('rg-followup').textContent='제5판 미확정 '+count('U')+'건 중 공개판 d13a043에서 '+count('extra')+
+  $('rg-overview').innerHTML=byStage('v5','최초 집계')+byStage('followup','d13a043')+byStage('latest','개정 본표');
+  $('rg-followup').textContent='최초 미확정 '+count('U')+'건 중 공개판 d13a043에서 '+count('extra')+
     '건의 회피 배치를 찾았습니다. 남은 '+count('open')+'건 중 '+RG_EVENTS.filter(r=>r.followup==='U'&&r.latest==='F').length+
     '건은 반드시 감소하고 '+RG_EVENTS.filter(r=>r.followup==='U'&&r.latest==='W').length+'건은 감소를 피할 수 있습니다.';
   k.innerHTML='<option value="">전체</option>'+[...new Set(RG_EVENTS.map(r=>r.k))].sort((a,b)=>b-a)

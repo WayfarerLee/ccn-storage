@@ -123,6 +123,8 @@ class Webapp(unittest.TestCase):
           return nodes.get(id);
         };
         const rows = require('vm').runInNewContext(script + ';initRoute49(el);ROUTE49', {el});
+        assert.ok(el('route-summary').textContent.includes('1,613건'));
+        assert.ok(el('route-summary').textContent.includes('최솟값은 아직 확정되지 않았습니다'));
         const pick = el('route-k'), slider = el('route-slider'), fmt = n => n.toLocaleString('en-US');
         assert.equal(pick.value, '1');
         assert.equal((pick.innerHTML.match(/<option/g)||[]).length, 48);
@@ -163,7 +165,7 @@ class Webapp(unittest.TestCase):
         # Only these explicit navigation links may leave the self-contained page.
         for suffix in ("", "/blob/main/REVIEW.md", "/blob/main/CLAIMS.csv", "/blob/main/EDITION5.md",
                        "/blob/main/followup/README_KO.md", "/blob/main/followup/route/README_KO.md",
-                       "/blob/main/followup/route/results.csv"):
+                       "/blob/main/followup/route/results.csv", "/blob/main/followup/tradeoff/README_KO.md"):
             anchor = '<a href="https://github.com/WayfarerLee/ccn-storage' + suffix + '" target="_blank" rel="noopener noreferrer">'
             self.assertEqual(html.count(anchor), 1)
             html = html.replace(anchor, "<a>")

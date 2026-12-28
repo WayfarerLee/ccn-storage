@@ -30,7 +30,7 @@ class EventTable(unittest.TestCase):
         assert.ok(run("rgFilter('W0001').length")>0);
         assert.ok(run("rgFilter(KO[1]).length")>0);
         const tableText = id => el(id).innerHTML.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-        assert.match(tableText('rg-overview'),/제5판 본표 446 836 18 d13a043 446 850 4 최신 검산 449 851 0/);
+        assert.match(tableText('rg-overview'),/최초 집계 446 836 18 d13a043 446 850 4 개정 본표 449 851 0/);
         assert.match(el('rg-followup').textContent,/남은 4건 중 3건/);
         for(const [q,n] of [['9>8',2],['3→7',1],['3<=7',1],['3>7',0],['전15',1],['후8',2],
                             ['K11_30',1],['id=k18',1],['K10_40',1],['K11_1',1]]){

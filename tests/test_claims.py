@@ -19,7 +19,7 @@ class ClaimIndex(unittest.TestCase):
     def test_edition_inventory(self):
         self.assertEqual(self.data[0], list(claims.HEADER))
         self.assertEqual(claims.check(), {"tables": 96, "figures": 21, "calculation_tables": 49,
-                                         "text": 36, "additional": 24, "rows": 177})
+                                         "text": 36, "additional": 31, "rows": 184})
         self.assertEqual(len(self.items), len(self.by_id))
         for kind, prefix, sizes in [
             ("표", "Table", zip("12345가나다라마", (5, 7, 21, 48, 1, 3, 2, 3, 3, 3))),
@@ -54,6 +54,8 @@ class ClaimIndex(unittest.TestCase):
                     declared[module] = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
                 self.assertIn(func, declared[module], ref)
         event = self.by_id["Table 4.8"]
+        self.assertIn("followup/adjudication/table4_8.csv", event[5])
+        self.assertIn("449·851·0", event[7])
         self.assertIn("ccn.rg48.audit", event[4])
         self.assertIn("certificates/rg48_witnesses.csv", event[5])
         self.assertIn("certificates/bounds.json", event[5])

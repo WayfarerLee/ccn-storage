@@ -135,6 +135,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <div><label for="a">첫째 물질</label><input id="a" autocomplete="off" placeholder="물질명 또는 기록 번호 (예: 아세톤, T0010)"><div class="cand" id="ca"></div></div>
 <div><label for="b">둘째 물질</label><input id="b" autocomplete="off" placeholder="물질명 또는 기록 번호"><div class="cand" id="cb"></div></div>
 </div>
+<p class="mute">공개판에서는 물질명 또는 기록 번호로 조회합니다. CAS 등록번호 검색은 지원하지 않습니다.</p>
 <div id="grade" aria-live="polite"></div><div id="out"></div>
 <h2>첫째 물질의 상대</h2>
 <p><select id="f" aria-label="보여 줄 상대"><option value="2">기준 등급이 비적합인 상대</option><option value="1">기준 등급이 주의인 상대</option><option value="9">등급이 바뀔 수 있는 상대</option></select> <span id="n" class="mute"></span></p>
@@ -198,7 +199,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <div><label for="rg-type">판정 유형</label><select id="rg-type">
 <option value="">전체</option><option value="open">추가 증명 4건</option>
 <option value="latestF">최신 필수 감소</option><option value="latestW">최신 회피 가능</option>
-<option value="F">제5판 필수 감소</option><option value="W">제5판 회피 가능</option><option value="U">제5판 미확정</option>
+<option value="F">최초 필수 감소</option><option value="W">최초 회피 가능</option><option value="U">최초 미확정</option>
 <option value="new">제5판 추가 회피</option><option value="extra">d13a043 추가 회피</option>
 </select></div>
 <button type="button" class="act" id="rg-reset">초기화</button>
@@ -208,7 +209,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <div><button type="button" class="act" id="rg-prev" aria-label="이전 사건 페이지">이전</button>
 <button type="button" class="act" id="rg-next" aria-label="다음 사건 페이지">다음</button></div></div>
 <table id="rg-grid" aria-labelledby="rg-title">
-<thead><tr><th scope="col">사건 번호</th><th scope="col">기본 잔류 쌍</th><th scope="col">제5판</th><th scope="col">d13a043</th><th scope="col">최신 판정</th><th scope="col">근거</th></tr></thead>
+<thead><tr><th scope="col">사건 번호</th><th scope="col">기본 잔류 쌍</th><th scope="col">최초 집계</th><th scope="col">d13a043</th><th scope="col">개정 본표</th><th scope="col">근거</th></tr></thead>
 <tbody id="rg-rows"></tbody></table>
 </section>
 <section class="rg-explorer" aria-labelledby="iso-title">
@@ -270,7 +271,8 @@ a{color:var(--accent);text-underline-offset:3px}
 </section>
 <section class="rg-explorer" aria-labelledby="route-title">
 <h2 id="route-title" tabindex="-1">49군에서 하나씩 줄일 때의 누적 이동</h2>
-<p>기존 49군에서 출발해 한 번에 한 군씩 줄입니다. 두 경로 모두 매 단계에서 표 4.14의 조건부 최솟값을 달성하고, 모군 안을 나눈 48구획에는 비적합 쌍이 없습니다. 군 수마다 따로 구한 공개 배치를 연결했을 때와 전체 경로의 이동을 줄인 결과를 비교합니다.</p>
+<p>기존 49군에서 출발해 한 번에 한 군씩 줄입니다. 두 경로 모두 매 단계에서 표 4.14의 조건부 최솟값을 달성하고, 모군 안을 나눈 48구획에는 비적합 쌍이 없습니다. 비교 기준은 군간 이동을 고려하지 않고 따로 구한 공개 배치의 연결입니다. 이 기준을 바꾸면 절감률도 달라집니다.</p>
+<p class="mute">이동을 줄인 경로가 기존 연결보다 격리 후 주의 쌍이 많은 단계는 48단계 중 47단계였습니다. <a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/tradeoff/README_KO.md" target="_blank" rel="noopener noreferrer">단계별 주의 쌍과 추가 비교</a></p>
 <p id="route-summary"></p>
 <div class="iso-compare">
 <div class="iso-pick">
@@ -309,7 +311,7 @@ a{color:var(--accent);text-underline-offset:3px}
 </section>
 <section class="rg-explorer" aria-labelledby="integrated-title">
 <h2 id="integrated-title" tabindex="-1">보관군 축소와 모의 재고 5,500회</h2>
-<p>기존 49군에서 23군까지 최소 41건을 옮겼습니다. 이때 독립 구획은 총 48개입니다. 300장씩 뽑은 2,500회에서 이동량이 같을 때 CCN 기준은 크기 기준보다 격리 전 비적합 쌍을 매번 줄였고 주의 쌍을 매번 늘렸습니다.</p>
+<p>기존 49군에서 23군까지 최소 41건을 옮겼습니다. 이때 독립 구획은 총 48개입니다. 300장씩 뽑은 2,500회에서 이동량이 같을 때 CCN 기준은 크기 기준보다 격리 전 비적합 쌍을 매번 줄였고 주의 쌍을 매번 늘렸습니다. 이 결과는 해당 표본에 한정됩니다. 별도로 찾은 7장 사례에서는 오히려 비적합이 한 쌍 더 많았습니다.</p>
 <p>아래 표는 저장된 결과입니다. I는 비적합, C는 주의 쌍 수입니다. 4.46은 항목별 중앙값이며 4.47의 감소·동률·증가는 CCN을 각 비교안과 대조한 횟수입니다. 4.48의 배치 수정은 앞의 분류와 중복됩니다.</p>
 <details><summary>Table 4.40 23군까지의 연속 축소와 내부 구획의 유지</summary><div style="overflow-x:auto"><table aria-label="Table 4.40 23군까지의 연속 축소와 내부 구획의 유지">
 <tr><th>도착 군 수</th><th>이동</th><th>누적 이동</th><th>추가 칸</th><th>격리 전 I</th><th>격리 후 I</th><th>격리 후 C</th></tr>
@@ -399,7 +401,7 @@ python -m ccn.followup</pre>
 <p>두 번째 명령은 공개 표와 본문 수치, 최소 군 수 증명서 171건, 32군의 경고 및 22~26군의 격리 결과를 검사합니다. 세 번째 명령은 두 판정에서 1~49군 하한 98건과 표 4.8의 기존 필수 감소 446건의 전제를 확인하며 C++17 컴파일러가 필요합니다.</p>
 <p>네 번째 명령은 추가 네 사건과 기존 48구획 연구, 여섯 기록의 64가지 판정을 검산합니다. <code>results/followup.json</code>에서 <code>status</code>가 <code>pass</code>인지 확인하세요. <code>results/rg48_latest.csv</code>의 v5, followup, latest 열은 순서대로 제5판, d13a043, 최신 판정입니다.</p>
 <p>1~48군 전체의 하한과 배치를 검산하려면 위 48구획 조건 항목의 <code>verify48.py</code> 명령에 <code>--full</code>을 붙여 별도로 실행하세요.</p>
-<p class="mute">제5판의 표와 본문 대조 기준은 <code>expected/</code>입니다. Python 검산에서 대조하는 7,546칸에는 목록 대조가 포함되며, 별도 검산 대상에서 제외한 428칸에는 설명과 일부 수치가 포함됩니다. 비공개 실험실 재고와 실제 제품의 적합 여부는 이 화면에서 검증할 수 없습니다.</p>
+<p class="mute">제5판 최초 표와 본문 대조 기준은 <code>expected/</code>입니다. Python 검산에서 대조하는 7,546칸에는 목록 대조가 포함되며, 별도 검산 대상에서 제외한 428칸에는 설명과 일부 수치가 포함됩니다. 비공개 실험실 재고와 실제 제품의 적합 여부는 이 화면에서 검증할 수 없습니다.</p>
 </section>
 <footer class="mute">
 <p>등급은 CAMEO Chemicals 3.1.0의 반응성 그룹 규칙에 따릅니다. 양, 농도, 온도, 용기의 상태는 들어 있지 않습니다. 용액과 혼합물은 대표 형태와 다를 수 있습니다. 이 화면은 NOAA나 EPA가 만들거나 보증한 것이 아닙니다.</p>
@@ -549,8 +551,8 @@ function initEvents($){
   const count=t=>rgFilter('','',t).length;
   const byStage=(key,title)=>'<tr><th scope="row">'+title+'</th>'+
     ['F','W','U'].map(t=>'<td class="r rg-'+t+'">'+num(RG_EVENTS.filter(r=>r[key]===t).length)+'</td>').join('')+'</tr>';
-  $('rg-overview').innerHTML=byStage('v5','제5판 본표')+byStage('followup','d13a043')+byStage('latest','최신 검산');
-  $('rg-followup').textContent='제5판 미확정 '+count('U')+'건 중 공개판 d13a043에서 '+count('extra')+
+  $('rg-overview').innerHTML=byStage('v5','최초 집계')+byStage('followup','d13a043')+byStage('latest','개정 본표');
+  $('rg-followup').textContent='최초 미확정 '+count('U')+'건 중 공개판 d13a043에서 '+count('extra')+
     '건의 회피 배치를 찾았습니다. 남은 '+count('open')+'건 중 '+RG_EVENTS.filter(r=>r.followup==='U'&&r.latest==='F').length+
     '건은 반드시 감소하고 '+RG_EVENTS.filter(r=>r.followup==='U'&&r.latest==='W').length+'건은 감소를 피할 수 있습니다.';
   k.innerHTML='<option value="">전체</option>'+[...new Set(RG_EVENTS.map(r=>r.k))].sort((a,b)=>b-a)
@@ -750,7 +752,7 @@ function initRoute49($){
   picker.innerHTML=ROUTE49.map(r=>'<option value="'+r.k+'">'+r.k+'군</option>').join('');
   $('route-summary').textContent='49군에서 1군까지 공개 배치를 연결하면 '+moves(last.published_total)+
     ', 개선안은 '+moves(last.route_total)+'을 옮깁니다. 누적 이동이 '+moves(last.published_total-last.route_total)+
-    ' 줄었습니다. 전체 경로의 최소 누적 이동은 아직 확정되지 않았습니다.';
+    ' 줄었습니다. 하한은 '+moves(last.lower)+'이며 최솟값은 아직 확정되지 않았습니다.';
   const endpoint=k=>k+'군 '+moves(row(k).lower);
   $('route-conflicts').innerHTML=[34,33,28].map(k=>'<li>'+endpoint(k)+' → '+endpoint(k-1)+'</li>').join('');
   $('to-route').onclick=()=>{const title=$('route-title');title.focus();title.scrollIntoView()};
@@ -783,6 +785,10 @@ if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),gn=i=>`<span title="${esc(EN[i])}">${esc(KO[i])}&nbsp;(${i})</span>`,fix=x=>x===null?'':x.toFixed(2);
 let memory=23;
 function side(q,box,set){
+  if(/^(?:CAS(?:\s*(?:RN|NO\.?))?[\s:#]*)?\d{2,7}[-‐‑–]\d{2}[-‐‑–]\d$/i.test(q.trim())){
+    box.textContent='공개판은 CAS 등록번호 검색을 지원하지 않습니다. 물질명이나 T로 시작하는 기록 번호를 입력하세요.';
+    return null;
+  }
   const f=find(q);box.textContent='';
   if(!f.hit&&q.trim()){
     if(f.near.length){

@@ -35,6 +35,18 @@ const hold = el('grade').innerHTML, detail = el('out').innerHTML;
 const rows = el('list').innerHTML.split('<tr>'), index = rows.findIndex(x=>x.includes('T0394'));
 const listShowsChange = index>=0 && rows[index].includes('판정 보류') &&
   /기준 × 기준.*>적합</.test(rows[index]) && /대안 × 기준.*>비적합</.test(rows[index+1]);
+const assert = require('assert').strict;
+for(const query of ['64-17-5','CAS 64-17-5','98-07-7',' 64‑17‑5 ']){
+  el('a').value=query;
+  el('a').oninput();
+  assert.match(el('ca').textContent,/CAS 등록번호 검색을 지원하지/);
+  assert.match(el('grade').innerHTML,/판정할 수 없음/);
+  assert.equal(el('out').innerHTML,'');
+}
+el('a').value='T0005';
+el('a').oninput();
+assert.equal(el('ca').textContent,'');
+assert.ok(el('out').innerHTML.length>0);
 el('a').value='T0001';
 el('b').value='T0108';
 el('a').oninput();
