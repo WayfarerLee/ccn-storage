@@ -415,6 +415,18 @@ def _additional():
          "followup.reclassification.nested.evaluate | followup.reclassification.repair.work", "followup/reclassification/nested_proof.csv | followup/reclassification/repair.csv", "python -B followup/reclassification/verify.py", "고정 모군의 최소 구획 및 출발 배치별 이동. 연속 경로 재최적화 제외"),
         ("4.10", "감소 사건과 평균 지수의 고정 배치 비교", DATA + " | " + BASE + " | followup/reclassification/ratings.csv",
          "followup.reclassification.diagnostics.main", "followup/reclassification/fixed_events.csv | followup/reclassification/rescore.csv", "python -B followup/reclassification/verify.py", "배치 고정 재채점. 대안 모형의 필수·회피 가능 재증명 제외"),
+        ("4.11", "두 물질의 대표 형태와 제품 SDS 대조", DATA + " | followup/robust/HISTORY_KO.md | followup/robust/sds_references.csv",
+         "followup.robust.check_sds.check", "followup/robust/sds_products.csv | followup/robust/sds_review.md", "python -B followup/robust/verify.py --deep", "과거 원본은 발췌 이력이며 실제 시료의 제형은 미확정"),
+        ("4.11", "Table 4.51 시나리오별 공통 최소 군 수", DATA + " | followup/robust/model.py | followup/reclassification/ratings.csv",
+         "followup.robust.results.main", "followup/robust/summary.csv | followup/robust/cases.csv | followup/robust/proof.csv | followup/robust/cases_proof.json | followup/robust/alkali.csv", "python -B followup/robust/verify.py --deep", "쌍별 최악 등급의 합집합. 128개 표기 중 서로 다른 그룹표 96개"),
+        ("4.11", "Table 4.52 기존 모군 고정과 구획 재배치", DATA + " | followup/route/route.csv | followup/robust/proof.csv",
+         "followup.robust.nested.evaluate", "followup/robust/nested.csv | followup/robust/nested_proof.csv", "python -B followup/robust/verify.py --deep", "49개 단계별 6개 범위. 모군 사이에 구획을 공유할 수 없음"),
+        ("4.11", "Table 4.52 최적 배치까지 최소 이동", DATA + " | followup/route/route.csv | followup/robust/proof.csv",
+         "followup.robust.relocation.run | followup.robust.lower.verify", "followup/robust/relocation.csv | followup/robust/updated.csv | followup/robust/changes.csv | followup/robust/movement_bounds.csv", "python -B followup/robust/verify.py --deep", "두 출발점을 별도로 계산. 변경 기록 수이며 물류 비용 제외"),
+        ("4.11", "Table 4.53 공통 구획을 유지한 연속 축소", DATA + " | followup/robust/proof.csv | followup/robust/route_cells.csv",
+         "followup.robust.sequence.evaluate", "followup/robust/sequence.csv | followup/robust/merges.csv", "python -B followup/robust/verify.py --deep", "하한이 일치한 격리 전 쌍 수만 최적. 경로의 최소 누적 이동 미주장"),
+        ("4.11", "Table 4.54 T0943 판정 정보의 가치", DATA + " | followup/robust/model.py | followup/reclassification/ratings.csv",
+         "followup.robust.adaptive.run", "followup/robust/adaptive.csv | followup/robust/adaptive_proof.json", "python -B followup/robust/verify.py --deep", "8번 그룹 포함 여부를 배치 전 정확히 확인한다는 가정"),
     ]
     for j, (section, title, *meta) in enumerate(claims, 1):
         yield _row(title, f"추가 {section} / A{j:02d}", DASH, *meta, "추가", "별도 검산")

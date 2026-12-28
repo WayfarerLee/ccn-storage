@@ -1,5 +1,9 @@
 # 화학물질 적합성 네트워크와 분리보관 배치: 자료와 계산
 
+**[두 물질의 원자료와 강건 최적화](followup/robust/)** · [제형과 SDS](followup/robust/sds_review.md) · [공통 배치](followup/robust/route_cells.csv) · [이동 명세](followup/robust/changes.csv)
+
+기존 767건의 기준 판정에서는 최소 48군입니다. 나머지 765건을 고정하고 글루타르알데히드와 황화수소나트륨의 후보 판정을 모두 만족시키려면 50군이 필요합니다. 208건의 재분류 배경 8개까지 함께 고려하면 공통 최소는 52군입니다. 공개 카드와 대표 화학종의 제형이 같다고 가정하지 않았습니다. `python -B followup/robust/verify.py --deep` 명령으로 검산할 수 있습니다.
+
 **[정의 근거 208건의 재평가와 증명서](followup/reclassification/)** · [물질별 근거](followup/reclassification/ratings.csv) · [시나리오별 결과](followup/reclassification/impact.csv)
 
 기존 판정을 가리고 두 AI가 모두 같은 집합을 제안한 188건 중 53건에서 기존 그룹과 차이가 났습니다. 이 53건을 적용해도 최소 군 수는 48이지만 기존 48군 배치에 비적합 29쌍이 남았습니다. 이를 해소하는 최소 이동은 9건입니다. 두 물질의 중합성과 약염기성 판정에 따라 최소 군 수는 49·50으로도 바뀝니다. 기준 계산은 그대로 보존했고 별도 모형의 검산은 `python -B followup/reclassification/verify.py`로 실행합니다.

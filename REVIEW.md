@@ -1,5 +1,7 @@
 # 주장마다 확인하는 방법
 
+[4.11절 검산](followup/robust/) · `python -B followup/robust/verify.py --deep`으로 여섯 범위, 구획 294건, 이동 최적값 24건, 축소 경로를 확인합니다. 원자료 조사 요약은 [판정 이력](followup/robust/HISTORY_KO.md), 외부 문헌은 [SDS 대조](followup/robust/sds_review.md)에 있습니다.
+
 **[연속 축소와 2차 격리, CAMEO 5,500회 재현](followup/README_KO.md)** · [Table 4.40~4.48](followup/manuscript/index.csv)
 
 설치 후 저장소 루트에서 `python -B followup/reproduce.py`를 실행합니다. 공개 입력으로 두 연구를 다시 계산하고 추가한 표 9개를 대조합니다. 저장된 표만 확인하려면 `--tables-only`를 붙입니다. 아래의 이전 연구 검산과 별도입니다.

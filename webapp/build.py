@@ -96,6 +96,27 @@ def integrated_tables():
     return "\n".join(output)
 
 
+def robust_data():
+    folder = ROOT / "followup" / "robust"
+    out = {}
+    for s in table(folder / "summary.csv"):
+        name = s["scope"]
+        out[name] = dict(q=int(s["minimum"]), I=int(s["I"]), m={}, rows={})
+    for row in table(folder / "relocation.csv"):
+        if row["condition"] == "union":
+            out[row["scope"]]["m"][row["start"]] = int(row["moves"])
+    for row in table(folder / "nested.csv"):
+        if row["lower"] != row["upper"]:
+            raise ValueError("unresolved nested optimum")
+        out[row["scope"]]["rows"][row["k"]] = [int(row["lower"]), int(row["original_I"])]
+    for row in table(folder / "sequence.csv"):
+        if int(row["k"]) <= 49:
+            out[row["scope"]]["rows"][row["k"]] += [int(row[f]) for f in ("union_I", "exact_I", "cell_C")]
+    if len(out) != 6 or any(len(v["m"])!=2 or len(v["rows"])!=49 or any(len(r)!=5 for r in v["rows"].values()) for v in out.values()):
+        raise ValueError("robust coverage")
+    return out
+
+
 def build():
     groups = table(DATA / "groups.csv")
     hazards = {r["hazard"]: r["name_ko"] for r in table(DATA / "hazards.csv")}
@@ -125,7 +146,7 @@ def build():
         raise ValueError("incomplete follow-up results")
     metrics = ("changed", "added", "incompatible", "min_groups", "A_initial", "A_cells", "B_initial", "B_cells")
     scenarios = [dict(ids=r["ids"], **{key: int(r[key]) for key in metrics}) for r in cases]
-    parts = dict(__REC__=rows, __REL__=rules, __KO__={r["group"]: r["name_ko"] for r in groups}, __EN__={r["group"]: r["name_en"] for r in groups},
+    parts = dict(__ROBUST__=robust_data(), __REC__=rows, __REL__=rules, __KO__={r["group"]: r["name_ko"] for r in groups}, __EN__={r["group"]: r["name_en"] for r in groups},
                  __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values,
                  __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints, __RG_EVENTS__=events,
                  __ISO_ROWS__=[r for r in isolation if 12 <= r["k"] <= 21],

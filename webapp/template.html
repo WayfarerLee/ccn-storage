@@ -176,6 +176,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <button type="button" id="to-events">표 4.8 사건 찾기</button>
 <button type="button" id="to-iso">48구획 조건</button>
 <button type="button" id="to-route">49군부터 누적 이동</button>
+<button type="button" id="to-robust">강건 최적화</button>
 <button type="button" id="to-six">판정 대안 64가지</button>
 <button type="button" id="to-run">재현 방법</button>
 </nav>
@@ -295,6 +296,18 @@ a{color:var(--accent);text-underline-offset:3px}
 <ul id="route-conflicts"></ul>
 <p><a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/route/README_KO.md" target="_blank" rel="noopener noreferrer">경로와 하한 검산 방법</a> · <a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/route/results.csv" target="_blank" rel="noopener noreferrer">48개 전환 결과표 CSV</a></p>
 </section>
+<section class="rg-explorer" aria-labelledby="robust-title">
+<h2 id="robust-title" tabindex="-1">판정이 달라져도 유지할 하나의 배치</h2>
+<p>글루타르알데히드와 황화수소나트륨의 대표 화학종과 제품 카드를 구분했습니다. 어느 한 경우에라도 비적합한 쌍은 같은 구획에 넣지 않습니다. 실물의 안전을 보증하는 계산은 아닙니다.</p>
+<div class="bar"><div><label for="rb-scope">판정 범위</label><select id="rb-scope">
+<option value="Duo">두 물질 · 16조건</option><option value="Consensus">기준과 일치안 · 32조건</option>
+<option value="Legacy">이전 대안 결합</option><option value="Review">재분류 배경 8개 · 128조건</option>
+<option value="Mix">기록별 독립 선택</option><option value="Cards">관련 카드까지 확대</option></select></div>
+<div><label for="rb-k">상위 군 수</label><select id="rb-k"></select></div></div>
+<div id="rb-answer" aria-live="polite"></div>
+<p class="mute">이동은 기존 배치에서 최소 군 수의 완전 분리 배치로 한 번 전환할 때 바뀌는 기록 수입니다. 연속 축소 예시의 출발점은 별도로 구성했습니다. 주의 쌍은 쌍별 최고 등급이 주의인 경우를 셉니다.</p>
+<p><a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/robust/README.md" target="_blank" rel="noopener noreferrer">두 물질의 SDS, 강건 배치와 증명서 ↗</a></p>
+</section>
 <section class="rg-explorer" aria-labelledby="six-title">
 <h2 id="six-title" tabindex="-1">여섯 기록의 판정을 바꾼 64가지 경우</h2>
 <p>대안이 있는 13건 중 여섯 건만 바꾸고 나머지 일곱 건은 고정했습니다. 어떤 판정인지 확인한 뒤 각 경우에 필요한 최소 구획 수를 구했습니다. A와 B는 기준 판정에서 각각 52쌍과 56쌍을 남긴 두 가지 초기 23군 배치입니다.</p>
@@ -409,6 +422,24 @@ const stored=k=>REC.map(r=>r[6][k-1]);
 __REVIEW_CODE__
 
 // The browser presents the saved bounds. verify48.py checks the certificates.
+const ROBUST=__ROBUST__;
+function initRobust($){
+ const a=$('rb-scope'),b=$('rb-k');
+ b.innerHTML=Array.from({length:49},(_,i)=>'<option>'+ (49-i)+'</option>').join(''); b.value='23';
+ function display(){
+   const s=ROBUST[a.value],[fixed,old,pre,exact,c]=s.rows[b.value], f=x=>x.toLocaleString('ko-KR');
+   $('rb-answer').innerHTML=`<p>이 범위에서 한 번이라도 비적합한 쌍은 <strong>${f(s.I)}쌍</strong>입니다. 공통 배치의 최소 군 수는 <strong>${s.q}군</strong>입니다.</p>
+   <p>기존 48군에서 최소 ${s.m[48]}건, 49군에서 최소 ${s.m[49]}건을 옮기면 됩니다.</p>
+   <table><thead><tr><th>${b.value}군의 조건</th><th>결과</th></tr></thead><tbody>
+   <tr><td>기존 내부 구획까지 그대로 사용</td><td>비적합 ${f(old)}쌍</td></tr>
+   <tr><td>기존 상위 군 안에서만 다시 분리</td><td>최소 ${fixed}구획</td></tr>
+   <tr><td>공통 배치로 축소할 때 격리 전</td><td>비적합 ${f(pre)}쌍 (${exact?'최솟값':'배치 예시'})</td></tr>
+   <tr><td>공통 배치로 축소한 뒤 ${s.q}구획 내</td><td>비적합 0쌍 · 주의 ${f(c)}쌍</td></tr></tbody></table>`;
+ }
+ a.onchange=b.onchange=display;
+ $('to-robust').onclick=()=>{const h=$('robust-title');h.focus();h.scrollIntoView()};
+ display();
+}
 const ISO48=__ISO48__;
 const ISO_PRIOR=__ISO_PRIOR__;
 function initIsolation48($){
@@ -568,6 +599,7 @@ function mine(){
   z.innerHTML=`<p>기록 ${num(labels.size)}건, 군 ${num(k)}개. 비적합 쌍 <b>${num(b)}</b>, 주의 쌍 <b>${num(c)}</b></p>`+(labels.size<N?`<p class="mute">767건 가운데 ${num(N-labels.size)}건이 빠져 있어 논문의 최솟값과 견주지 않습니다.</p>`:!p?`<p>군이 ${k>49?'49개보다 많아':'하나도 없어'} 견줄 값이 없습니다.</p>`:b<low?`<p class="no">논문의 최솟값 ${p[0]}쌍보다 적습니다. 배치를 저장소의 이슈로 알려 주십시오.</p>`:`<p>${k}군에서 논문의 최솟값은 ${p[0]}쌍입니다. ${b===low?'같은 값입니다.':`이 배치는 ${num(b-low)}쌍이 더 많습니다.`}</p>`);
 }
 initReview($);
+initRobust($);
 initIsolation48($);
 initRoute49($);
 function tab(i){if(![1,2,3,4].includes(i))i=1;for(const x of[1,2,3,4]){$('t'+x).setAttribute('aria-selected',x===i);$('t'+x).tabIndex=x===i?0:-1;$('p'+x).hidden=x!==i}if(i===2)verify()}

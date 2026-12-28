@@ -166,7 +166,8 @@ class Webapp(unittest.TestCase):
         for suffix in ("", "/blob/main/REVIEW.md", "/blob/main/CLAIMS.csv", "/blob/main/EDITION5.md",
                        "/blob/main/followup/README_KO.md", "/blob/main/followup/route/README_KO.md",
                        "/blob/main/followup/route/results.csv", "/blob/main/followup/tradeoff/README_KO.md",
-                       "/blob/main/followup/reclassification/README.md"):
+                       "/blob/main/followup/reclassification/README.md",
+                       "/blob/main/followup/robust/README.md"):
             anchor = '<a href="https://github.com/WayfarerLee/ccn-storage' + suffix + '" target="_blank" rel="noopener noreferrer">'
             self.assertEqual(html.count(anchor), 1)
             html = html.replace(anchor, "<a>")

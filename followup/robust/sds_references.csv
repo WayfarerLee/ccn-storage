@@ -1,0 +1,19 @@
+key,issuer,source,locator,finding,limit,url,accessed
+C1,NOAA CAMEO,8707,Reactivity Profile / Reactive Groups,글루타르알데히드 용액에 5·76·100 배정. 가열 및 물과 관련된 중합을 경고. UN2810.,수용액에 대한 자료이며 특정 공급사나 무수 단량체로 자동 확장하지 않는다.,https://cameochemicals.noaa.gov/chemical/8707,2026-12-28
+C2,NOAA CAMEO,7784,Title / Chemical Identifiers / Reactive Groups,결정수 25% 미만의 황화수소나트륨 고체에 33·61 배정. UN2318.,다른 수화 범위에는 직접 대응하지 않는다.,https://cameochemicals.noaa.gov/chemical/7784,2026-12-28
+C3,NOAA CAMEO,4498,Chemical Identifiers / Reactive Groups,황화수소나트륨 용액에 33·61·100 배정. UN2922.,다른 성분이 포함된 특정 제품의 전체 배정은 별도 검토한다.,https://cameochemicals.noaa.gov/chemical/4498,2026-12-28
+U1,NOAA CAMEO,UN2318,Material Names / Hazmat Table,결정수 25% 미만의 황화수소나트륨. 연결된 물질 카드 1개.,운송번호 자체에서 그룹을 산출하지 않았다.,https://cameochemicals.noaa.gov/unna/2318,2026-12-28
+U2,NOAA CAMEO,UN2949,Material Names / Hazmat Table,결정수 25% 이상의 황화수소나트륨. 해당 운송번호에 대응 권고가 담긴 화학물질 카드가 연결되어 있지 않다.,수화수 x 및 그룹의 직접 배정을 이 번호만으로 확정하지 않는다.,https://cameochemicals.noaa.gov/unna/2949,2026-12-28
+R5,NOAA CAMEO,5,Aldehydes / Reactivity,알데히드의 자체 축합·중합 가능성 및 산·염기에 의한 촉진을 설명한다.,5번을 가졌다고 76번을 반드시 함께 부여하는 규칙은 아니다.,https://cameochemicals.noaa.gov/react/5,2026-12-28
+R10,NOAA CAMEO,10,"Bases, Strong / Reactivity / Other Characteristics","강염기의 수용액 pH에 대해 반응성 설명은 12 이상, 기타 특성에서는 12 초과를 기술한다.",정확히 12일 때의 일률적인 경계 규칙을 도입하지 않는다.,https://cameochemicals.noaa.gov/react/10,2026-12-28
+R33,NOAA CAMEO,33,"Sulfides, Inorganic / Examples",황화수소나트륨이 무기 황화물의 예로 명시된다.,동시에 다른 그룹을 가질 가능성을 배제하지 않는다.,https://cameochemicals.noaa.gov/react/33,2026-12-28
+R45,NOAA CAMEO,45,"Reducing Agents, Strong / Other Characteristics",상온에서 물 또는 산소와 격렬히 반응할 수 있고 다른 그룹에서 이미 다루지 않는 환원제를 대상으로 설명한다.,강환원제라는 외부 서술만으로 이 그룹을 자동 배정하지 않는다.,https://cameochemicals.noaa.gov/react/45,2026-12-28
+R60,NOAA CAMEO,60,"Acids, Weak / Other Characteristics",약산의 특성으로 산 해리 및 pH 범위를 설명한다.,혼합 제품의 pH를 모든 성분의 개별 그룹에 전사하지 않는다.,https://cameochemicals.noaa.gov/react/60,2026-12-28
+R61,NOAA CAMEO,61,"Bases, Weak / Other Characteristics",약염기의 특성으로 7과 12 사이의 pH 등을 제시한다.,특정 제품의 pH 하나에만 의존하지 않고 C2와 C3의 명시 배정을 구분했다.,https://cameochemicals.noaa.gov/react/61,2026-12-28
+R76,NOAA CAMEO,76,Polymerizable Compounds / Reactivity,중합에 따른 발열과 저장 안정성에 영향을 미치는 조건을 설명한다.,글루타르알데히드 용액에 대한 배정은 C1에서 확인했다. 이 문서가 모든 제형의 중합 경로를 입증하지 않는다.,https://cameochemicals.noaa.gov/react/76,2026-12-28
+R100,NOAA CAMEO,100,Water and Aqueous Solutions / Other Characteristics,수용액뿐 아니라 물을 포함한 일부 고체의 물 성분도 다룬다.,수화물 명칭만으로 100번을 일률적으로 부여하거나 배제하지 않는다.,https://cameochemicals.noaa.gov/react/100,2026-12-28
+P1,ATSDR,Toxicological Profile for Glutaraldehyde (2017),4.1,수용액의 화학종은 pH·농도·온도에 따라 달라질 수 있다.,주성분 명칭만으로 용액 속 화학종과 함량을 확정하지 않는다.,https://www.ncbi.nlm.nih.gov/books/NBK591677/,2026-12-28
+P2,ATSDR,Toxicological Profile for Glutaraldehyde (2017),5.1 / 5.3,"2017년 문헌은 무수물의 불안정성, 여러 농도의 시판 용액과 pH에 따른 중합 경향을 기술한다.",발행 시점의 문헌 검토이며 특정 연구용 시료의 유통 이력이나 현재 시장 전체를 증명하지 않는다.,https://www.ncbi.nlm.nih.gov/books/NBK591667/,2026-12-28
+I1,ILO / WHO,ICSC 0158 (2017-04),Chemical dangers / UN,글루타르알데히드를 강환원제로 기술하고 강염기·강산·강산화제와의 반응을 지적한다. UN2810.,R45의 별도 정의에 비추어 카드의 서술과 그룹 배정을 구분한다.,https://inchem.org/documents/icsc/icsc/eics0158.htm,2026-12-28
+I2,ILO / WHO,ICSC 0352 (2018-05),Chemical dangers / UN,글루타르알데히드 50% 수용액에도 강환원제 서술이 있다. UN2810.,제형 표기만으로 모든 공급사 제품의 운송번호 및 반응성 그룹이 동일하다고 보지 않는다.,https://inchem.org/documents/icsc/icsc/eics0352.htm,2026-12-28
+I3,ILO / WHO,ICSC 1710 (2008-04),Chemical dangers / Notes,NaHS의 수용액을 강염기로 기술하고 UN2318과 UN2949의 결정수 기준을 구분한다.,C3의 61번과 표현이 다르다. 이 자료는 CAMEO의 10번 배정 문서가 아니다.,https://inchem.org/documents/icsc/icsc/eics1710.htm,2026-12-28
