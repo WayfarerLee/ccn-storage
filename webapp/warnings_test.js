@@ -27,6 +27,9 @@ function el(id) {
   return nodes.get(id);
 }
 el('f').value='9';
+// In a browser a single-select defaults to its first option. The mock has no HTML parser.
+const scopes=[...html.match(/<select id="rb-scope">([\s\S]+?)<\/select>/)[1].matchAll(/<option value="(\w+)">/g)].map(m=>m[1]);
+el('rb-scope').value=scopes[0];
 vm.runInNewContext(script, {
   document:{getElementById:el, createElement:()=>({})}, URLSearchParams,
   location:{hash:'#a=T0112&b=T0394'}
@@ -36,6 +39,19 @@ const rows = el('list').innerHTML.split('<tr>'), index = rows.findIndex(x=>x.inc
 const listShowsChange = index>=0 && rows[index].includes('판정 보류') &&
   /기준 × 기준.*>적합</.test(rows[index]) && /대안 × 기준.*>비적합</.test(rows[index+1]);
 const assert = require('assert').strict;
+assert.deepEqual(scopes,['Duo','Consensus','Legacy','Review','Mix','Cards']);
+for(const scope of scopes){
+  el('rb-scope').value=scope;
+  el('rb-scope').onchange();
+  for(let k=1;k<=49;k++){
+    el('rb-k').value=String(k);
+    el('rb-k').onchange();
+    const text=el('rb-answer').innerHTML;
+    assert.ok(text.includes('>'+k+'군의 조건<'));
+    assert.ok(text.includes('비적합 0쌍'));
+    assert.doesNotMatch(text,/undefined|NaN/);
+  }
+}
 // Only test input shape. Deliberately invalid check digits, no real identifiers.
 for(const query of ['00-00-1','CAS 00-00-1','0000000-00-2',' 00‑00‑1 ']){
   el('a').value=query;
