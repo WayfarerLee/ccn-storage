@@ -23,7 +23,7 @@ const stats = vm.runInNewContext(script + `
 // 실제 조회 함수가 카드와 상대 표에 쓰는 문구를 최소한의 DOM으로 검사한다.
 const nodes = new Map();
 function el(id) {
-  if (!nodes.has(id)) nodes.set(id, {value:'', innerHTML:'', textContent:'', setAttribute(){}, append(){}});
+  if (!nodes.has(id)) nodes.set(id, {value:'', innerHTML:'', textContent:'', style:{}, setAttribute(){}, append(){}});
   return nodes.get(id);
 }
 el('f').value='9';
