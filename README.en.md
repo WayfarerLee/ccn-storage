@@ -1,5 +1,8 @@
 # Chemical compatibility network and segregated storage: data and computations
 
+**[Successive consolidation at the conditional optimum](followup/route/README_KO.md)** · [Results](followup/route/results.csv). Starting at the fixed K=49 layout, every step meets the proved Table 4.14 cost and refines into 48 independent cells. Exact minimum cumulative transfers are certified separately for each stop from 48 through 27. The optima do not all coexist on one route. The minimum to K=1 lies between 1,613 and 1,804 transfers. Run `python -B followup/route/verify.py --workers 6 --full` after installing the requirements and a C++17 compiler.
+
+
 **[Sequential consolidation, secondary isolation and 5,500 simulated inventories](followup/README_KO.md)** · [Tables 4.40–4.48](followup/manuscript/index.csv)
 
 After installing the pinned requirements, run `python -B followup/reproduce.py` from the repository root. This rebuilds both studies, including all 5,500 simulations from anonymized profile frequencies, and checks nine new tables. Add `--tables-only` for a quick comparison using saved results. The earlier checks below are separate. These simulations evaluate model performance and do not establish physical safety.

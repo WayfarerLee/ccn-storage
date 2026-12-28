@@ -376,6 +376,16 @@ def _additional():
         ("4.3", "1~48군에서 모군을 유지한 완전 분리와 초기 비용", DATA, CODE48,
          CONFLICT + " | " + FILES48, CHECK48,
          "2·3군은 28,871·13,146쌍, 12~14군은 465·370·302쌍. 4~11군은 7,560·4,623·2,992·2,042·1,474·1,103·804·599쌍으로 확정"),
+        ("4.8.4", "49군 고정 출발과 단계별 48구획 조건부 최적 배치의 누적 이동", DATA + " | " + BASE,
+         "followup.route.verify.main | followup.route.route_data.costs | followup.route.prefix.verify.case27 | "
+         "followup.route.suffix.suffix.solve | followup.route.projection.families | followup.route.temporal.verify_temporal.verify | "
+         "followup.route.middle.middle.solve | followup.route.bridge.audit",
+         "followup/route/results.csv | followup/route/internal.csv | followup/route/route.csv | followup/route/bridge.json | "
+         "followup/route/prefix/prices.json | followup/route/prefix/prices27.json | followup/route/prefix/size_two.json | "
+         "followup/route/prefix/parents23.csv | followup/route/prefix/colors23.csv | followup/route/temporal/witness_14.csv | "
+         "followup/route/README_KO.md | followup/isolation/results48.csv",
+         "python -B followup/route/verify.py --workers 6 --full",
+         "27~48군의 22개 종료점별 최소 이동 확정. 1군까지 1,613~1,804건. 내부 칸 변경 별도"),
     ]
     for j, (section, title, *meta) in enumerate(claims, 1):
         yield _row(title, f"추가 {section} / A{j:02d}", DASH, *meta, "추가", "별도 검산")

@@ -74,6 +74,14 @@ a{color:var(--accent);text-underline-offset:3px}
 #iso-complete td:last-child{text-align:center}
 #iso-history th[scope=col]{vertical-align:bottom}
 #iso-history td:nth-child(3){font-weight:700}
+#route-reading{margin:8px 0 0}
+#route-summary{color:var(--accent);font-weight:700}
+#route-comparison{margin-top:12px}
+#route-comparison tbody tr:last-child>*{color:var(--accent);font-weight:700}
+#route-comparison th[scope=col]{vertical-align:bottom}
+.route-bar{display:block;height:5px;border-radius:3px;margin:5px 0 2px auto;min-width:1px;background:currentColor}
+#route-bounds{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#route-range{font-variant-numeric:tabular-nums}
 @media(max-width:520px){
  .iso-compare{padding:14px}.iso-pick{gap:8px}.iso-pick input{flex-basis:100%}
  .iso-stats{grid-template-columns:1fr;gap:5px;margin:12px 0}
@@ -166,6 +174,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <nav class="study-links" aria-label="공개 검산 결과 항목">
 <button type="button" id="to-events">표 4.8 사건 찾기</button>
 <button type="button" id="to-iso">48구획 조건</button>
+<button type="button" id="to-route">49군부터 누적 이동</button>
 <button type="button" id="to-six">판정 대안 64가지</button>
 <button type="button" id="to-run">재현 방법</button>
 </nav>
@@ -258,6 +267,31 @@ a{color:var(--accent);text-underline-offset:3px}
 <pre>python -B followup/isolation/verify48.py . --workers 7</pre>
 <p><b>전체 검산</b>은 기본 검산에 더해 15~21군의 조건부 하한과 제약 전 최솟값의 증명까지 다시 검사합니다. 제약 전 결과는 <code>results/bounds.csv</code>에 저장됩니다.</p>
 <pre>python -B followup/isolation/verify48.py . --workers 7 --full</pre>
+</section>
+<section class="rg-explorer" aria-labelledby="route-title">
+<h2 id="route-title" tabindex="-1">49군에서 하나씩 줄일 때의 누적 이동</h2>
+<p>기존 49군에서 출발해 한 번에 한 군씩 줄입니다. 두 경로 모두 매 단계에서 표 4.14의 조건부 최솟값을 달성하고, 모군 안을 나눈 48구획에는 비적합 쌍이 없습니다. 군 수마다 따로 구한 공개 배치를 연결했을 때와 전체 경로의 이동을 줄인 결과를 비교합니다.</p>
+<p id="route-summary"></p>
+<div class="iso-compare">
+<div class="iso-pick">
+<label for="route-k">종료 군 수</label><select id="route-k" aria-controls="route-card"></select>
+<input id="route-slider" aria-label="종료 군 수 조절" aria-controls="route-card" type="range" min="1" max="48" value="1" step="1" dir="rtl">
+</div>
+<div id="route-card" aria-live="polite" aria-atomic="true">
+<p id="route-reading"></p>
+<table class="study-table" id="route-comparison" aria-label="두 경로의 한 단계 이동과 49군부터의 누적 이동">
+<thead><tr><th scope="col">배치 경로</th><th scope="col" class="r" id="route-step-label">이번 이동</th><th scope="col" class="r">누적 이동</th></tr></thead>
+<tbody>
+<tr><th scope="row">공개 배치 연결</th><td class="r" id="published-step"></td><td class="r"><span id="published-total"></span><span id="published-bar" aria-hidden="true" class="route-bar"></span></td></tr>
+<tr><th scope="row">전체 경로 개선안</th><td class="r" id="route-step"></td><td class="r"><span id="route-total"></span><span id="route-bar" aria-hidden="true" class="route-bar"></span></td></tr>
+</tbody></table>
+<p id="route-bounds"><strong id="route-range"></strong> <span id="route-status"></span></p>
+</div>
+</div>
+<p class="mute">군 이름만 바꾼 경우는 이동으로 세지 않습니다. 전후 두 군에 공통으로 남는 기록이 가장 많도록 군을 일대일로 대응시킨 뒤 모군이 바뀐 기록만 셉니다. 같은 기록을 다시 옮기면 다시 세고 모군 안에서 칸만 바꾸는 이동은 제외합니다.</p>
+<p><strong>어디에서 멈출지에 따라 가장 적게 옮기는 경로가 달라집니다.</strong> 27~48군은 종료점별 최소 누적 이동이 확정됐습니다. 아래 세 조합에서는 앞 단계와 뒷 단계의 최소 누적 이동을 한 경로에서 동시에 달성할 수 없습니다.</p>
+<ul id="route-conflicts"></ul>
+<p><a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/route/README_KO.md" target="_blank" rel="noopener noreferrer">경로와 하한 검산 방법</a> · <a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/route/results.csv" target="_blank" rel="noopener noreferrer">48개 전환 결과표 CSV</a></p>
 </section>
 <section class="rg-explorer" aria-labelledby="six-title">
 <h2 id="six-title" tabindex="-1">여섯 기록의 판정을 바꾼 64가지 경우</h2>
@@ -709,6 +743,42 @@ function initIsolation48($){
   show(4);
 }
 
+const ROUTE49=[{"k":48,"conditional":0,"published_step":4,"published_total":4,"route_step":2,"route_total":2,"lower":2,"upper":2,"status":"exact"},{"k":47,"conditional":1,"published_step":210,"published_total":214,"route_step":1,"route_total":3,"lower":3,"upper":3,"status":"exact"},{"k":46,"conditional":2,"published_step":189,"published_total":403,"route_step":49,"route_total":52,"lower":4,"upper":4,"status":"exact"},{"k":45,"conditional":3,"published_step":211,"published_total":614,"route_step":1,"route_total":53,"lower":5,"upper":5,"status":"exact"},{"k":44,"conditional":4,"published_step":188,"published_total":802,"route_step":1,"route_total":54,"lower":6,"upper":6,"status":"exact"},{"k":43,"conditional":5,"published_step":213,"published_total":1015,"route_step":14,"route_total":68,"lower":7,"upper":7,"status":"exact"},{"k":42,"conditional":6,"published_step":2,"published_total":1017,"route_step":2,"route_total":70,"lower":8,"upper":8,"status":"exact"},{"k":41,"conditional":7,"published_step":260,"published_total":1277,"route_step":2,"route_total":72,"lower":9,"upper":9,"status":"exact"},{"k":40,"conditional":8,"published_step":261,"published_total":1538,"route_step":1,"route_total":73,"lower":10,"upper":10,"status":"exact"},{"k":39,"conditional":9,"published_step":246,"published_total":1784,"route_step":1,"route_total":74,"lower":11,"upper":11,"status":"exact"},{"k":38,"conditional":10,"published_step":288,"published_total":2072,"route_step":1,"route_total":75,"lower":12,"upper":12,"status":"exact"},{"k":37,"conditional":11,"published_step":297,"published_total":2369,"route_step":2,"route_total":77,"lower":14,"upper":14,"status":"exact"},{"k":36,"conditional":12,"published_step":283,"published_total":2652,"route_step":2,"route_total":79,"lower":16,"upper":16,"status":"exact"},{"k":35,"conditional":13,"published_step":1,"published_total":2653,"route_step":2,"route_total":81,"lower":18,"upper":18,"status":"exact"},{"k":34,"conditional":14,"published_step":1,"published_total":2654,"route_step":33,"route_total":114,"lower":20,"upper":20,"status":"exact"},{"k":33,"conditional":15,"published_step":1,"published_total":2655,"route_step":5,"route_total":119,"lower":38,"upper":38,"status":"exact"},{"k":32,"conditional":16,"published_step":301,"published_total":2956,"route_step":18,"route_total":137,"lower":70,"upper":70,"status":"exact"},{"k":31,"conditional":19,"published_step":238,"published_total":3194,"route_step":3,"route_total":140,"lower":72,"upper":72,"status":"exact"},{"k":30,"conditional":22,"published_step":232,"published_total":3426,"route_step":17,"route_total":157,"lower":74,"upper":74,"status":"exact"},{"k":29,"conditional":25,"published_step":275,"published_total":3701,"route_step":31,"route_total":188,"lower":76,"upper":76,"status":"exact"},{"k":28,"conditional":28,"published_step":229,"published_total":3930,"route_step":32,"route_total":220,"lower":78,"upper":78,"status":"exact"},{"k":27,"conditional":31,"published_step":265,"published_total":4195,"route_step":21,"route_total":241,"lower":101,"upper":101,"status":"exact"},{"k":26,"conditional":36,"published_step":425,"published_total":4620,"route_step":12,"route_total":253,"lower":104,"upper":128,"status":"open"},{"k":25,"conditional":42,"published_step":19,"published_total":4639,"route_step":4,"route_total":257,"lower":107,"upper":131,"status":"open"},{"k":24,"conditional":48,"published_step":20,"published_total":4659,"route_step":16,"route_total":273,"lower":110,"upper":144,"status":"open"},{"k":23,"conditional":56,"published_step":55,"published_total":4714,"route_step":58,"route_total":331,"lower":114,"upper":203,"status":"open"},{"k":22,"conditional":66,"published_step":20,"published_total":4734,"route_step":5,"route_total":336,"lower":118,"upper":336,"status":"open"},{"k":21,"conditional":77,"published_step":37,"published_total":4771,"route_step":27,"route_total":363,"lower":133,"upper":363,"status":"open"},{"k":20,"conditional":92,"published_step":24,"published_total":4795,"route_step":6,"route_total":369,"lower":142,"upper":369,"status":"open"},{"k":19,"conditional":111,"published_step":324,"published_total":5119,"route_step":5,"route_total":374,"lower":175,"upper":374,"status":"open"},{"k":18,"conditional":135,"published_step":426,"published_total":5545,"route_step":24,"route_total":398,"lower":191,"upper":398,"status":"open"},{"k":17,"conditional":162,"published_step":298,"published_total":5843,"route_step":31,"route_total":429,"lower":289,"upper":429,"status":"open"},{"k":16,"conditional":195,"published_step":307,"published_total":6150,"route_step":8,"route_total":437,"lower":296,"upper":437,"status":"open"},{"k":15,"conditional":242,"published_step":301,"published_total":6451,"route_step":29,"route_total":466,"lower":306,"upper":466,"status":"open"},{"k":14,"conditional":302,"published_step":312,"published_total":6763,"route_step":41,"route_total":507,"lower":351,"upper":507,"status":"open"},{"k":13,"conditional":370,"published_step":370,"published_total":7133,"route_step":23,"route_total":530,"lower":352,"upper":530,"status":"open"},{"k":12,"conditional":465,"published_step":302,"published_total":7435,"route_step":14,"route_total":544,"lower":398,"upper":544,"status":"open"},{"k":11,"conditional":599,"published_step":279,"published_total":7714,"route_step":48,"route_total":592,"lower":466,"upper":592,"status":"open"},{"k":10,"conditional":804,"published_step":216,"published_total":7930,"route_step":46,"route_total":638,"lower":497,"upper":638,"status":"open"},{"k":9,"conditional":1103,"published_step":306,"published_total":8236,"route_step":35,"route_total":673,"lower":532,"upper":673,"status":"open"},{"k":8,"conditional":1474,"published_step":243,"published_total":8479,"route_step":100,"route_total":773,"lower":590,"upper":773,"status":"open"},{"k":7,"conditional":2042,"published_step":227,"published_total":8706,"route_step":57,"route_total":830,"lower":647,"upper":830,"status":"open"},{"k":6,"conditional":2992,"published_step":160,"published_total":8866,"route_step":76,"route_total":906,"lower":712,"upper":906,"status":"open"},{"k":5,"conditional":4623,"published_step":195,"published_total":9061,"route_step":73,"route_total":979,"lower":783,"upper":979,"status":"open"},{"k":4,"conditional":7560,"published_step":302,"published_total":9363,"route_step":183,"route_total":1162,"lower":966,"upper":1162,"status":"open"},{"k":3,"conditional":13146,"published_step":126,"published_total":9489,"route_step":106,"route_total":1268,"lower":1071,"upper":1268,"status":"open"},{"k":2,"conditional":28871,"published_step":328,"published_total":9817,"route_step":328,"route_total":1596,"lower":1399,"upper":1596,"status":"open"},{"k":1,"conditional":100662,"published_step":208,"published_total":10025,"route_step":208,"route_total":1804,"lower":1613,"upper":1804,"status":"open"}];
+function initRoute49($){
+  const picker=$('route-k'),slider=$('route-slider'),row=k=>ROUTE49[48-Number(k)];
+  const moves=n=>num(n)+'건',last=row(1);
+  picker.innerHTML=ROUTE49.map(r=>'<option value="'+r.k+'">'+r.k+'군</option>').join('');
+  $('route-summary').textContent='49군에서 1군까지 공개 배치를 연결하면 '+moves(last.published_total)+
+    ', 개선안은 '+moves(last.route_total)+'을 옮깁니다. 누적 이동이 '+moves(last.published_total-last.route_total)+
+    ' 줄었습니다. 전체 경로의 최소 누적 이동은 아직 확정되지 않았습니다.';
+  const endpoint=k=>k+'군 '+moves(row(k).lower);
+  $('route-conflicts').innerHTML=[34,33,28].map(k=>'<li>'+endpoint(k)+' → '+endpoint(k-1)+'</li>').join('');
+  $('to-route').onclick=()=>{const title=$('route-title');title.focus();title.scrollIntoView()};
+  function show(k){
+    const r=row(k);
+    picker.value=slider.value=String(r.k);
+    slider.setAttribute('aria-valuetext',r.k+'군');
+    $('route-step-label').textContent=(r.k+1)+'→'+r.k+'군 이동';
+    $('route-reading').textContent=r.k+'군의 격리 전 비적합은 두 경로 모두 '+num(r.conditional)+'쌍입니다.';
+    for(const name of ['published','route']){
+      const total=r[name+'_total'];
+      $(name+'-step').textContent=moves(r[name+'_step']);
+      $(name+'-total').textContent=moves(total);
+      $(name+'-bar').style.width=100*total/Math.max(r.route_total,r.published_total)+'%';
+    }
+    const exact=r.status==='exact';
+    $('route-range').textContent=r.k+'군에서 멈출 때 최소 누적 이동 '+
+      (exact?moves(r.lower)+' 확정':num(r.lower)+'~'+moves(r.upper)+' · 미확정');
+    $('route-status').textContent=exact?
+      (r.route_total===r.lower?'개선안도 이 종료점의 최솟값을 달성합니다.':
+       '개선안은 이 종료점의 최솟값보다 '+moves(r.route_total-r.lower)+' 더 옮깁니다.'):
+      '적어도 '+moves(r.lower)+'이 필요하고 '+moves(r.upper)+'으로 도달한 경로가 있습니다.';
+  }
+  picker.onchange=()=>show(picker.value);
+  slider.oninput=()=>show(slider.value);
+  show(1);
+}
+
 if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),gn=i=>`<span title="${esc(EN[i])}">${esc(KO[i])}&nbsp;(${i})</span>`,fix=x=>x===null?'':x.toFixed(2);
 let memory=23;
@@ -781,6 +851,7 @@ function mine(){
 }
 initReview($);
 initIsolation48($);
+initRoute49($);
 function tab(i){if(![1,2,3,4].includes(i))i=1;for(const x of[1,2,3,4]){$('t'+x).setAttribute('aria-selected',x===i);$('t'+x).tabIndex=x===i?0:-1;$('p'+x).hidden=x!==i}if(i===2)verify()}
 for(const i of[1,2,3,4]){$('t'+i).onclick=()=>tab(i);$('t'+i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:3}[e.key];if(d){const j=(i-1+d)%4+1;tab(j);$('t'+j).focus()}}}
 for(const i of['a','b','f'])$(i).oninput=show;

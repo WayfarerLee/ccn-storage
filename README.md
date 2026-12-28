@@ -1,5 +1,10 @@
 # 화학물질 적합성 네트워크와 분리보관 배치: 자료와 계산
 
+**[49군에서 매 단계 48구획 최솟값을 유지하는 경로](followup/route/README_KO.md)** · [48개 종료점 비교](followup/route/results.csv) · [웹 검산](https://wayfarerlee.github.io/ccn-storage/#tab=4)
+
+27~48군에서 멈출 때의 최소 누적 이동량 22개를 각각 확정했습니다. 모든 종료점의 최솟값을 한 경로에서 함께 달성할 수 없습니다. 1군까지 가는 경로는 최소 1,613건이 필요하고 1,804건을 달성했습니다. 전체 재검산은 `python -B followup/route/verify.py --workers 6 --full`로 실행합니다.
+
+
 **[연속 축소와 2차 격리, CAMEO 5,500회 재현](followup/README_KO.md)** · [Table 4.40~4.48](followup/manuscript/index.csv)
 
 설치 후 저장소 루트에서 `python -B followup/reproduce.py`를 실행합니다. 공개 입력으로 두 연구를 다시 계산하고 추가한 표 9개를 대조합니다. 저장된 표만 확인하려면 `--tables-only`를 붙입니다. 아래의 이전 연구 검산과 별도입니다.

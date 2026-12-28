@@ -1,0 +1,29 @@
+PASS 3 cases, 16 anchors with forced companions, 32 other anchors
+PASS 62 integer price checks including splits and extra exclusions
+PASS incompatible cumulative minima at K=34/33 and K=33/32. See proof in README_KO.md.
+PASS K=27 direct >=96, repeats >=5 in ordinary case, mixed >=98+4
+PASS 70 at K=32 forces slot 6 outside U. 101 at K=27 requires it inside U.
+PASS K=32..28 cumulative minima incompatible with K=27 cumulative minimum
+PASS K 48 cumulative 2
+PASS K 47 cumulative 3
+PASS K 46 cumulative 4
+PASS K 45 cumulative 5
+PASS K 44 cumulative 6
+PASS K 43 cumulative 7
+PASS K 42 cumulative 8
+PASS K 41 cumulative 9
+PASS K 40 cumulative 10
+PASS K 39 cumulative 11
+PASS K 38 cumulative 12
+PASS K 37 cumulative 14
+PASS K 36 cumulative 16
+PASS K 35 cumulative 18
+PASS K 34 cumulative 20
+PASS K 33 cumulative 38
+PASS K 32 cumulative 70
+PASS K 31 cumulative 72
+PASS K 30 cumulative 74
+PASS K 29 cumulative 76
+PASS K 28 cumulative 78
+PASS K 27 cumulative 101
+PASS cumulative parent minima for K=27..48 (separate terminal optima)

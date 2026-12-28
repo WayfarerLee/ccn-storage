@@ -94,10 +94,76 @@ class Webapp(unittest.TestCase):
         subprocess.run(["node", "-e", js, str(PAGE)], capture_output=True, text=True,
                        encoding="utf-8", check=True)
 
+    def test_route_table(self):
+        html = PAGE.read_text(encoding="utf-8")
+        with (ROOT / "followup/route/results.csv").open(encoding="utf-8-sig", newline="") as fp:
+            rows = [{k: v if k == "status" else int(v) for k, v in r.items()} for r in csv.DictReader(fp)]
+        self.assertEqual(json.loads(re.search(r"const ROUTE49=(\[.*?\]);", html)[1]), rows)
+        self.assertEqual([r["k"] for r in rows], list(range(48, 0, -1)))
+        self.assertEqual(rows[-1]["published_total"], 10025)
+        self.assertEqual([r["k"] for r in rows if r["status"] == "exact"], list(range(48, 26, -1)))
+        iso = json.loads(re.search(r"const ISO48=(\[.*?\]);", html)[1])
+        for n, r in enumerate(rows):
+            self.assertEqual(r["conditional"], iso[r["k"] - 1]["upper"])
+            self.assertEqual(r["status"], "exact" if r["lower"] == r["upper"] else "open")
+            self.assertLessEqual(r["lower"], r["upper"])
+            self.assertLessEqual(r["upper"], r["route_total"])
+            for path in ("route", "published"):
+                self.assertEqual(sum(x[path + "_step"] for x in rows[:n + 1]), r[path + "_total"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js 없음")
+    def test_route_selector(self):
+        js = r"""
+        const html = require('fs').readFileSync(process.argv[1], 'utf8');
+        const script = html.split('<script>')[1].split('</script>')[0];
+        const assert = require('assert').strict, nodes = new Map();
+        const el = id => {
+          if (!nodes.has(id)) nodes.set(id, {style:{}, setAttribute(k, v){this[k] = v;},
+              focus(){this.focused=true}, scrollIntoView(){this.scrolled=true}});
+          return nodes.get(id);
+        };
+        const rows = require('vm').runInNewContext(script + ';initRoute49(el);ROUTE49', {el});
+        const pick = el('route-k'), slider = el('route-slider'), fmt = n => n.toLocaleString('en-US');
+        assert.equal(pick.value, '1');
+        assert.equal((pick.innerHTML.match(/<option/g)||[]).length, 48);
+        assert.ok(el('route-summary').textContent.includes('10,025건'));
+        assert.ok(el('route-summary').textContent.includes(fmt(rows[47].route_total)+'건'));
+        assert.match(el('route-conflicts').innerHTML,/34군 20건 → 33군 38건/);
+        assert.match(el('route-conflicts').innerHTML,/33군 38건 → 32군 70건/);
+        assert.match(el('route-conflicts').innerHTML,/28군 78건 → 27군 101건/);
+        for (const r of rows){
+          if (r.k%2) {slider.value=String(r.k);slider.oninput()}
+          else {pick.value=String(r.k);pick.onchange()}
+          assert.equal(slider.value,String(r.k));
+          assert.equal(pick.value,String(r.k));
+          assert.equal(slider['aria-valuetext'],r.k+'군');
+          assert.equal(el('route-step-label').textContent,(r.k+1)+'→'+r.k+'군 이동');
+          for(const name of ['published','route']){
+            assert.equal(el(name+'-step').textContent,fmt(r[name+'_step'])+'건');
+            assert.equal(el(name+'-total').textContent,fmt(r[name+'_total'])+'건');
+            const width=parseFloat(el(name+'-bar').style.width);
+            assert.ok(width>0 && width<=100);
+          }
+          assert.ok(el('route-reading').textContent.includes(fmt(r.conditional)+'쌍'));
+          const bounds=el('route-range').textContent;
+          assert.ok(bounds.endsWith(r.status==='exact'?fmt(r.lower)+'건 확정':
+                                    fmt(r.lower)+'~'+fmt(r.upper)+'건 · 미확정'));
+          if (r.status==='exact' && r.route_total>r.lower){
+            assert.ok(el('route-status').textContent.includes(fmt(r.route_total-r.lower)+'건 더'));
+          }
+        }
+        el('to-route').onclick();
+        assert.ok(el('route-title').focused && el('route-title').scrolled);
+        """
+        subprocess.run(["node", "-e", js, str(PAGE)], capture_output=True, text=True,
+                       encoding="utf-8", check=True)
+
     def test_loads_nothing_from_outside(self):
         html = PAGE.read_text(encoding="utf-8")
         # Only these explicit navigation links may leave the self-contained page.
-        for suffix in ("", "/blob/main/REVIEW.md", "/blob/main/CLAIMS.csv", "/blob/main/EDITION5.md", "/blob/main/followup/README_KO.md"):
+        for suffix in ("", "/blob/main/REVIEW.md", "/blob/main/CLAIMS.csv", "/blob/main/EDITION5.md",
+                       "/blob/main/followup/README_KO.md", "/blob/main/followup/route/README_KO.md",
+                       "/blob/main/followup/route/results.csv"):
             anchor = '<a href="https://github.com/WayfarerLee/ccn-storage' + suffix + '" target="_blank" rel="noopener noreferrer">'
             self.assertEqual(html.count(anchor), 1)
             html = html.replace(anchor, "<a>")

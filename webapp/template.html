@@ -74,6 +74,14 @@ a{color:var(--accent);text-underline-offset:3px}
 #iso-complete td:last-child{text-align:center}
 #iso-history th[scope=col]{vertical-align:bottom}
 #iso-history td:nth-child(3){font-weight:700}
+#route-reading{margin:8px 0 0}
+#route-summary{color:var(--accent);font-weight:700}
+#route-comparison{margin-top:12px}
+#route-comparison tbody tr:last-child>*{color:var(--accent);font-weight:700}
+#route-comparison th[scope=col]{vertical-align:bottom}
+.route-bar{display:block;height:5px;border-radius:3px;margin:5px 0 2px auto;min-width:1px;background:currentColor}
+#route-bounds{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#route-range{font-variant-numeric:tabular-nums}
 @media(max-width:520px){
  .iso-compare{padding:14px}.iso-pick{gap:8px}.iso-pick input{flex-basis:100%}
  .iso-stats{grid-template-columns:1fr;gap:5px;margin:12px 0}
@@ -166,6 +174,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <nav class="study-links" aria-label="공개 검산 결과 항목">
 <button type="button" id="to-events">표 4.8 사건 찾기</button>
 <button type="button" id="to-iso">48구획 조건</button>
+<button type="button" id="to-route">49군부터 누적 이동</button>
 <button type="button" id="to-six">판정 대안 64가지</button>
 <button type="button" id="to-run">재현 방법</button>
 </nav>
@@ -258,6 +267,31 @@ a{color:var(--accent);text-underline-offset:3px}
 <pre>python -B followup/isolation/verify48.py . --workers 7</pre>
 <p><b>전체 검산</b>은 기본 검산에 더해 15~21군의 조건부 하한과 제약 전 최솟값의 증명까지 다시 검사합니다. 제약 전 결과는 <code>results/bounds.csv</code>에 저장됩니다.</p>
 <pre>python -B followup/isolation/verify48.py . --workers 7 --full</pre>
+</section>
+<section class="rg-explorer" aria-labelledby="route-title">
+<h2 id="route-title" tabindex="-1">49군에서 하나씩 줄일 때의 누적 이동</h2>
+<p>기존 49군에서 출발해 한 번에 한 군씩 줄입니다. 두 경로 모두 매 단계에서 표 4.14의 조건부 최솟값을 달성하고, 모군 안을 나눈 48구획에는 비적합 쌍이 없습니다. 군 수마다 따로 구한 공개 배치를 연결했을 때와 전체 경로의 이동을 줄인 결과를 비교합니다.</p>
+<p id="route-summary"></p>
+<div class="iso-compare">
+<div class="iso-pick">
+<label for="route-k">종료 군 수</label><select id="route-k" aria-controls="route-card"></select>
+<input id="route-slider" aria-label="종료 군 수 조절" aria-controls="route-card" type="range" min="1" max="48" value="1" step="1" dir="rtl">
+</div>
+<div id="route-card" aria-live="polite" aria-atomic="true">
+<p id="route-reading"></p>
+<table class="study-table" id="route-comparison" aria-label="두 경로의 한 단계 이동과 49군부터의 누적 이동">
+<thead><tr><th scope="col">배치 경로</th><th scope="col" class="r" id="route-step-label">이번 이동</th><th scope="col" class="r">누적 이동</th></tr></thead>
+<tbody>
+<tr><th scope="row">공개 배치 연결</th><td class="r" id="published-step"></td><td class="r"><span id="published-total"></span><span id="published-bar" aria-hidden="true" class="route-bar"></span></td></tr>
+<tr><th scope="row">전체 경로 개선안</th><td class="r" id="route-step"></td><td class="r"><span id="route-total"></span><span id="route-bar" aria-hidden="true" class="route-bar"></span></td></tr>
+</tbody></table>
+<p id="route-bounds"><strong id="route-range"></strong> <span id="route-status"></span></p>
+</div>
+</div>
+<p class="mute">군 이름만 바꾼 경우는 이동으로 세지 않습니다. 전후 두 군에 공통으로 남는 기록이 가장 많도록 군을 일대일로 대응시킨 뒤 모군이 바뀐 기록만 셉니다. 같은 기록을 다시 옮기면 다시 세고 모군 안에서 칸만 바꾸는 이동은 제외합니다.</p>
+<p><strong>어디에서 멈출지에 따라 가장 적게 옮기는 경로가 달라집니다.</strong> 27~48군은 종료점별 최소 누적 이동이 확정됐습니다. 아래 세 조합에서는 앞 단계와 뒷 단계의 최소 누적 이동을 한 경로에서 동시에 달성할 수 없습니다.</p>
+<ul id="route-conflicts"></ul>
+<p><a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/route/README_KO.md" target="_blank" rel="noopener noreferrer">경로와 하한 검산 방법</a> · <a href="https://github.com/WayfarerLee/ccn-storage/blob/main/followup/route/results.csv" target="_blank" rel="noopener noreferrer">48개 전환 결과표 CSV</a></p>
 </section>
 <section class="rg-explorer" aria-labelledby="six-title">
 <h2 id="six-title" tabindex="-1">여섯 기록의 판정을 바꾼 64가지 경우</h2>
@@ -419,6 +453,42 @@ function initIsolation48($){
   show(4);
 }
 
+const ROUTE49=__ROUTE49__;
+function initRoute49($){
+  const picker=$('route-k'),slider=$('route-slider'),row=k=>ROUTE49[48-Number(k)];
+  const moves=n=>num(n)+'건',last=row(1);
+  picker.innerHTML=ROUTE49.map(r=>'<option value="'+r.k+'">'+r.k+'군</option>').join('');
+  $('route-summary').textContent='49군에서 1군까지 공개 배치를 연결하면 '+moves(last.published_total)+
+    ', 개선안은 '+moves(last.route_total)+'을 옮깁니다. 누적 이동이 '+moves(last.published_total-last.route_total)+
+    ' 줄었습니다. 전체 경로의 최소 누적 이동은 아직 확정되지 않았습니다.';
+  const endpoint=k=>k+'군 '+moves(row(k).lower);
+  $('route-conflicts').innerHTML=[34,33,28].map(k=>'<li>'+endpoint(k)+' → '+endpoint(k-1)+'</li>').join('');
+  $('to-route').onclick=()=>{const title=$('route-title');title.focus();title.scrollIntoView()};
+  function show(k){
+    const r=row(k);
+    picker.value=slider.value=String(r.k);
+    slider.setAttribute('aria-valuetext',r.k+'군');
+    $('route-step-label').textContent=(r.k+1)+'→'+r.k+'군 이동';
+    $('route-reading').textContent=r.k+'군의 격리 전 비적합은 두 경로 모두 '+num(r.conditional)+'쌍입니다.';
+    for(const name of ['published','route']){
+      const total=r[name+'_total'];
+      $(name+'-step').textContent=moves(r[name+'_step']);
+      $(name+'-total').textContent=moves(total);
+      $(name+'-bar').style.width=100*total/Math.max(r.route_total,r.published_total)+'%';
+    }
+    const exact=r.status==='exact';
+    $('route-range').textContent=r.k+'군에서 멈출 때 최소 누적 이동 '+
+      (exact?moves(r.lower)+' 확정':num(r.lower)+'~'+moves(r.upper)+' · 미확정');
+    $('route-status').textContent=exact?
+      (r.route_total===r.lower?'개선안도 이 종료점의 최솟값을 달성합니다.':
+       '개선안은 이 종료점의 최솟값보다 '+moves(r.route_total-r.lower)+' 더 옮깁니다.'):
+      '적어도 '+moves(r.lower)+'이 필요하고 '+moves(r.upper)+'으로 도달한 경로가 있습니다.';
+  }
+  picker.onchange=()=>show(picker.value);
+  slider.oninput=()=>show(slider.value);
+  show(1);
+}
+
 if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),gn=i=>`<span title="${esc(EN[i])}">${esc(KO[i])}&nbsp;(${i})</span>`,fix=x=>x===null?'':x.toFixed(2);
 let memory=23;
@@ -491,6 +561,7 @@ function mine(){
 }
 initReview($);
 initIsolation48($);
+initRoute49($);
 function tab(i){if(![1,2,3,4].includes(i))i=1;for(const x of[1,2,3,4]){$('t'+x).setAttribute('aria-selected',x===i);$('t'+x).tabIndex=x===i?0:-1;$('p'+x).hidden=x!==i}if(i===2)verify()}
 for(const i of[1,2,3,4]){$('t'+i).onclick=()=>tab(i);$('t'+i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:3}[e.key];if(d){const j=(i-1+d)%4+1;tab(j);$('t'+j).focus()}}}
 for(const i of['a','b','f'])$(i).oninput=show;

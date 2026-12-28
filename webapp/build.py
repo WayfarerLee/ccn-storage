@@ -50,6 +50,38 @@ def isolation_results(paper):
     return rows
 
 
+def route_results(isolation):
+    """Keep fixed paths separate from the optimum for each stopping point."""
+    fields = ("k", "conditional", "published_step", "published_total", "route_step",
+              "route_total", "lower", "upper", "status")
+    source = table(ROOT / "followup" / "route" / "results.csv")
+    if len(source) != 48 or any(tuple(row) != fields for row in source):
+        raise ValueError("Expected 48 route transitions and nine columns")
+    rows = []
+    previous = {"published_total": 0, "route_total": 0}
+    for k, item in zip(range(48, 0, -1), source):
+        row = {key: int(item[key]) for key in fields[:-1]}
+        row["status"] = item["status"]
+        if row["k"] != k or row["conditional"] != isolation[k - 1]["lower"]:
+            raise ValueError(f"Route conflicts with Table 4.14, K={k}")
+        for name in ("published", "route"):
+            step, total = name + "_step", name + "_total"
+            if not (1 <= row[step] <= 767 and row[total] == previous[total] + row[step]):
+                raise ValueError(f"Inconsistent {name} movement, K={k}")
+        lo, hi = row["lower"], row["upper"]
+        if not (49 - k <= lo <= hi <= min(row["route_total"], row["published_total"]) and
+                row["status"] == ("exact" if lo == hi else "open")):
+            raise ValueError(f"Inconsistent stopping bounds, K={k}")
+        rows.append(row)
+        previous = row
+    # These endpoint comparisons are interpreted in the published text.
+    endpoints = {r["k"]: r["lower"] for r in rows if r["status"] == "exact"}
+    if (set(endpoints) != set(range(27, 49)) or rows[-1]["published_total"] != 10025 or
+            [endpoints[k] for k in (34, 33, 32, 28, 27)] != [20, 38, 70, 78, 101]):
+        raise ValueError("Review the stopping-point comparisons")
+    return rows
+
+
 def integrated_tables():
     output = []
     for item in table(ROOT / "followup/manuscript/index.csv"):
@@ -97,7 +129,8 @@ def build():
                  __WN__={h: hazards[h] for h in ORDER}, __PAPER__=values,
                  __CLIQUE__=clique, __SOURCE_HASHES__=fingerprints, __RG_EVENTS__=events,
                  __ISO_ROWS__=[r for r in isolation if 12 <= r["k"] <= 21],
-                 __ISO48__=isolation, __ISO_PRIOR__=ISO_PRIOR, __SIX_CASES__=scenarios)
+                 __ISO48__=isolation, __ISO_PRIOR__=ISO_PRIOR, __SIX_CASES__=scenarios,
+                 __ROUTE49__=route_results(isolation))
     for key, value in parts.items():
         if html.count(key) != 1:
             raise ValueError(key)

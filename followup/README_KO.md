@@ -1,5 +1,8 @@
 # 제5판 통합 검산 안내
 
+**[4.8.4항의 연속 이동 검산](route/README_KO.md)** · [군 수별 하한과 실현값](route/results.csv). 모든 단계에서 Table 4.14의 최솟값을 유지한다. 기존 4.8.1~4.8.3항의 이동 우선 문제와 조건이 다르다.
+
+
 [전체 주장 색인](../CLAIMS.csv) · [추가 표의 원자료 색인](manuscript/index.csv) · [연속 축소와 2차 격리](sequence/README_KO.md) · [무작위 모의 재고](random/README_KO.md) · [이전 판의 검산](../EDITION5.md)
 
 ## 처음 내려받은 사본에서 실행하기

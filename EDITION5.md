@@ -1,5 +1,8 @@
 # 제5판 공개 검산 안내
 
+[4.8.4항과 부록 가.6의 연속 이동 검산](followup/route/README_KO.md)은 Table 4.14의 격리 전 최솟값을 모든 단계에 적용한다. 49군의 출발 배치를 고정하면 1군까지 최소 1,613건이 필요하고, 1,804건의 경로가 있다. `python -B followup/route/verify.py --full`로 단계별 최적성과 이동량 증명을 함께 검산한다.
+
+
 **[연속 축소와 2차 격리, CAMEO 5,500회 재현](followup/README_KO.md)** · [Table 4.40~4.48](followup/manuscript/index.csv)
 
 설치 후 저장소 루트에서 `python -B followup/reproduce.py`를 실행합니다. 공개 입력으로 두 연구를 다시 계산하고 추가한 표 9개를 대조합니다. 저장된 표만 확인하려면 `--tables-only`를 붙입니다. 아래의 이전 연구 검산과 별도입니다.
