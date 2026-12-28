@@ -1,0 +1,69 @@
+id,group,url,sha256
+1,"Acids, Strong Non-oxidizing",https://cameochemicals.noaa.gov/react/1,bf1e8f74564798badac8f71b820f4fa330c313836b222860047306605a727479
+2,"Acids, Strong Oxidizing",https://cameochemicals.noaa.gov/react/2,0851e46de7bc744c1c7f8e567f6bc41979189430c7b290c7f83508ba2b1c634c
+3,"Acids, Carboxylic",https://cameochemicals.noaa.gov/react/3,36a2a6196e5a1384e6f872cb1620af747bb61bc574e0922d78050c03996c6ab6
+4,Alcohols and Polyols,https://cameochemicals.noaa.gov/react/4,d934a408fe7fc838d702cec85e5021a7d69bed65c6c61698aa4e2aeb46b486f7
+5,Aldehydes,https://cameochemicals.noaa.gov/react/5,dae1a0e95bdd0d2afca35f43dd5d65c6550e67c686df9282a8473f817f87f5c4
+6,Amides and Imides,https://cameochemicals.noaa.gov/react/6,a3b1035fd7a06f3c59140f4469ba660ef4112aa5a96dbd811b15ec239ea7d7ab
+7,"Amines, Phosphines, and Pyridines",https://cameochemicals.noaa.gov/react/7,dead0b5ce0a39b00398cf582ba8cba189adcbe15512681ed92e5d21137aa653d
+8,"Azo, Diazo, Azido, Hydrazine, and Azide Compounds",https://cameochemicals.noaa.gov/react/8,c1957412e007cae1f8d9ab6f13513de83e3db40dd18700391cabe49127e48c75
+9,Carbamates,https://cameochemicals.noaa.gov/react/9,7af2db7b6acc4925bf885cd409dbe322cb8895ddd4e3bb445bd61823b7749671
+10,"Bases, Strong",https://cameochemicals.noaa.gov/react/10,1977eb01d3058392bfb90e5f9c886ae63260ebaf167622fba702021016082850
+11,"Cyanides, Inorganic",https://cameochemicals.noaa.gov/react/11,9adb30dade63fd657a636f5bdfd37e81488cbed2ab56c5dfa9969d36a15ca44a
+12,Thiocarbamate Esters and Salts/Dithiocarbamate Esters and Salts,https://cameochemicals.noaa.gov/react/12,55e298a1deec345559010fb0734cbf881ed60408b43a082cf323e4c9202c4810
+13,"Esters, Sulfate Esters, Phosphate Esters, Thiophosphate Esters, and Borate Esters",https://cameochemicals.noaa.gov/react/13,043c3e01045384ba546372e55c5ada25ba90e719a4c4fe2f1890f0925555a4bd
+14,Ethers,https://cameochemicals.noaa.gov/react/14,e137e9cddd6e14b79a5885df6f22b75f9ff70f3f03cdeb457b93a4553150a0b3
+16,"Hydrocarbons, Aromatic",https://cameochemicals.noaa.gov/react/16,87689bfbc02e156b53a3979ca730d109078a0c2457cd8473cbd728fd723839c7
+17,Halogenated Organic Compounds,https://cameochemicals.noaa.gov/react/17,046559b61887f54b756361ba77ed11d9688ae48f4fd1a024e5156e196f20be16
+18,Isocyanates and Isothiocyanates,https://cameochemicals.noaa.gov/react/18,2e3120cdf0441dfbf0a38d4fa3c42bac4644d5f10f3630d7adde3422b2dfc702
+19,Ketones,https://cameochemicals.noaa.gov/react/19,093583cbf69be8a469376d5042a16625aaa8f871945022af6d15cc3dd284d5c8
+20,"Sulfides, Organic",https://cameochemicals.noaa.gov/react/20,9cf590c09b7de739acb829059a5c9b2a7d4c09cc151f5bcd8fc50ca840b42bb4
+21,"Metals, Alkali, Very Active",https://cameochemicals.noaa.gov/react/21,b09b057f81713c1d3832d571eb60b81d000de026b01a6d8cc75d8a443240a1f7
+22,"Metals, Elemental and Powder, Active",https://cameochemicals.noaa.gov/react/22,89d474c3ee247b36e8659f6a4bbe907518549c6ff5ba5fa8b9984a1279b110d1
+23,"Metals, Less Reactive",https://cameochemicals.noaa.gov/react/23,bb12944304ae477c4f1954af00e18f73ea28e427ce42e83c2377e422d2f0b3e6
+25,Diazonium Salts,https://cameochemicals.noaa.gov/react/25,3ee074da7a9b99b586e9c1e8cbf9b552e420bcd02f6a6695e4d5e17ac3dfe765
+26,Nitriles,https://cameochemicals.noaa.gov/react/26,699f848efeaaf55a56ffba9a27c129eb5691c36df736be6ffa7ef6b122a0a1ee
+27,"Nitro, Nitroso, Nitrate, and Nitrite Compounds, Organic",https://cameochemicals.noaa.gov/react/27,2a7c1c9c99b064082753b4d3ede97d3fecf075a878d83e60f6b1fd4c958d367f
+28,"Hydrocarbons, Aliphatic Unsaturated",https://cameochemicals.noaa.gov/react/28,885b63ede8063bf78da3cd5df45a6593688dd1e20e337d50d80551471226434b
+29,"Hydrocarbons, Aliphatic Saturated",https://cameochemicals.noaa.gov/react/29,a6bd2f5062a14599ba92b7147d993b41a52e145483c06c2eba5356bdb0d772e6
+30,"Peroxides, Organic",https://cameochemicals.noaa.gov/react/30,d272fb76f2a6192bb66bf40c4606f2af5202e78510a98012a496ffed89674b3d
+31,Phenols and Cresols,https://cameochemicals.noaa.gov/react/31,3c1a0774be18d9de21440fa1fb66c373d7fb2a16403cf398ab92ddaf6fffee9a
+32,"Sulfonates, Phosphonates, and Thiophosphonates, Organic",https://cameochemicals.noaa.gov/react/32,95d518f48687d3e71c4c184ddde35d403552f29997ff71e1a4843cdf11ee901f
+33,"Sulfides, Inorganic",https://cameochemicals.noaa.gov/react/33,08b699b13c4cf26a2c7f3b8a726a57fe701318ea69613183d12986ad5472bcce
+34,Epoxides,https://cameochemicals.noaa.gov/react/34,7222a333cd96aa7072a4cd6a87824a46c0f87683a3267df80166c875125795c0
+35,"Metal Hydrides, Metal Alkyls, Metal Aryls, and Silanes",https://cameochemicals.noaa.gov/react/35,8370636da8649a07d81d6746cef1caeeb31888aacd8d2cf6721e9211e32be5db
+37,Anhydrides,https://cameochemicals.noaa.gov/react/37,63eff0c862f57fd97f5928d7e654e0f7e3b003b3171ef851293538b7c5fb4a99
+38,"Salts, Acidic",https://cameochemicals.noaa.gov/react/38,aad8ec82858d758b19160732a73f014cd89e899e66b533379ac66b81e0186f83
+39,"Salts, Basic",https://cameochemicals.noaa.gov/react/39,51fbd4cf205d558deaaf86c7bbffb064e532990cfaf07a745b4e97e9219df498
+40,"Acyl Halides, Sulfonyl Halides, and Chloroformates",https://cameochemicals.noaa.gov/react/40,fc2ca2e114209d6ad2588c47ab131628d19716cd4136436380dd22c86b481550
+42,Organometallics,https://cameochemicals.noaa.gov/react/42,9329da579a137446d2f49d94f3b988220c98ba9b21d3696dd066df7f1a52024e
+44,"Oxidizing Agents, Strong",https://cameochemicals.noaa.gov/react/44,24743881ff529baa23b577fc566887db26ae965845abd59cfa0c6aab14bb859b
+45,"Reducing Agents, Strong",https://cameochemicals.noaa.gov/react/45,adca7c15beaa80ffec60b859ca9113689ed82b6b61580c1bbd242dc0d5a6892b
+46,Non-Redox-Active Inorganic Compounds,https://cameochemicals.noaa.gov/react/46,b33feec68f8eb45aa62af7512a2a33b928c63f77caeaa16dc08926db792995a0
+47,Fluorinated Organic Compounds,https://cameochemicals.noaa.gov/react/47,6bd8a63ec01e3b5668c190d050ec886adb6482b2772074a48a3e050efea437fd
+48,"Fluoride Salts, Soluble",https://cameochemicals.noaa.gov/react/48,2c36c5774bc9f931fd994c426c0cb63d76e8551c965395ca2273bea801a092f6
+49,"Oxidizing Agents, Weak",https://cameochemicals.noaa.gov/react/49,802c26758e9c54ffc4b6c2c4907d1acb13912642f40aae9fe23f51c2101fb9cb
+50,"Reducing Agents, Weak",https://cameochemicals.noaa.gov/react/50,bf25cbdf5a5b8aedba7561c301cf47d6e33bfcbe36620b0cd2ceb5e4cc7049b2
+51,"Nitrides, Phosphides, Carbides, and Silicides",https://cameochemicals.noaa.gov/react/51,1f988468e56408877d319922d6cb12a048055d45e46ffd23a71adb2a90e117e1
+55,Chlorosilanes,https://cameochemicals.noaa.gov/react/55,f5b3a29bcaaa2f552c0ae158442f4e91033cca2294a8ad5612e4e2802a459ea0
+58,Siloxanes,https://cameochemicals.noaa.gov/react/58,ef1ed765971984a448285a091871f6140ab7bcf62aa86176f6b5c4a757a890e0
+59,Halogenating Agents,https://cameochemicals.noaa.gov/react/59,620ad010112b8b49ee72f0857e51d08e51daac983c14c8b9c0f957a824f1dba6
+60,"Acids, Weak",https://cameochemicals.noaa.gov/react/60,14bfbd58a90cfad66a8cbf9a24638b7fdcee076bf0172a61b12ec0c034b3aefc
+61,"Bases, Weak",https://cameochemicals.noaa.gov/react/61,ef80009fb430b02041324ab5dfd84df82d0a738a4bf8aba6d13115377971f39b
+62,Carbonate Salts,https://cameochemicals.noaa.gov/react/62,e5b07a297b9badff0b6a6eee9b8de743783d50762fa84d2c2f0bb7014665ed46
+63,"Alkynes, with Acetylenic Hydrogen",https://cameochemicals.noaa.gov/react/63,529b13f400336c2bb79d22e7b6947776ae31a869efa04bd4a0437f1070f817b5
+64,"Alkynes, with No Acetylenic Hydrogen",https://cameochemicals.noaa.gov/react/64,02302a8338331c1fffa6b78617c1c7f89ced737e51caa316dc497db52c253b39
+65,Conjugated Dienes,https://cameochemicals.noaa.gov/react/65,dd59c94d82e3b632461c8d02a4ba9a657a18f6992f2b53623b6945b18a69876c
+66,Aryl Halides,https://cameochemicals.noaa.gov/react/66,a87cd78ffa6c4873d848b9108a1cbe1908815f7f6e342c563222f2fa5cc13ac7
+68,"Amines, Aromatic",https://cameochemicals.noaa.gov/react/68,1c2d20e2334b9ec71ecf9d7ef1d3f170cf0f0f05dd9a12cd0c9a466df293f1ef
+69,"Nitrate and Nitrite Compounds, Inorganic",https://cameochemicals.noaa.gov/react/69,0c1f95d4b1c844bf8c64c93960104605c0592b0d962ebb774ef260aba0ed0ca3
+70,"Acetals, Ketals, Hemiacetals, and Hemiketals",https://cameochemicals.noaa.gov/react/70,956008214f3c7d9ad2672c9f565519d8910a9c127e64336d436e5ae927117ff2
+71,Acrylates and Acrylic Acids,https://cameochemicals.noaa.gov/react/71,9e251ee71df4d0fce1d87f23bb63c968158d49861b08fe1cfc3dbfe329ab6a24
+72,Phenolic Salts,https://cameochemicals.noaa.gov/react/72,615c087d871fbd85ea5ccb1c0594a807979f89d5958968660f7474cbccda7bc8
+73,Quaternary Ammonium and Phosphonium Salts,https://cameochemicals.noaa.gov/react/73,8b2f5c9f41bebf5f2f0cccf2290eb7bcd84a91cabb222bd7faab89a9a4093958
+74,Sulfite and Thiosulfate Salts,https://cameochemicals.noaa.gov/react/74,40cca858041fc100eeb60bf5e394c005fee8d5c2a200b544c9984a097f3a924e
+75,Oximes,https://cameochemicals.noaa.gov/react/75,096d73b50823d4adb9537ef94f1148f346e22d7f1b54242f37e3f975ee4c7a15
+76,Polymerizable Compounds,https://cameochemicals.noaa.gov/react/76,741907fe132fbd32c96c2e272d600b005d2664fb13edfb842d7d22da47232444
+98,Not Chemically Reactive,https://cameochemicals.noaa.gov/react/98,dbfd2f2b4d1e416d77ba7fc0e6c672609b053aa07c7eefd393128e1c934cca4e
+99,Insufficient Information for Classification,https://cameochemicals.noaa.gov/react/99,d7050957b673a92c14ab9b12592eb3eec6540c86bacb34c6b6a8d45fe29ac9de
+100,Water and Aqueous Solutions,https://cameochemicals.noaa.gov/react/100,26e6de3fe0bee0c0e9860cb8c763079c0dd88e988e39a6f5bb6600faa860265b

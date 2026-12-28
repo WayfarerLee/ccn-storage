@@ -1,0 +1,5 @@
+scenario,active_rg_pairs,decreases,common,lost,added
+M0,690,1300,1300,0,0
+AB,690,1399,1294,6,105
+A,690,1436,1293,7,143
+B,690,1434,1293,7,141

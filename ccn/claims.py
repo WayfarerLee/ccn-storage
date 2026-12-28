@@ -407,6 +407,14 @@ def _additional():
         ("4.2", "2·3군 자유 하한 보충 검산", DATA, "followup.free24.replay.main",
          "followup/free24/check.cpp | " + BASE, "python -B followup/free24/replay.py --workers 4 --max-k 3 .",
          "복수 클리크를 이용한 재구현. 기존 프로그램과 일부 원리를 공유"),
+        ("4.10", "정의 근거 208건의 독립 재분류와 판정 근거", DATA + " | followup/reclassification/ratings.csv | followup/reclassification/structures.csv | followup/reclassification/sds.csv",
+         "followup.reclassification.analyze.tables", "followup/reclassification/agreement.csv | followup/reclassification/comparison.csv", "python -B followup/reclassification/verify.py", "기존표를 가린 두 AI의 일치와 보류. 화학적 정확도 미측정"),
+        ("4.10", "재분류안의 등급 전이와 최소 군 수", DATA + " | followup/reclassification/ratings.csv",
+         "followup.reclassification.analyze.tables", "followup/reclassification/impact.csv | followup/reclassification/proof.csv | followup/reclassification/forms_proof.csv", "python -B followup/reclassification/verify.py", "각 모형의 클리크 및 색칠. 전체 현장에 대한 보장은 아님"),
+        ("4.10", "기존 배치의 보수와 경로 각 단계의 구획 하한", DATA + " | followup/route/route.csv | followup/reclassification/ratings.csv",
+         "followup.reclassification.nested.evaluate | followup.reclassification.repair.work", "followup/reclassification/nested_proof.csv | followup/reclassification/repair.csv", "python -B followup/reclassification/verify.py", "고정 모군의 최소 구획 및 출발 배치별 이동. 연속 경로 재최적화 제외"),
+        ("4.10", "감소 사건과 평균 지수의 고정 배치 비교", DATA + " | " + BASE + " | followup/reclassification/ratings.csv",
+         "followup.reclassification.diagnostics.main", "followup/reclassification/fixed_events.csv | followup/reclassification/rescore.csv", "python -B followup/reclassification/verify.py", "배치 고정 재채점. 대안 모형의 필수·회피 가능 재증명 제외"),
     ]
     for j, (section, title, *meta) in enumerate(claims, 1):
         yield _row(title, f"추가 {section} / A{j:02d}", DASH, *meta, "추가", "별도 검산")

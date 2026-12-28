@@ -1,5 +1,9 @@
 # 화학물질 적합성 네트워크와 분리보관 배치: 자료와 계산
 
+**[정의 근거 208건의 재평가와 증명서](followup/reclassification/)** · [물질별 근거](followup/reclassification/ratings.csv) · [시나리오별 결과](followup/reclassification/impact.csv)
+
+기존 판정을 가리고 두 AI가 모두 같은 집합을 제안한 188건 중 53건에서 기존 그룹과 차이가 났습니다. 이 53건을 적용해도 최소 군 수는 48이지만 기존 48군 배치에 비적합 29쌍이 남았습니다. 이를 해소하는 최소 이동은 9건입니다. 두 물질의 중합성과 약염기성 판정에 따라 최소 군 수는 49·50으로도 바뀝니다. 기준 계산은 그대로 보존했고 별도 모형의 검산은 `python -B followup/reclassification/verify.py`로 실행합니다.
+
 **[49군에서 매 단계 48구획 최솟값을 유지하는 경로](followup/route/README_KO.md)** · [48개 종료점 비교](followup/route/results.csv) · [웹 검산](https://wayfarerlee.github.io/ccn-storage/#tab=4)
 
 27~48군에서 멈출 때의 최소 누적 이동량 22개를 각각 확정했습니다. 모든 종료점의 최솟값을 한 경로에서 함께 달성할 수 없습니다. 1군까지의 누적 군간 이동 하한은 1,613건입니다. 1,804건의 경로를 찾았으며, 최솟값은 아직 확정하지 못했습니다. 전체 재검산은 `python -B followup/route/verify.py --workers 6 --full`로 실행합니다.
